@@ -1,135 +1,45 @@
 /*
- * Mini-jeu « Pause en famille » — quiz coopératif, 100 % hors ligne.
+ * Espace « Pause en famille » — regroupe les mini-jeux, 100 % hors ligne.
  *
- * - Pour chaque question, la famille choisit qui répond :
- *   🧒 Moussaillon (enfant) ou 🧑 Capitaine (adulte).
- * - Chaque bonne réponse accroche un wagon au « train de la famille » :
- *   tout le monde gagne ensemble, il n'y a pas de perdant.
- * - Questions dans data/questions.json (FR + EN, en cache via sw.js).
- * - Suit la langue active de Traversee (anglais au contrôle britannique).
- * - Partie sauvegardée dans localStorage : on reprend où on s'était arrêté.
+ * - Titre « On joue pendant la traversée ? »
+ * - Profil commun à tous les jeux : 🧒 Moussaillon (enfant) / 🧑 Capitaine (adulte)
+ * - Une carte par jeu : illustration, durée, bouton Jouer, « Terminé · score »
+ * - « Train de la famille » : chaque jeu terminé fait avancer le train
+ *   et rapporte des étoiles (sauvegardé dans localStorage)
  *
- * Intégration (après traversee.js) :
- *   Traversee.init({...}).then(() => Jeu.init({ questions: 'data/questions.json' }));
+ * Chaque jeu est dans son propre fichier (jeux/*.js) et s'enregistre ainsi :
+ *   Jeu.enregistrer({
+ *     id, emoji, couleur, titre, desc,        // titre/desc : clés de traduction
+ *     duree: { moussaillon: 3, capitaine: 4 }, // minutes
+ *     illustration: '<svg …>',
+ *     creer(ctx, etatSauve) { …; return { rendre } }
+ *   });
+ * ctx : profil, zone, t, el, melanger, texte, langue, donnees,
+ *       annoncer(msg), sauver(etat), terminer({ score, max, etoiles, resume }), avecFocus(fn)
+ *
+ * Intégration (après traversee.js et les fichiers jeux/*.js) :
+ *   Traversee.init({...}).then(() => Jeu.init());
  */
 (function () {
   'use strict';
 
-  const CLE_STOCKAGE = 'traversee-jeu';
-  const DUREE_ATTENTION = 10000; // le bouton est mis en avant à l'étape « pause-famille »
+  const CLE_STOCKAGE = 'traversee-espace';
+  const DUREE_ATTENTION = 10000; // bouton mis en avant à l'étape « pause-famille »
+  const PROFILS = ['moussaillon', 'capitaine'];
 
+  const definitions = [];             // jeux enregistrés, dans l'ordre des <script>
+  const donnees = { questions: null, jeux: null };
   let config = null;
-  let questions = null;       // { moussaillon: [...], capitaine: [...] }
-  let etat = null;            // partie en cours (sauvegardée)
+  let etat = null;                    // { profil, resultats: { id: {...} }, enCours: { id, profil, etat } }
+  let vue = { nom: 'accueil' };       // accueil | jeu | fin
+  let instance = null;                // jeu en cours d'affichage
   const ui = {};
 
   const t = (cle, vars) => (window.Traversee ? Traversee.t(cle, vars) : cle);
   const langue = () => (window.Traversee ? Traversee.langue() : 'fr');
 
   /* ------------------------------------------------------------------ */
-  /* État de la partie                                                   */
-  /* ------------------------------------------------------------------ */
-
-  function nouvellePartie(utilisees) {
-    return {
-      numero: 1,               // question en cours (1 … nbQuestions)
-      score: 0,                // nombre de wagons accrochés
-      phase: 'profil',         // profil → question → reponse → … → fin
-      profil: null,            // 'moussaillon' | 'capitaine'
-      questionId: null,
-      ordre: null,             // ordre d'affichage des choix (mélangés)
-      choix: null,             // index (d'origine) choisi
-      utilisees: utilisees || { moussaillon: [], capitaine: [] } // évite les répétitions
-    };
-  }
-
-  function sauvegarder() {
-    try { localStorage.setItem(CLE_STOCKAGE, JSON.stringify(etat)); } catch (e) { /* ignoré */ }
-  }
-
-  function charger() {
-    try {
-      const e = JSON.parse(localStorage.getItem(CLE_STOCKAGE));
-      if (e && e.phase && (e.phase === 'profil' || e.phase === 'fin' || trouver(e.questionId))) return e;
-    } catch (err) { /* sauvegarde illisible : nouvelle partie */ }
-    return nouvellePartie();
-  }
-
-  function trouver(id) {
-    for (const niveau of Object.keys(questions)) {
-      const q = questions[niveau].find((x) => x.id === id);
-      if (q) return q;
-    }
-    return null;
-  }
-
-  function texte(q) {
-    return q[langue()] || q.fr;
-  }
-
-  function melanger(n) {
-    const a = Array.from({ length: n }, (_, i) => i);
-    for (let i = n - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
-
-  function tirerQuestion(profil) {
-    const pool = questions[profil];
-    let dispo = pool.filter((q) => !etat.utilisees[profil].includes(q.id));
-    if (!dispo.length) { // toutes posées : on recommence le paquet
-      etat.utilisees[profil] = [];
-      dispo = pool.slice();
-    }
-    const q = dispo[Math.floor(Math.random() * dispo.length)];
-    etat.utilisees[profil].push(q.id);
-    return q;
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* Actions du joueur                                                   */
-  /* ------------------------------------------------------------------ */
-
-  function choisirProfil(profil) {
-    const q = tirerQuestion(profil);
-    Object.assign(etat, {
-      profil, questionId: q.id, ordre: melanger(texte(q).choix.length), choix: null, phase: 'question'
-    });
-    sauvegarder();
-    rendre('titre');
-  }
-
-  function repondre(index) {
-    if (etat.phase !== 'question') return;
-    const q = trouver(etat.questionId);
-    etat.choix = index;
-    if (index === q.bonne) etat.score++;
-    etat.phase = 'reponse';
-    sauvegarder();
-    rendre('suivant');
-  }
-
-  function suivant() {
-    if (etat.numero >= config.nbQuestions) {
-      etat.phase = 'fin';
-    } else {
-      etat.numero++;
-      Object.assign(etat, { phase: 'profil', profil: null, questionId: null, ordre: null, choix: null });
-    }
-    sauvegarder();
-    rendre('titre');
-  }
-
-  function rejouer() {
-    etat = nouvellePartie(etat.utilisees);
-    sauvegarder();
-    rendre('titre');
-  }
-
-  /* ------------------------------------------------------------------ */
-  /* Affichage                                                           */
+  /* Outils partagés avec les jeux                                       */
   /* ------------------------------------------------------------------ */
 
   // el('button', { class: 'x', onclick: fn }, 'texte', autreElement)
@@ -139,197 +49,329 @@
       if (v === null || v === undefined || v === false) return;
       if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
       else if (k === 'class') n.className = v;
+      else if (k === 'html') n.innerHTML = v; // uniquement pour nos illustrations SVG
       else n.setAttribute(k, v === true ? '' : v);
     });
-    enfants.flat().forEach((c) => { if (c !== null && c !== undefined) n.append(c); });
+    enfants.flat().forEach((c) => { if (c !== null && c !== undefined && c !== false) n.append(c); });
     return n;
   }
 
+  function melanger(tableau) {
+    const a = tableau.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // Texte dans la langue active : { fr: …, en: … } → valeur
+  function texte(obj) {
+    if (!obj || typeof obj !== 'object') return obj;
+    return obj[langue()] !== undefined ? obj[langue()] : obj.fr;
+  }
+
+  // Ré-affiche puis remet le focus clavier sur le même élément (attribut data-focus).
+  function avecFocus(fn) {
+    const actif = document.activeElement;
+    const cle = actif && ui.dialogue.contains(actif) && actif.dataset ? actif.dataset.focus : null;
+    fn();
+    if (cle) {
+      const n = ui.dialogue.querySelector(`[data-focus="${CSS.escape(cle)}"]`);
+      if (n) n.focus();
+    }
+  }
+
+  function annoncer(message) {
+    ui.annonce.textContent = '';
+    setTimeout(() => { ui.annonce.textContent = message; }, 50); // relu même si identique
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Sauvegarde                                                          */
+  /* ------------------------------------------------------------------ */
+
+  function etatInitial() {
+    return { profil: 'moussaillon', resultats: {}, enCours: null };
+  }
+
+  function charger() {
+    try {
+      const e = JSON.parse(localStorage.getItem(CLE_STOCKAGE));
+      if (e && e.resultats && PROFILS.includes(e.profil)) return Object.assign(etatInitial(), e);
+    } catch (err) { /* sauvegarde illisible : on repart de zéro */ }
+    return etatInitial();
+  }
+
+  function sauvegarder() {
+    try { localStorage.setItem(CLE_STOCKAGE, JSON.stringify(etat)); } catch (e) { /* ignoré */ }
+  }
+
+  const definition = (id) => definitions.find((d) => d.id === id);
+  const nbTermines = () => definitions.filter((d) => etat.resultats[d.id]).length;
+  const etoilesTotal = () => definitions.reduce((s, d) => s + ((etat.resultats[d.id] || {}).etoiles || 0), 0);
+  const etoilesTexte = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
+  const resumeTexte = (r) => t(r.resume.cle, r.resume.vars);
+
+  /* ------------------------------------------------------------------ */
+  /* Fenêtre                                                             */
+  /* ------------------------------------------------------------------ */
+
   function creerDialogue() {
-    ui.dialogue = el('dialog', { class: 'jeu', 'aria-labelledby': 'jeu-titre' });
+    ui.dialogue = el('dialog', { class: 'espace', 'aria-labelledby': 'espace-titre' });
 
+    ui.titre = el('h2', { id: 'espace-titre', tabindex: '-1' });
     ui.fermer = el('button', {
-      class: 'jeu-fermer', type: 'button', 'data-i18n-aria-label': 'jeu.fermer',
-      'aria-label': t('jeu.fermer'), onclick: () => ui.dialogue.close()
+      class: 'espace-fermer', type: 'button', 'data-i18n-aria-label': 'espace.fermer',
+      'aria-label': t('espace.fermer'), onclick: () => ui.dialogue.close()
     }, '✖');
-    ui.titre = el('h2', { id: 'jeu-titre', 'data-i18n': 'jeu.titre' }, t('jeu.titre'));
-    const entete = el('div', { class: 'jeu-entete' }, ui.titre, ui.fermer);
+    const entete = el('header', { class: 'espace-entete' }, ui.titre, ui.fermer);
 
-    // Annonces de la traversée pendant le jeu (la page derrière est inerte)
-    ui.info = el('p', { class: 'jeu-info', role: 'status', 'aria-live': 'polite' });
-    ui.train = el('div', { class: 'jeu-train-zone' });
-    ui.corps = el('div', { class: 'jeu-corps' });
-    // Résultat de chaque réponse : lu par les lecteurs d'écran
-    ui.retour = el('div', { class: 'jeu-retour', role: 'status', 'aria-live': 'polite' });
-    ui.pied = el('div', { class: 'jeu-pied' });
+    // Messages de la traversée relayés ici (la page derrière la fenêtre est inerte)
+    ui.info = el('p', { class: 'espace-info', role: 'status', 'aria-live': 'polite' });
+    // Annonces des jeux pour les lecteurs d'écran (invisible, toujours présente)
+    ui.annonce = el('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
+    ui.contenu = el('div', { class: 'espace-contenu' });
 
-    ui.dialogue.append(entete, ui.info, ui.train, ui.corps, ui.retour, ui.pied);
+    // Train de la famille (éléments persistants → le train glisse en douceur)
+    ui.trainTitre = el('p', { class: 'espace-train-titre' });
+    ui.trainEtoiles = el('p', { class: 'espace-train-etoiles' });
+    ui.voieFaite = el('div', { class: 'espace-voie-faite' });
+    ui.gares = el('div', { class: 'espace-gares' });
+    ui.loco = el('span', { class: 'espace-loco' }, '🚂');
+    ui.train = el('footer', { class: 'espace-train' },
+      el('div', { class: 'espace-train-textes' }, ui.trainTitre, ui.trainEtoiles),
+      el('div', { class: 'espace-voie', 'aria-hidden': 'true' }, ui.voieFaite, ui.gares, ui.loco));
+
+    ui.dialogue.append(entete, ui.info, ui.annonce, ui.contenu, ui.train);
     document.body.append(ui.dialogue);
   }
 
-  function rendreTrain() {
-    const total = config.nbQuestions;
-    const wagons = [];
-    for (let i = 0; i < total; i++) {
-      wagons.push(el('span', { class: i < etat.score ? 'jeu-wagon jeu-wagon-plein' : 'jeu-wagon' },
-        i < etat.score ? '🚃' : ''));
+  function majTitre(cle) {
+    ui.titre.dataset.i18n = cle;
+    ui.titre.textContent = t(cle);
+  }
+
+  function majTrain() {
+    const total = definitions.length;
+    const n = nbTermines();
+    const pct = total ? (n / total) * 100 : 0;
+    ui.trainTitre.textContent = n === total ? t('espace.trainArrive') : t('espace.train', { n, total });
+    ui.trainEtoiles.textContent = t('espace.trainEtoiles', { n: etoilesTotal(), max: total * 3 });
+    ui.voieFaite.style.width = pct + '%';
+    ui.loco.style.left = pct + '%';
+    ui.gares.replaceChildren(...definitions.map((d, i) => el('span', {
+      class: 'espace-gare' + (etat.resultats[d.id] ? ' espace-gare-faite' : ''),
+      style: `left:${((i + 1) / total) * 100}%`
+    }, d.emoji)));
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Accueil : profil + cartes                                           */
+  /* ------------------------------------------------------------------ */
+
+  function rendreAccueil() {
+    majTitre('espace.titre');
+
+    const profils = el('fieldset', { class: 'espace-profils' },
+      el('legend', null, t('espace.profilLegende')),
+      PROFILS.map((p) => el('label', { class: 'espace-profil' },
+        el('input', {
+          type: 'radio', name: 'espace-profil', value: p, checked: etat.profil === p,
+          'data-focus': 'profil-' + p,
+          onchange: () => { etat.profil = p; sauvegarder(); avecFocus(rendreAccueil); }
+        }),
+        el('span', { class: 'espace-profil-nom' }, t('espace.' + p)),
+        el('span', { class: 'espace-profil-desc' }, t('espace.' + p + 'Desc')))));
+
+    const cartes = el('ul', { class: 'espace-cartes' }, definitions.map(carte));
+
+    const raz = Object.keys(etat.resultats).length || etat.enCours
+      ? el('button', { type: 'button', class: 'traversee-lien espace-raz', 'data-focus': 'raz', onclick: toutRecommencer }, t('espace.raz'))
+      : null;
+
+    ui.contenu.replaceChildren(el('p', { class: 'espace-intro' }, t('espace.intro')), profils, cartes, raz);
+  }
+
+  function carte(d) {
+    const r = etat.resultats[d.id];
+    const enCours = etat.enCours && etat.enCours.id === d.id;
+    const titre = t(d.titre);
+    const action = enCours ? 'continuer' : r ? 'rejouer' : 'jouer';
+
+    return el('li', { class: `espace-carte espace-couleur-${d.couleur}` + (r ? ' espace-carte-faite' : '') },
+      el('div', { class: 'espace-illu', 'aria-hidden': 'true', html: d.illustration }),
+      el('h3', null, titre),
+      el('p', { class: 'espace-carte-desc' }, t(d.desc)),
+      el('p', { class: 'espace-duree' }, t('espace.duree', { min: d.duree[etat.profil] })),
+      r ? el('p', { class: 'espace-termine' },
+        t('espace.termine', { resume: resumeTexte(r) }), ' ',
+        el('span', { class: 'espace-etoiles', role: 'img', 'aria-label': t('espace.etoiles', { n: r.etoiles }) }, etoilesTexte(r.etoiles)))
+        : null,
+      el('button', {
+        type: 'button', class: 'traversee-bouton espace-jouer', 'data-focus': 'jouer-' + d.id,
+        'aria-label': t('espace.' + action + 'A', { jeu: titre }),
+        onclick: () => (enCours ? lancerJeu(d.id, etat.enCours.etat) : lancerJeu(d.id))
+      }, t('espace.' + action)));
+  }
+
+  function toutRecommencer() {
+    if (!window.confirm(t('espace.confirmerRaz'))) return;
+    etat = Object.assign(etatInitial(), { profil: etat.profil });
+    sauvegarder();
+    majTrain();
+    rendreAccueil();
+    ui.titre.focus();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Jeu en cours                                                        */
+  /* ------------------------------------------------------------------ */
+
+  function lancerJeu(id, etatSauve) {
+    const d = definition(id);
+    if (!etatSauve) etat.enCours = { id, profil: etat.profil, etat: null };
+    sauvegarder();
+    vue = { nom: 'jeu', id };
+
+    ui.barreJeu = el('div', { class: 'espace-barre-jeu' });
+    ui.zone = el('div', { class: 'espace-zone' });
+    ui.contenu.replaceChildren(ui.barreJeu, ui.zone);
+    rendreBarreJeu();
+
+    const ctx = {
+      profil: etat.enCours.profil,
+      zone: ui.zone,
+      t, el, melanger, texte, langue, donnees, annoncer, avecFocus,
+      sauver: (e) => {
+        if (etat.enCours && etat.enCours.id === id) { etat.enCours.etat = e; sauvegarder(); }
+      },
+      // Si le joueur a déjà quitté ce jeu (fin différée), on enregistre sans changer d'écran.
+      terminer: (res) => terminerJeu(d, res, vue.nom === 'jeu' && vue.id === id)
+    };
+    instance = d.creer(ctx, etatSauve || null);
+    ui.titre.focus(); // le lecteur d'écran lit le nom du jeu, puis la consigne
+  }
+
+  function rendreBarreJeu() {
+    const d = definition(vue.id);
+    majTitre(d.titre);
+    ui.barreJeu.replaceChildren(
+      el('button', { type: 'button', class: 'traversee-lien espace-retour', 'data-focus': 'retour', onclick: retourAccueil }, t('espace.retour')),
+      el('p', { class: 'espace-badge' }, t('espace.profilActuel', { profil: t('espace.' + etat.enCours.profil) })));
+  }
+
+  // La partie reste sauvegardée : la carte affichera « Continuer ».
+  function retourAccueil() {
+    vue = { nom: 'accueil' };
+    instance = null;
+    rendreAccueil();
+    ui.titre.focus();
+  }
+
+  function terminerJeu(d, res, afficher) {
+    const ancien = etat.resultats[d.id];
+    if (!ancien || res.etoiles >= ancien.etoiles) { // on garde le meilleur résultat
+      etat.resultats[d.id] = { score: res.score, max: res.max, etoiles: res.etoiles, resume: res.resume };
     }
-    ui.train.replaceChildren(
-      el('div', { class: 'jeu-train', 'aria-hidden': 'true' },
-        el('span', { class: 'jeu-loco' }, '🚂'), wagons, el('span', { class: 'jeu-drapeau' }, '🏁')),
-      el('p', { class: 'jeu-train-texte' }, t('jeu.train', { score: etat.score, total }))
-    );
-  }
-
-  function rendreProfil() {
-    const titre = el('h3', { tabindex: '-1' }, t('jeu.choisirProfil', { n: etat.numero, total: config.nbQuestions }));
-    const bouton = (profil) => el('button', {
-      type: 'button', class: 'jeu-profil jeu-profil-' + profil, onclick: () => choisirProfil(profil)
-    },
-      el('span', { class: 'jeu-profil-nom' }, t('jeu.' + profil)),
-      el('span', { class: 'jeu-profil-desc' }, t('jeu.' + profil + 'Desc')));
-    ui.corps.replaceChildren(titre, el('div', { class: 'jeu-profils' }, bouton('moussaillon'), bouton('capitaine')));
-    return titre;
-  }
-
-  function rendreQuestion() {
-    const q = trouver(etat.questionId);
-    const tq = texte(q);
-    const repondu = etat.phase === 'reponse';
-    const enfant = etat.profil === 'moussaillon';
-
-    const info = el('p', { class: 'jeu-numero' },
-      t('jeu.question', { n: etat.numero, total: config.nbQuestions }) + ' · ' + t('jeu.' + etat.profil));
-    const titre = el('h3', { id: 'jeu-question', class: 'jeu-question', tabindex: '-1' }, tq.question);
-
-    const choix = etat.ordre.map((i) => {
-      let classe = 'jeu-choix';
-      let prefixe = '';
-      if (repondu && i === q.bonne) { classe += ' jeu-choix-bon'; prefixe = '✅ '; }
-      else if (repondu && i === etat.choix) { classe += ' jeu-choix-faux'; prefixe = '❌ '; }
-      return el('button', {
-        type: 'button', class: classe, disabled: repondu,
-        onclick: () => repondre(i)
-      }, prefixe + tq.choix[i]);
-    });
-
-    ui.corps.replaceChildren(
-      info,
-      enfant && q.emoji ? el('div', { class: 'jeu-emoji', 'aria-hidden': 'true' }, q.emoji) : null,
-      titre,
-      el('div', { class: 'jeu-choix-liste' + (enfant ? ' jeu-enfant' : ''), role: 'group', 'aria-labelledby': 'jeu-question' }, choix)
-    );
-    return titre;
+    if (etat.enCours && etat.enCours.id === d.id) etat.enCours = null;
+    sauvegarder();
+    majTrain();
+    if (afficher) {
+      vue = { nom: 'fin', id: d.id, res, premiere: !ancien };
+      instance = null;
+      rendreFin();
+    } else if (vue.nom === 'accueil' && ui.dialogue.open) {
+      avecFocus(rendreAccueil);
+    }
   }
 
   function rendreFin() {
-    const total = config.nbQuestions;
-    const ratio = etat.score / total;
-    const message = ratio === 1 ? 'jeu.msgParfait' : ratio >= 0.6 ? 'jeu.msgBravo' : 'jeu.msgEncourage';
-    const titre = el('h3', { tabindex: '-1' }, t('jeu.finTitre'));
-    ui.corps.replaceChildren(
+    const d = definition(vue.id);
+    const res = vue.res;
+    majTitre(d.titre);
+    const titre = el('h3', { class: 'espace-fin-titre', tabindex: '-1' }, t('espace.finTitre'));
+    ui.contenu.replaceChildren(el('div', { class: `espace-fin espace-couleur-${d.couleur}` },
+      el('div', { class: 'espace-illu', 'aria-hidden': 'true', html: d.illustration }),
       titre,
-      el('p', { class: 'jeu-score' }, t('jeu.score', { score: etat.score, total })),
-      el('p', { class: 'jeu-message' }, t(message))
-    );
-    return titre;
+      el('p', { class: 'espace-fin-score' }, t('espace.termine', { resume: t(res.resume.cle, res.resume.vars) })),
+      el('p', { class: 'espace-etoiles espace-etoiles-grandes', role: 'img', 'aria-label': t('espace.etoiles', { n: res.etoiles }) },
+        etoilesTexte(res.etoiles)),
+      el('p', null, t(vue.premiere ? 'espace.finTrain' : 'espace.finDejaFait')),
+      el('div', { class: 'espace-fin-boutons' },
+        el('button', { type: 'button', class: 'traversee-bouton', 'data-focus': 'fin-retour', onclick: retourAccueil }, t('espace.retour')),
+        el('button', { type: 'button', class: 'traversee-bouton espace-secondaire', 'data-focus': 'fin-rejouer', onclick: () => lancerJeu(d.id) }, t('espace.rejouer')))));
+    titre.focus();
   }
 
-  // focus : 'titre' (nouvel écran) | 'suivant' (après une réponse) | null (simple re-traduction)
-  function rendre(focus) {
-    if (!questions) {
-      ui.corps.replaceChildren(el('p', null, t('jeu.indisponible')));
+  /* ------------------------------------------------------------------ */
+  /* Affichage selon la vue (ouverture, changement de langue)            */
+  /* ------------------------------------------------------------------ */
+
+  function rendreVue() {
+    if (!donnees.questions || !donnees.jeux) {
+      majTitre('espace.titre');
+      ui.contenu.replaceChildren(el('p', null, t('espace.indisponible')));
       return;
     }
-    rendreTrain();
-    let titre;
-    if (etat.phase === 'profil') titre = rendreProfil();
-    else if (etat.phase === 'fin') titre = rendreFin();
-    else titre = rendreQuestion();
-
-    // Retour après une réponse : bravo / presque + explication
-    if (etat.phase === 'reponse') {
-      const q = trouver(etat.questionId);
-      const tq = texte(q);
-      const bon = etat.choix === q.bonne;
-      ui.retour.className = 'jeu-retour ' + (bon ? 'jeu-retour-bon' : 'jeu-retour-faux');
-      ui.retour.replaceChildren(
-        el('p', { class: 'jeu-verdict' }, bon ? t('jeu.bravo') : t('jeu.presque', { reponse: tq.choix[q.bonne] })),
-        el('p', { class: 'jeu-explication' }, '💡 ' + tq.explication)
-      );
-    } else {
-      ui.retour.className = 'jeu-retour';
-      ui.retour.replaceChildren();
-    }
-
-    // Boutons du bas
-    let bouton = null;
-    if (etat.phase === 'reponse') {
-      const dernier = etat.numero >= config.nbQuestions;
-      bouton = el('button', { type: 'button', class: 'traversee-bouton', onclick: suivant },
-        t(dernier ? 'jeu.voirScore' : 'jeu.suivante'));
-      ui.pied.replaceChildren(bouton);
-    } else if (etat.phase === 'fin') {
-      bouton = el('button', { type: 'button', class: 'traversee-bouton', onclick: rejouer }, t('jeu.rejouer'));
-      ui.pied.replaceChildren(bouton,
-        el('button', { type: 'button', class: 'traversee-bouton jeu-bouton-secondaire', onclick: () => ui.dialogue.close() },
-          t('jeu.retourVoyage')));
-    } else {
-      ui.pied.replaceChildren();
-    }
-
-    if (focus === 'titre' && titre) titre.focus();
-    if (focus === 'suivant' && bouton) bouton.focus();
+    majTrain();
+    if (vue.nom === 'jeu' && instance) { rendreBarreJeu(); instance.rendre(); }
+    else if (vue.nom === 'fin') rendreFin();
+    else rendreAccueil();
   }
 
   function ouvrir() {
     ui.info.textContent = '';
-    if (!ui.dialogue.open) ui.dialogue.showModal();
     ui.ouvrir.classList.remove('jeu-attention');
-    rendre('titre');
+    if (!ui.dialogue.open) ui.dialogue.showModal();
+    rendreVue();
+    ui.titre.focus();
   }
 
   /* ------------------------------------------------------------------ */
   /* Initialisation                                                      */
   /* ------------------------------------------------------------------ */
 
+  async function chargerJSON(url) {
+    const reponse = await fetch(url);
+    if (!reponse.ok) throw new Error('HTTP ' + reponse.status + ' ' + url);
+    return reponse.json();
+  }
+
   async function init(options) {
     config = Object.assign({
       questions: 'data/questions.json',
-      nbQuestions: 8
+      jeux: 'data/jeux.json'
     }, options);
 
     try {
-      const reponse = await fetch(config.questions);
-      if (!reponse.ok) throw new Error('HTTP ' + reponse.status);
-      questions = await reponse.json();
-      etat = charger();
+      [donnees.questions, donnees.jeux] = await Promise.all([chargerJSON(config.questions), chargerJSON(config.jeux)]);
     } catch (err) {
-      console.warn('[Jeu] Questions non chargées :', err);
+      console.warn('[Jeu] Données non chargées :', err);
     }
+    etat = charger();
+    if (etat.enCours && !definition(etat.enCours.id)) etat.enCours = null;
 
     creerDialogue();
 
-    // Bouton « 🎲 Pause en famille » : dans la barre de traversée (visible pendant le trajet)
+    // Bouton « 🎲 Pause en famille » dans la barre de traversée
     ui.ouvrir = el('button', {
-      type: 'button', class: 'traversee-bouton jeu-bouton-ouvrir', 'data-i18n': 'jeu.ouvrir', onclick: ouvrir
-    }, t('jeu.ouvrir'));
+      type: 'button', class: 'traversee-bouton jeu-bouton-ouvrir', 'data-i18n': 'espace.ouvrir', onclick: ouvrir
+    }, t('espace.ouvrir'));
     if (window.Traversee && Traversee.ajouterAction) Traversee.ajouterAction(ui.ouvrir);
     else document.body.append(ui.ouvrir);
 
-    // Changement de langue (contrôle britannique…) : on retraduit l'écran ouvert.
+    // Contrôle britannique / retour en France : on retraduit l'écran ouvert.
     document.addEventListener('traversee:langue', () => {
-      if (ui.dialogue.open) rendre(null);
+      if (ui.dialogue.open) avecFocus(rendreVue);
     });
 
     document.addEventListener('traversee:etape', (e) => {
       if (e.detail.rattrapage) return;
-      // Étape « pause en famille » : le bouton est mis en avant quelques secondes.
       if (e.detail.id === 'pause-famille' && !ui.dialogue.open) {
         ui.ouvrir.classList.add('jeu-attention');
         setTimeout(() => ui.ouvrir.classList.remove('jeu-attention'), DUREE_ATTENTION);
       }
-      // Pendant le jeu, la page derrière est inerte : on relaie le message ici.
       if (ui.dialogue.open) {
         // petit délai : laisse l'effet (changement de langue) s'appliquer d'abord
         setTimeout(() => { ui.info.textContent = t('toast.' + e.detail.id); }, 50);
@@ -337,5 +379,9 @@
     });
   }
 
-  window.Jeu = { init, ouvrir };
+  window.Jeu = {
+    init,
+    ouvrir,
+    enregistrer: (def) => definitions.push(def)
+  };
 })();

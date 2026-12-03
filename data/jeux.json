@@ -1,0 +1,99 @@
+{
+  "memory": {
+    "cartes": [
+      { "emoji": "🚆", "fr": "train", "en": "train" },
+      { "emoji": "🐟", "fr": "poisson", "en": "fish" },
+      { "emoji": "🥐", "fr": "croissant", "en": "croissant" },
+      { "emoji": "🌊", "fr": "vague", "en": "wave" },
+      { "emoji": "⭐", "fr": "étoile", "en": "star" },
+      { "emoji": "🍎", "fr": "pomme", "en": "apple" },
+      { "emoji": "🧸", "fr": "nounours", "en": "teddy bear" },
+      { "emoji": "⛵", "fr": "voilier", "en": "sailing boat" }
+    ]
+  },
+
+  "voyageur": {
+    "moussaillon": [
+      { "emoji": "🧸", "bon": true,
+        "fr": { "nom": "Mon doudou", "explication": "Pour un gros câlin pendant le voyage." },
+        "en": { "nom": "My cuddly toy", "explication": "For a big cuddle during the trip." } },
+      { "emoji": "💧", "bon": true,
+        "fr": { "nom": "Une gourde d'eau", "explication": "Boire, c'est important en voyage." },
+        "en": { "nom": "A water bottle", "explication": "Drinking water matters when travelling." } },
+      { "emoji": "🍎", "bon": true,
+        "fr": { "nom": "Un goûter", "explication": "Miam ! Un petit creux sous la mer ?" },
+        "en": { "nom": "A snack", "explication": "Yum! Feeling peckish under the sea?" } },
+      { "emoji": "📚", "bon": true,
+        "fr": { "nom": "Un livre", "explication": "Une histoire, ça marche même sans réseau !" },
+        "en": { "nom": "A book", "explication": "A story works even without a network!" } },
+      { "emoji": "🐘", "bon": false,
+        "fr": { "nom": "Un éléphant", "explication": "Beaucoup trop gros pour la valise !" },
+        "en": { "nom": "An elephant", "explication": "Far too big for the suitcase!" } },
+      { "emoji": "🛁", "bon": false,
+        "fr": { "nom": "Une baignoire", "explication": "On prendra un bain en arrivant." },
+        "en": { "nom": "A bathtub", "explication": "We'll have a bath when we arrive." } },
+      { "emoji": "⛄", "bon": false,
+        "fr": { "nom": "Un bonhomme de neige", "explication": "Il fondrait dans la voiture !" },
+        "en": { "nom": "A snowman", "explication": "It would melt in the car!" } },
+      { "emoji": "🦈", "bon": false,
+        "fr": { "nom": "Un requin", "explication": "Les requins restent dans la mer, pas dans la valise." },
+        "en": { "nom": "A shark", "explication": "Sharks stay in the sea, not in the suitcase." } }
+    ],
+    "capitaine": [
+      { "emoji": "🛂", "bon": true,
+        "fr": { "nom": "Le passeport", "explication": "Depuis octobre 2021, la carte d'identité ne suffit plus pour entrer au Royaume-Uni pour la plupart des citoyens européens." },
+        "en": { "nom": "Your passport", "explication": "Since October 2021, most EU citizens can no longer enter the UK with just an ID card." } },
+      { "emoji": "🔌", "bon": true,
+        "fr": { "nom": "Un adaptateur de prise", "explication": "Les prises britanniques (type G) ont 3 broches : sans adaptateur, pas de recharge." },
+        "en": { "nom": "A plug adapter", "explication": "British sockets (type G) have 3 pins: no adapter, no charging." } },
+      { "emoji": "💷", "bon": true,
+        "fr": { "nom": "Des livres sterling ou une carte bancaire", "explication": "Au Royaume-Uni, on paie en livres sterling (£)." },
+        "en": { "nom": "Pounds sterling or a bank card", "explication": "In the UK, you pay in pounds sterling (£)." } },
+      { "emoji": "🪪", "bon": true,
+        "fr": { "nom": "Le permis de conduire", "explication": "Avec le Shuttle, on voyage avec sa voiture : il faut pouvoir conduire en arrivant." },
+        "en": { "nom": "Your driving licence", "explication": "On the Shuttle you travel with your car: you'll drive off on arrival." } },
+      { "emoji": "🦺", "bon": true,
+        "fr": { "nom": "Un gilet de sécurité", "explication": "Obligatoire dans la voiture en France, et utile partout en cas de panne." },
+        "en": { "nom": "A hi-vis vest", "explication": "Compulsory in cars in France, and useful anywhere if you break down." } },
+      { "emoji": "🥪", "bon": true,
+        "fr": { "nom": "Un pique-nique", "explication": "Un en-cas fait passer les 35 minutes de traversée." },
+        "en": { "nom": "A picnic", "explication": "A snack helps the 35-minute crossing go by." } },
+      { "emoji": "🛶", "bon": false,
+        "fr": { "nom": "Un kayak, au cas où", "explication": "Inutile : le Shuttle vous transporte sous la mer, bien au sec." },
+        "en": { "nom": "A kayak, just in case", "explication": "No need: the Shuttle carries you under the sea, nice and dry." } },
+      { "emoji": "💶", "bon": false,
+        "fr": { "nom": "Uniquement des euros en liquide", "explication": "Au Royaume-Uni, l'euro n'est pas la monnaie : prévoyez des livres ou une carte." },
+        "en": { "nom": "Only euros in cash", "explication": "The euro isn't the UK's currency: bring pounds or a card." } },
+      { "emoji": "🏖️", "bon": false,
+        "fr": { "nom": "Un parasol pour le tunnel", "explication": "Pas de soleil dans le tunnel : il est creusé dans la craie, sous le fond de la mer." },
+        "en": { "nom": "A parasol for the tunnel", "explication": "No sunshine in the tunnel: it's dug through chalk, under the seabed." } },
+      { "emoji": "🤿", "bon": false,
+        "fr": { "nom": "Un masque et un tuba", "explication": "Le tunnel est au sec : pas besoin de respirer sous l'eau !" },
+        "en": { "nom": "A mask and snorkel", "explication": "The tunnel is dry: no need to breathe underwater!" } },
+      { "emoji": "🗼", "bon": false,
+        "fr": { "nom": "Un plan de Tokyo", "explication": "Mieux vaut un plan de Londres ou de Calais !" },
+        "en": { "nom": "A map of Tokyo", "explication": "A map of London or Calais would help more!" } },
+      { "emoji": "🧊", "bon": false,
+        "fr": { "nom": "20 kg de glaçons", "explication": "Ils auront fondu avant l'arrivée… et la valise sera trempée." },
+        "en": { "nom": "20 kg of ice cubes", "explication": "They'll melt before you arrive… and soak the suitcase." } }
+    ]
+  },
+
+  "bilingue": {
+    "moussaillon": [
+      { "emoji": "🐟", "fr": "poisson", "en": "fish" },
+      { "emoji": "🍎", "fr": "pomme", "en": "apple" },
+      { "emoji": "🐶", "fr": "chien", "en": "dog" },
+      { "emoji": "☀️", "fr": "soleil", "en": "sun" },
+      { "emoji": "🌊", "fr": "mer", "en": "sea" }
+    ],
+    "capitaine": [
+      { "fr": "Bon voyage !", "en": "Have a good trip!" },
+      { "fr": "Où sont les toilettes ?", "en": "Where are the toilets?" },
+      { "fr": "Le quai", "en": "The platform" },
+      { "fr": "Un billet aller-retour", "en": "A return ticket" },
+      { "fr": "Je suis perdu", "en": "I'm lost" },
+      { "fr": "La sortie", "en": "The way out" }
+    ]
+  }
+}

@@ -7,7 +7,7 @@
  *
  * ⚠️ Changer CACHE_VERSION à chaque modification de la liste des fichiers.
  */
-const CACHE_VERSION = 'v6';
+const CACHE_VERSION = 'v7';
 const CACHE_NAME = 'traversee-' + CACHE_VERSION;
 
 // Chemins relatifs au dossier de sw.js → le module reste portable.
@@ -18,9 +18,15 @@ const FICHIERS = [
   './traversee.css',
   './traversee.js',
   './jeu.js',
+  './jeux/quiz.js',
+  './jeux/memory.js',
+  './jeux/voyageur.js',
+  './jeux/puzzle.js',
+  './jeux/bilingue.js',
   './lang/fr.json',
   './lang/en.json',
-  './data/questions.json'
+  './data/questions.json',
+  './data/jeux.json'
 ];
 
 // 1. Installation : on met tout en cache.

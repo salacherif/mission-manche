@@ -26,11 +26,17 @@
 
   <script src="traversee.js"></script>
   <script src="jeu.js"></script>
+  <!-- Un fichier par jeu : ils s'enregistrent dans l'espace « Pause en famille » -->
+  <script src="jeux/quiz.js"></script>
+  <script src="jeux/memory.js"></script>
+  <script src="jeux/voyageur.js"></script>
+  <script src="jeux/puzzle.js"></script>
+  <script src="jeux/bilingue.js"></script>
   <script>
     // Durée de la traversée : 3 min pour la démo (vraie traversée ≈ 35 min).
     // Astuce : ajouter ?duree=30 à l'URL pour une traversée de 30 secondes.
     Traversee.init({ swPath: 'sw.js', dureeMs: 3 * 60 * 1000 })
-      .then(() => Jeu.init({ questions: 'data/questions.json', nbQuestions: 8 }));
+      .then(() => Jeu.init({ questions: 'data/questions.json', jeux: 'data/jeux.json' }));
   </script>
 </body>
 </html>

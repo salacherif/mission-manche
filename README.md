@@ -46,20 +46,29 @@ Contraintes : frontend uniquement (HTML, CSS, JavaScript sans framework), aucun 
 - La traversée **reprend où elle en était** après un rechargement de la page, même hors ligne.
 - Un bouton **Arrêter** permet d'interrompre la traversée et de revenir à l'état normal.
 
-### Mini-jeu « Pause en famille »
-- **Quiz coopératif** : avant chaque question, la famille choisit qui répond.
-  - **🧒 Moussaillon** : questions simples avec emojis et très gros boutons.
-  - **🧑 Capitaine** : culture générale sur le tunnel, la Manche, la France et l'Angleterre.
-- Chaque bonne réponse accroche un wagon au **train de la famille**. Toute la famille gagne ensemble, avec un message encourageant à la fin.
-- Une **courte explication** suit chaque réponse.
-- **25 questions**, en français et en anglais ([data/questions.json](data/questions.json)). Le jeu suit la langue active : il passe en anglais au contrôle britannique, même s'il est ouvert.
-- **100 % hors ligne**, et la partie en cours est sauvegardée dans `localStorage`.
+### Espace « Pause en famille »
+- Titre **« On joue pendant la traversée ? »**, dans un style pastel (version assombrie dans le tunnel).
+- **Profil commun à tous les jeux** : 🧒 **Moussaillon** (enfant) ou 🧑 **Capitaine** (adulte).
+- **5 jeux**, chacun sur une carte avec illustration SVG, durée, bouton **Jouer**, puis **« Terminé · score »** et ses étoiles :
+
+| Jeu | Fichier | Moussaillon | Capitaine |
+|---|---|---|---|
+| ❓ Quiz de la Manche | [jeux/quiz.js](jeux/quiz.js) | questions simples avec emojis | culture générale sur le tunnel, la Manche, la France et l'Angleterre |
+| 🃏 Memory Express | [jeux/memory.js](jeux/memory.js) | 6 paires | 8 paires |
+| 🧳 Le Voyageur Malin | [jeux/voyageur.js](jeux/voyageur.js) | 8 objets amusants | 12 objets pratiques, chacun expliqué |
+| 🧩 Puzzle des Frontières | [jeux/puzzle.js](jeux/puzzle.js) | 6 pièces, numéros affichés | 9 pièces |
+| 💬 Défi Bilingue | [jeux/bilingue.js](jeux/bilingue.js) | 5 mots avec emojis | 6 phrases utiles en voyage |
+
+- **Train de la famille** : chaque jeu terminé fait avancer le train d'une gare et rapporte de 1 à 3 étoiles. On garde le meilleur résultat de chaque jeu, et tout le monde gagne ensemble.
+- **Sauvegarde dans `localStorage`** : les scores, et la partie en cours de chaque jeu (bouton **▶ Continuer**).
+- **FR et EN** : les jeux suivent la langue active et passent en anglais au contrôle britannique, même ouverts. Contenus dans [data/questions.json](data/questions.json) et [data/jeux.json](data/jeux.json).
+- **Au doigt et au clavier** : de gros boutons, sans glisser-déposer ni chronomètre. Le puzzle se joue en touchant deux pièces pour les échanger.
 
 ### Accessibilité
 - Tout se fait **au clavier** : boutons natifs, fenêtre `<dialog>` (Échap pour fermer), focus placé sur chaque nouvelle question.
 - **Focus toujours visible** et contrasté : anneau sombre sur fond clair, jaune sur fond sombre.
 - **Contrastes** d'au moins 4,5:1 pour les textes. Les bonnes et mauvaises réponses sont marquées par ✅/❌, pas seulement par la couleur.
-- **`aria-live`** sur la bannière réseau, les messages d'étape et les résultats du jeu.
+- **`aria-live`** sur la bannière réseau, les messages d'étape et chaque action des jeux (« Paire trouvée : poisson ! », « Pièces 3 et 5 échangées »…).
 - **`prefers-reduced-motion`** : aucune secousse ni animation.
 - **Gros boutons** : au moins 44 px.
 - **Adapté au téléphone** : la barre et le jeu se réorganisent sur petit écran.
@@ -71,12 +80,14 @@ Contraintes : frontend uniquement (HTML, CSS, JavaScript sans framework), aucun 
 index.html            page de démonstration
 traversee.css         styles (classes préfixées .traversee- et .jeu-)
 traversee.js          module : réseau, traversée, étapes, traductions
-jeu.js                mini-jeu « Pause en famille »
+jeu.js                espace « Pause en famille » (cartes, profil, train)
+jeux/*.js             un fichier par jeu (quiz, memory, voyageur, puzzle, bilingue)
 sw.js                 Service Worker (cache hors ligne)
 favicon.svg           icône
 lang/fr.json          textes en français
 lang/en.json          textes en anglais
 data/questions.json   questions du quiz (FR + EN)
+data/jeux.json        contenus des autres jeux (FR + EN)
 ```
 
 ## Lancer le projet
@@ -89,10 +100,10 @@ Les Service Workers ne fonctionnent pas si on ouvre le fichier en double-cliquan
 ## Tester le mode hors ligne (Chrome)
 
 1. Ouvrir la page une première fois avec le réseau. Le cache se remplit.
-2. **F12 → onglet Application → Service workers** : `sw.js` doit être indiqué *activated and is running*. Dans **Cache storage**, le cache `traversee-v6` doit contenir les 9 fichiers.
+2. **F12 → onglet Application → Service workers** : `sw.js` doit être indiqué *activated and is running*. Dans **Cache storage**, le cache `traversee-v7` doit contenir les 15 fichiers.
 3. **Onglet Network → menu « No throttling » → Offline**. La bannière rouge s'affiche.
 4. Recharger la page avec **F5** : elle s'affiche quand même (dans Network, la colonne *Size* indique « (ServiceWorker) »).
-5. Lancer **🚆 Mode Traversée** puis **🎲 Pause en famille** : tout fonctionne, y compris le passage en anglais.
+5. Lancer **🚆 Mode Traversée** puis **🎲 Pause en famille**, et jouer aux 5 jeux : tout fonctionne, y compris le passage en anglais.
 6. Remettre **No throttling** : la bannière verte « Réseau rétabli » s'affiche.
 
 **Astuces :**
@@ -104,7 +115,7 @@ Les Service Workers ne fonctionnent pas si on ouvre le fichier en double-cliquan
 ## Intégrer le module dans un autre projet
 
 ### 1. Copier les fichiers
-`traversee.css`, `traversee.js`, `jeu.js`, `sw.js`, `lang/`, `data/` et, si besoin, `favicon.svg`.
+`traversee.css`, `traversee.js`, `jeu.js`, `jeux/`, `sw.js`, `lang/`, `data/` et, si besoin, `favicon.svg`.
 
 ### 2. Ajouter dans la page
 ```html
@@ -120,9 +131,14 @@ Les Service Workers ne fonctionnent pas si on ouvre le fichier en double-cliquan
 
 <script src="traversee.js"></script>
 <script src="jeu.js"></script>
+<script src="jeux/quiz.js"></script>
+<script src="jeux/memory.js"></script>
+<script src="jeux/voyageur.js"></script>
+<script src="jeux/puzzle.js"></script>
+<script src="jeux/bilingue.js"></script>
 <script>
   Traversee.init({ swPath: 'sw.js', dureeMs: 35 * 60 * 1000 })
-    .then(() => Jeu.init({ questions: 'data/questions.json', nbQuestions: 8 }));
+    .then(() => Jeu.init({ questions: 'data/questions.json', jeux: 'data/jeux.json' }));
 </script>
 ```
 La bannière réseau, la barre de traversée, les messages, les lumières du tunnel et la fenêtre du jeu sont **créés automatiquement**.
@@ -155,3 +171,6 @@ document.addEventListener('traversee:etape', (e) => {
 ```
 - **Événements** : `traversee:debut`, `traversee:etape`, `traversee:progression`, `traversee:langue`, `traversee:reseau`, `traversee:fin`, `traversee:arret`.
 - **Méthodes** : `Traversee.demarrer()`, `arreter()`, `changerLangue('en')`, `t('cle')`, `langue()`, `simulerCoupure(true)`, `estHorsLigne()`, `ajouterAction(bouton)` (ajoute un bouton dans la barre du bas).
+
+### Ajouter un jeu
+Créer `jeux/mon-jeu.js` (sur le modèle de [jeux/memory.js](jeux/memory.js)), qui appelle `Jeu.enregistrer({ id, emoji, couleur, titre, desc, duree, illustration, creer })`. Ensuite, ajouter son `<script>` dans la page, ses textes dans `lang/*.json`, et le fichier dans la liste du cache de `sw.js`.
