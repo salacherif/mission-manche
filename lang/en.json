@@ -78,6 +78,7 @@
   "resume.coups": "{n} moves",
   "resume.erreurs": "{n} mistake(s)",
   "resume.objets": "{score}/{max} items",
+  "resume.erreursTemps": "{n} mistake(s) · {temps}",
 
   "jeux.quiz.titre": "Channel Quiz",
   "jeux.quiz.desc": "Questions about the tunnel, the sea and our two countries.",
@@ -88,7 +89,7 @@
   "jeux.puzzle.titre": "Borders Puzzle",
   "jeux.puzzle.desc": "Put the map back together, from Folkestone to Calais.",
   "jeux.bilingue.titre": "Bilingual Challenge",
-  "jeux.bilingue.desc": "Match each French word with its English word.",
+  "jeux.bilingue.desc": "Match travel words with their English translation.",
 
   "quiz.question": "Question {n} of {total}",
   "quiz.bravo": "✅ Well done! That's right.",
@@ -124,12 +125,14 @@
   "puzzle.modele": "Model",
   "puzzle.modeleAlt": "Complete map: England and Folkestone top left, France and Calais bottom right, the Channel and the tunnel in between.",
 
-  "bilingue.consigne": "Tap a word, then its translation in the other column.",
+  "bilingue.consigne": "Tap a French word on the left, then its English translation on the right.",
   "bilingue.compteur": "Pairs: {ok}/{total} · Mistakes: {n}",
   "bilingue.colonne.fr": "French",
   "bilingue.colonne.en": "English",
   "bilingue.choisi": "“{mot}” selected. Tap its translation.",
   "bilingue.bravo": "🎉 Well done: {a} = {b}!",
   "bilingue.essaie": "Try again: {a} ≠ {b}.",
-  "bilingue.trouve": "pair found"
+  "bilingue.trouve": "pair found",
+  "bilingue.dabord": "First pick a French word, on the left.",
+  "bilingue.chronoLabel": "Time elapsed"
 }

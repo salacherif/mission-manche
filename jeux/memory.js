@@ -87,7 +87,7 @@
           }, el('span', { 'aria-hidden': 'true' }, visible ? defs[c].emoji : '?'));
         }));
 
-        ctx.zone.replaceChildren(
+        ctx.remplir(
           el('p', { class: 'jeu-consigne' }, t('memory.consigne')),
           el('p', { class: 'jeu-compteur' }, t('memory.compteur', {
             n: etat.coups, trouvees: etat.trouvees.length / 2, total: etat.cartes.length / 2

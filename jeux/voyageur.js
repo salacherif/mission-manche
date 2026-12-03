@@ -82,7 +82,7 @@
             el('span', { class: 'voyageur-explication' }, tx.explication));
         }));
 
-        ctx.zone.replaceChildren(
+        ctx.remplir(
           el('p', { class: 'jeu-consigne' }, t('voyageur.consigne', { n: nbBons })),
           etat.valide
             ? el('h3', { class: 'jeu-question', tabindex: '-1', 'data-focus': 'resultat' },

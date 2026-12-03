@@ -126,7 +126,7 @@
             ok ? el('span', { class: 'puzzle-ok', 'aria-hidden': 'true' }, '✓') : null);
         }));
 
-        ctx.zone.replaceChildren(
+        ctx.remplir(
           el('p', { class: 'jeu-consigne' }, t('puzzle.consigne')),
           el('p', { class: 'jeu-compteur' }, t('puzzle.compteur', { n: etat.coups, ok: bienPlacees(), total: n })),
           el('div', { class: 'puzzle-zone' },

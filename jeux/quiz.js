@@ -87,7 +87,7 @@
           }, prefixe + tq.choix[k]);
         });
 
-        ctx.zone.replaceChildren(
+        ctx.remplir(
           el('p', { class: 'jeu-compteur' }, t('quiz.question', { n: etat.i + 1, total: etat.ids.length })),
           enfant && q.emoji ? el('div', { class: 'jeu-emoji', 'aria-hidden': 'true' }, q.emoji) : null,
           el('h3', { id: 'quiz-question', class: 'jeu-question', tabindex: '-1', 'data-focus': 'question' }, tq.question),

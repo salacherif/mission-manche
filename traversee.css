@@ -1051,8 +1051,35 @@ button.voyageur-objet {
   padding: 0;
   list-style: none;
 }
+.bilingue-infos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+.bilingue-chrono {
+  margin: 0 0 0.75rem;
+  padding: 0.15rem 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--p-surface);
+  border: 2px solid var(--p-bord);
+  border-radius: 999px;
+}
+.bilingue-indice {
+  margin: 0 0 0.75rem;
+  padding: 0.4rem 0.75rem;
+  font-weight: 700;
+  background: var(--p-beurre);
+  border-radius: 0.75rem;
+}
 .bilingue-mot {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   width: 100%;
   min-height: 3.25rem;
   padding: 0.5rem 0.75rem;
@@ -1068,21 +1095,43 @@ button.voyageur-objet {
   background: var(--p-choisi);
   border-color: var(--p-accent);
 }
+.bilingue-mot:hover:not([aria-disabled="true"]) {
+  border-color: var(--p-accent);
+}
+.bilingue-avec-dessin {
+  justify-content: flex-start;
+}
+.bilingue-dessin svg {
+  display: block;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+/* Bonne paire : menthe (+ ✓ et numéro de paire, pas seulement la couleur) */
 .bilingue-trouve {
-  color: var(--p-bon-texte);
-  background: var(--p-bon-fond);
-  border-color: currentColor;
+  color: var(--p-texte);
+  background: var(--p-menthe);
+  border-color: var(--p-bon-texte);
   cursor: default;
 }
 .bilingue-num {
-  display: inline-block;
-  min-width: 1.5rem;
-  margin-right: 0.4rem;
-  font-size: 0.9rem;
-  line-height: 1.5rem;
-  color: var(--p-surface);
+  padding: 0 0.45rem;
+  font-size: 0.85rem;
+  line-height: 1.4rem;
+  color: var(--p-bon-fond);
   background: var(--p-bon-texte);
   border-radius: 999px;
+}
+/* Erreur : petite secousse douce + couleur un instant */
+.bilingue-erreur {
+  background: var(--p-faux-fond);
+  border-color: var(--p-faux-texte);
+  animation: bilingue-secousse 0.5s ease-in-out;
+}
+@keyframes bilingue-secousse {
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
 }
 
 /* ---- Téléphone : plein écran, tout au doigt ---- */
@@ -1120,12 +1169,14 @@ button.voyageur-objet {
   .voyageur-liste { grid-template-columns: 1fr 1fr; }
   .voyageur-objet { min-height: 6rem; }
   .puzzle-modele { flex-basis: 8rem; }
-  .bilingue-mot { padding: 0.4rem 0.5rem; font-size: 0.98rem; }
+  .bilingue-mot { min-height: 3rem; padding: 0.35rem 0.5rem; font-size: 0.98rem; }
+  .bilingue-dessin svg { width: 1.9rem; height: 1.9rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .jeu-attention,
-  .memory-visible span {
+  .memory-visible span,
+  .bilingue-erreur {
     animation: none;
   }
   .espace-voie-faite,

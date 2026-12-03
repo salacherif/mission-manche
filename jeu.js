@@ -14,7 +14,7 @@
  *     illustration: '<svg …>',
  *     creer(ctx, etatSauve) { …; return { rendre } }
  *   });
- * ctx : profil, zone, t, el, melanger, texte, langue, donnees,
+ * ctx : profil, zone, remplir(...enfants), t, el, melanger, texte, langue, donnees,
  *       annoncer(msg), sauver(etat), terminer({ score, max, etoiles, resume }), avecFocus(fn)
  *
  * Intégration (après traversee.js et les fichiers jeux/*.js) :
@@ -54,6 +54,12 @@
     });
     enfants.flat().forEach((c) => { if (c !== null && c !== undefined && c !== false) n.append(c); });
     return n;
+  }
+
+  // Remplace le contenu d'un élément en ignorant les null/false
+  // (replaceChildren(null) afficherait le texte « null »).
+  function remplir(noeud, ...enfants) {
+    noeud.replaceChildren(...enfants.flat().filter((c) => c !== null && c !== undefined && c !== false));
   }
 
   function melanger(tableau) {
@@ -190,7 +196,7 @@
       ? el('button', { type: 'button', class: 'traversee-lien espace-raz', 'data-focus': 'raz', onclick: toutRecommencer }, t('espace.raz'))
       : null;
 
-    ui.contenu.replaceChildren(el('p', { class: 'espace-intro' }, t('espace.intro')), profils, cartes, raz);
+    remplir(ui.contenu, el('p', { class: 'espace-intro' }, t('espace.intro')), profils, cartes, raz);
   }
 
   function carte(d) {
@@ -243,6 +249,7 @@
       profil: etat.enCours.profil,
       zone: ui.zone,
       t, el, melanger, texte, langue, donnees, annoncer, avecFocus,
+      remplir: (...enfants) => remplir(ui.zone, ...enfants),
       sauver: (e) => {
         if (etat.enCours && etat.enCours.id === id) { etat.enCours.etat = e; sauvegarder(); }
       },

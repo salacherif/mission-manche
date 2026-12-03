@@ -78,6 +78,7 @@
   "resume.coups": "{n} coups",
   "resume.erreurs": "{n} erreur(s)",
   "resume.objets": "{score}/{max} objets",
+  "resume.erreursTemps": "{n} erreur(s) · {temps}",
 
   "jeux.quiz.titre": "Quiz de la Manche",
   "jeux.quiz.desc": "Des questions sur le tunnel, la mer et nos deux pays.",
@@ -88,7 +89,7 @@
   "jeux.puzzle.titre": "Puzzle des Frontières",
   "jeux.puzzle.desc": "Reconstituez la carte, de Folkestone à Calais.",
   "jeux.bilingue.titre": "Défi Bilingue",
-  "jeux.bilingue.desc": "Reliez chaque mot français à son mot anglais.",
+  "jeux.bilingue.desc": "Associez les mots du voyage à leur traduction anglaise.",
 
   "quiz.question": "Question {n} sur {total}",
   "quiz.bravo": "✅ Bravo ! C'est la bonne réponse.",
@@ -124,12 +125,14 @@
   "puzzle.modele": "Modèle",
   "puzzle.modeleAlt": "Carte complète : l'Angleterre et Folkestone en haut à gauche, la France et Calais en bas à droite, la Manche et le tunnel au milieu.",
 
-  "bilingue.consigne": "Touchez un mot, puis sa traduction dans l'autre colonne.",
+  "bilingue.consigne": "Touchez un mot français à gauche, puis sa traduction anglaise à droite.",
   "bilingue.compteur": "Paires : {ok}/{total} · Erreurs : {n}",
   "bilingue.colonne.fr": "Français",
   "bilingue.colonne.en": "Anglais",
   "bilingue.choisi": "« {mot} » choisi. Touchez sa traduction.",
   "bilingue.bravo": "🎉 Bravo : {a} = {b} !",
   "bilingue.essaie": "Essaie encore : {a} ≠ {b}.",
-  "bilingue.trouve": "paire trouvée"
+  "bilingue.trouve": "paire trouvée",
+  "bilingue.dabord": "Choisissez d'abord un mot français, à gauche.",
+  "bilingue.chronoLabel": "Temps écoulé"
 }

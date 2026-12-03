@@ -57,7 +57,7 @@ Contraintes : frontend uniquement (HTML, CSS, JavaScript sans framework), aucun 
 | 🃏 Memory Express | [jeux/memory.js](jeux/memory.js) | 6 paires | 8 paires |
 | 🧳 Le Voyageur Malin | [jeux/voyageur.js](jeux/voyageur.js) | 8 objets amusants | 12 objets pratiques, chacun expliqué |
 | 🧩 Puzzle des Frontières | [jeux/puzzle.js](jeux/puzzle.js) | 6 pièces, numéros affichés | 9 pièces |
-| 💬 Défi Bilingue | [jeux/bilingue.js](jeux/bilingue.js) | 5 mots avec emojis | 6 phrases utiles en voyage |
+| 💬 Défi Bilingue | [jeux/bilingue.js](jeux/bilingue.js) | 6 mots de voyage avec un dessin SVG | 10 mots de voyage, sans dessin, avec chrono |
 
 - **Train de la famille** : chaque jeu terminé fait avancer le train d'une gare et rapporte de 1 à 3 étoiles. On garde le meilleur résultat de chaque jeu, et tout le monde gagne ensemble.
 - **Sauvegarde dans `localStorage`** : les scores, et la partie en cours de chaque jeu (bouton **▶ Continuer**).
@@ -100,7 +100,7 @@ Les Service Workers ne fonctionnent pas si on ouvre le fichier en double-cliquan
 ## Tester le mode hors ligne (Chrome)
 
 1. Ouvrir la page une première fois avec le réseau. Le cache se remplit.
-2. **F12 → onglet Application → Service workers** : `sw.js` doit être indiqué *activated and is running*. Dans **Cache storage**, le cache `traversee-v7` doit contenir les 15 fichiers.
+2. **F12 → onglet Application → Service workers** : `sw.js` doit être indiqué *activated and is running*. Dans **Cache storage**, le cache `traversee-v8` doit contenir les 15 fichiers.
 3. **Onglet Network → menu « No throttling » → Offline**. La bannière rouge s'affiche.
 4. Recharger la page avec **F5** : elle s'affiche quand même (dans Network, la colonne *Size* indique « (ServiceWorker) »).
 5. Lancer **🚆 Mode Traversée** puis **🎲 Pause en famille**, et jouer aux 5 jeux : tout fonctionne, y compris le passage en anglais.

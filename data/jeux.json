@@ -81,19 +81,24 @@
 
   "bilingue": {
     "moussaillon": [
-      { "emoji": "🐟", "fr": "poisson", "en": "fish" },
-      { "emoji": "🍎", "fr": "pomme", "en": "apple" },
-      { "emoji": "🐶", "fr": "chien", "en": "dog" },
-      { "emoji": "☀️", "fr": "soleil", "en": "sun" },
-      { "emoji": "🌊", "fr": "mer", "en": "sea" }
+      { "id": "valise", "fr": "valise", "en": "suitcase" },
+      { "id": "billet", "fr": "billet", "en": "ticket" },
+      { "id": "train", "fr": "train", "en": "train" },
+      { "id": "tunnel", "fr": "tunnel", "en": "tunnel" },
+      { "id": "mer", "fr": "mer", "en": "sea" },
+      { "id": "voiture", "fr": "voiture", "en": "car" }
     ],
     "capitaine": [
-      { "fr": "Bon voyage !", "en": "Have a good trip!" },
-      { "fr": "Où sont les toilettes ?", "en": "Where are the toilets?" },
-      { "fr": "Le quai", "en": "The platform" },
-      { "fr": "Un billet aller-retour", "en": "A return ticket" },
-      { "fr": "Je suis perdu", "en": "I'm lost" },
-      { "fr": "La sortie", "en": "The way out" }
+      { "id": "valise", "fr": "valise", "en": "suitcase" },
+      { "id": "billet", "fr": "billet", "en": "ticket" },
+      { "id": "douane", "fr": "douane", "en": "customs" },
+      { "id": "passeport", "fr": "passeport", "en": "passport" },
+      { "id": "quai", "fr": "quai", "en": "platform" },
+      { "id": "gare", "fr": "gare", "en": "station" },
+      { "id": "frontiere", "fr": "frontière", "en": "border" },
+      { "id": "horaires", "fr": "horaires", "en": "timetable" },
+      { "id": "retard", "fr": "retard", "en": "delay" },
+      { "id": "correspondance", "fr": "correspondance", "en": "connection" }
     ]
   }
 }
