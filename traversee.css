@@ -10,6 +10,7 @@
   --traversee-hauteur-barre: 0px; /* mis à jour par traversee.js */
   --traversee-fond: #ffffff;
   --traversee-texte: #1a1a1a;
+  --traversee-focus: #1a1a1a;   /* anneau de focus sur fond clair */
   color-scheme: light;
 }
 
@@ -17,7 +18,13 @@
 html.traversee-sombre {
   --traversee-fond: #0b1620;
   --traversee-texte: #e8eef2;
+  --traversee-focus: #ffd166;
   color-scheme: dark;
+}
+/* Sur les zones bleu foncé, le focus est jaune */
+.traversee-barre,
+.traversee-banniere {
+  --traversee-focus: #ffd166;
 }
 html.traversee-sombre .traversee-bouton:not(.traversee-bouton-arret) {
   border-color: #e8eef2;
@@ -38,6 +45,16 @@ body {
   margin: 0 auto;
   padding: 2rem 1rem;
 }
+.traversee-app h1 {
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
+  line-height: 1.2;
+}
+
+/* Focus clavier visible partout (y compris éléments du projet hôte) */
+:focus-visible {
+  outline: 4px solid var(--traversee-focus);
+  outline-offset: 3px;
+}
 
 /* ---- Boutons : grands, lisibles, focus bien visible ---- */
 .traversee-bouton {
@@ -56,12 +73,34 @@ body {
   filter: brightness(1.2);
 }
 .traversee-bouton:focus-visible {
-  outline: 4px solid var(--traversee-jaune);
+  outline: 4px solid var(--traversee-focus);
   outline-offset: 3px;
 }
 .traversee-bouton:disabled {
-  opacity: 0.7;
+  background: #4d6b7f; /* texte blanc : contraste 5,6:1, reste lisible */
   cursor: default;
+}
+
+/* Bouton discret de démonstration (« Simuler une coupure réseau ») */
+.traversee-demo {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid currentColor;
+  opacity: 0.85;
+}
+.traversee-lien {
+  min-height: 2.75rem; /* cible tactile ≥ 44 px */
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-size: 0.95rem;
+  color: inherit;
+  background: transparent;
+  border: 2px dashed currentColor;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.traversee-lien:hover {
+  border-style: solid;
 }
 
 /* ---- Bannière réseau : en haut, pleine largeur, dans le flux ----
@@ -126,17 +165,26 @@ html.traversee-active body {
   align-items: center;
   gap: 0.5rem 1rem;
   max-width: 64rem;
-  margin: 0 auto 0.75rem;
+  margin: 0 auto 0.5rem;
+}
+.traversee-textes {
+  flex: 1 1 14rem;
+  min-width: 0;
 }
 .traversee-etape {
-  flex: 1 1 16rem;
   margin: 0;
   font-size: 1.2rem;
   font-weight: 700;
+  line-height: 1.3;
 }
 .traversee-temps {
   margin: 0;
+  font-size: 1rem;
   font-variant-numeric: tabular-nums;
+}
+.traversee-actions {
+  display: flex;
+  gap: 0.5rem;
 }
 .traversee-bouton-arret {
   min-height: 3rem;
@@ -202,9 +250,30 @@ html.traversee-active body {
   transition: left 0.25s linear;
 }
 
+/* ---- Téléphone ---- */
 @media (max-width: 36rem) {
-  .traversee-gare { font-size: 0.9rem; }
+  body { font-size: 1.05rem; }
+  .traversee-app { padding: 1.25rem 1rem; }
+  .traversee-app > .traversee-bouton { width: 100%; }
+  .traversee-banniere { padding: 0.75rem 1rem; font-size: 1.05rem; }
+
+  .traversee-barre { padding: 0.5rem 0.75rem 0.75rem; }
+  .traversee-etape { font-size: 1.05rem; }
+  .traversee-temps { font-size: 0.95rem; }
+  .traversee-actions { width: 100%; }
+  .traversee-actions > .traversee-bouton {
+    flex: 1;
+    min-height: 3rem;
+    padding: 0.5rem;
+    font-size: 1rem;
+  }
+  .traversee-trajet { gap: 0.4rem; }
+  .traversee-gare { font-size: 0.85rem; }
+  .traversee-pays { font-size: 0.75rem; padding: 0 0.2rem; }
   .traversee-piste { margin-inline: 0.5rem; }
+  .traversee-train { font-size: 1.6rem; }
+
+  .traversee-toast { padding: 0.75rem 1rem; font-size: 1.05rem; }
 }
 
 /* ---- Toasts : messages des événements, au-dessus de la barre ---- */
@@ -323,11 +392,6 @@ html.traversee-sombre {
   --jeu-faux-texte: #ffd0cc;
 }
 
-/* Barre de traversée : zone des boutons ajoutés par d'autres modules */
-.traversee-actions {
-  display: flex;
-  gap: 0.5rem;
-}
 .jeu-bouton-ouvrir {
   min-height: 3rem;
   font-size: 1.1rem;
@@ -359,7 +423,7 @@ html.traversee-sombre {
   background: rgba(0, 10, 20, 0.7);
 }
 .jeu :focus-visible {
-  outline: 4px solid var(--traversee-jaune);
+  outline: 4px solid var(--traversee-focus);
   outline-offset: 3px;
 }
 .jeu h3:focus {
@@ -417,10 +481,12 @@ html.traversee-sombre {
 }
 .jeu-wagon {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
-  width: 1.9rem;
-  height: 1.9rem;
+  width: clamp(1.1rem, 5.5vw, 1.9rem);
+  height: clamp(1.1rem, 5.5vw, 1.9rem);
+  font-size: clamp(0.9rem, 4.5vw, 1.6rem);
   border: 2px dashed var(--jeu-bord);
   border-radius: 0.3rem;
   opacity: 0.6;
@@ -572,6 +638,26 @@ html.traversee-sombre {
   color: inherit;
   background: transparent;
   border-color: currentColor;
+}
+
+/* Jeu sur téléphone : plein écran ou presque */
+@media (max-width: 36rem) {
+  .jeu {
+    width: calc(100% - 0.75rem);
+    max-height: calc(100dvh - 0.75rem);
+    padding: 0.75rem;
+  }
+  .jeu-entete h2 { font-size: 1.25rem; }
+  .jeu-corps h3 { font-size: 1.15rem; margin: 0.25rem 0 0.75rem; }
+  .jeu-train { font-size: 1.2rem; }
+  .jeu-profils { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .jeu-profil { min-height: 6rem; padding: 0.6rem; }
+  .jeu-profil-nom { font-size: 1.2rem; }
+  .jeu-profil-desc { font-size: 0.95rem; }
+  .jeu-emoji { font-size: 3rem; }
+  .jeu-choix { font-size: 1.05rem; }
+  .jeu-enfant .jeu-choix { min-height: 4rem; font-size: 1.35rem; }
+  .jeu-pied > .traversee-bouton { flex: 1 1 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

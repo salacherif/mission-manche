@@ -5,19 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#003b5c">
   <title>Mission sous la Manche</title>
-  <!-- Icône intégrée : évite une requête favicon.ico en erreur (404) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚆</text></svg>">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="traversee.css">
 </head>
 <body>
-  <!-- La bannière réseau et la barre de traversée sont créées par traversee.js -->
+  <!-- La bannière réseau, la barre de traversée et les messages sont créés par traversee.js.
+       Les textes ci-dessous sont remplacés par ceux de lang/fr.json ou lang/en.json (data-i18n). -->
 
   <main class="traversee-app">
-    <!-- data-i18n : texte traduit depuis lang/fr.json et lang/en.json -->
     <h1 data-i18n="app.titre">Mission sous la Manche</h1>
     <p data-i18n="app.intro">Mode « Traversée sous la Manche » : l'application continue de fonctionner, même sans réseau.</p>
 
     <button id="traversee-demarrer" class="traversee-bouton" type="button" data-i18n="traversee.demarrer">🚆 Mode Traversée</button>
+
+    <!-- Démo devant le jury : simule une coupure en plus de la vraie détection online/offline -->
+    <footer class="traversee-demo">
+      <button id="traversee-simuler" class="traversee-lien" type="button" data-i18n="demo.simulerCoupure">📡 Simuler une coupure réseau (démo)</button>
+    </footer>
   </main>
 
   <script src="traversee.js"></script>

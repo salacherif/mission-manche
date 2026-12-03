@@ -53,5 +53,14 @@
   "jeu.msgEncourage": "🌟 Great trip! You learned lots of things together. Play again?",
   "jeu.rejouer": "🔄 Play again",
   "jeu.retourVoyage": "Back to the journey",
-  "jeu.indisponible": "The game could not be loaded. Reload the page once online."
+  "jeu.indisponible": "The game could not be loaded. Reload the page once online.",
+
+  "traversee.arreter": "⏹ Stop",
+  "traversee.valeur": "{p}% of the journey — {temps}",
+  "gare.depart": "Folkestone",
+  "gare.arrivee": "Calais",
+  "pays.depart": "UK",
+  "pays.arrivee": "FR",
+  "demo.simulerCoupure": "📡 Simulate a network outage (demo)",
+  "demo.retablir": "📶 Restore the network (demo)"
 }

@@ -20,6 +20,7 @@
  *   traversee:etape        { id, index, progression, rattrapage }
  *   traversee:progression  { progression, restantMs }
  *   traversee:langue       { langue }
+ *   traversee:reseau       { horsLigne, simule }
  *   (Traversee.init renvoie une promesse : attendre avant d'appeler ajouterAction)
  *   traversee:fin          {}
  *   traversee:arret        { progression }
@@ -217,15 +218,31 @@
     ui.banniere.hidden = false;
   }
 
-  function surHorsLigne() {
-    document.documentElement.classList.add('traversee-hors-ligne');
-    afficherBanniere('reseau.horsLigne', 'hors-ligne'); // reste visible tant que c'est coupé
+  // État du réseau = vraie détection (online/offline) OU coupure simulée (démo).
+  const reseau = { horsLigne: false, simule: false };
+
+  function majReseau() {
+    const horsLigne = reseau.simule || !navigator.onLine;
+    if (horsLigne === reseau.horsLigne) return;
+    reseau.horsLigne = horsLigne;
+    document.documentElement.classList.toggle('traversee-hors-ligne', horsLigne);
+    if (horsLigne) {
+      afficherBanniere('reseau.horsLigne', 'hors-ligne'); // reste visible tant que c'est coupé
+    } else {
+      afficherBanniere('reseau.enLigne', 'en-ligne');
+      ui.minuterieBanniere = setTimeout(() => { ui.banniere.hidden = true; }, DUREE_MESSAGE_RETOUR);
+    }
+    emettre('traversee:reseau', { horsLigne, simule: reseau.simule });
   }
 
-  function surEnLigne() {
-    document.documentElement.classList.remove('traversee-hors-ligne');
-    afficherBanniere('reseau.enLigne', 'en-ligne');
-    ui.minuterieBanniere = setTimeout(() => { ui.banniere.hidden = true; }, DUREE_MESSAGE_RETOUR);
+  // Bouton discret « Simuler une coupure réseau » pour la démo devant le jury.
+  function simulerCoupure(actif) {
+    reseau.simule = typeof actif === 'boolean' ? actif : !reseau.simule;
+    if (ui.simuler) {
+      ui.simuler.dataset.i18n = reseau.simule ? 'demo.retablir' : 'demo.simulerCoupure';
+      ui.simuler.textContent = t(ui.simuler.dataset.i18n);
+    }
+    majReseau();
   }
 
   /* ------------------------------------------------------------------ */
@@ -237,24 +254,26 @@
     barre.dataset.i18nAriaLabel = 'traversee.progression';
     barre.hidden = true;
 
-    // Ligne 1 : étape en cours + temps restant + bouton Arrêter
+    // Ligne 1 : [étape en cours / temps restant] [boutons]
     const infos = creer('div', 'traversee-barre-infos');
+    const textes = creer('div', 'traversee-textes');
     ui.etape = creer('p', 'traversee-etape');
     ui.temps = creer('p', 'traversee-temps');
+    textes.append(ui.etape, ui.temps);
     ui.arret = creer('button', 'traversee-bouton traversee-bouton-arret', 'traversee.arreter');
     ui.arret.type = 'button';
     ui.arret.addEventListener('click', arreter);
     // Emplacement pour les boutons d'autres modules (ex. jeu.js) : Traversee.ajouterAction(el)
     ui.actions = creer('div', 'traversee-actions');
-    infos.append(ui.etape, ui.temps, ui.actions, ui.arret);
+    ui.actions.append(ui.arret);
+    infos.append(textes, ui.actions);
 
     // Ligne 2 : UK Folkestone ——🚆—— Calais FR (noms propres : non traduits)
     const trajet = creer('div', 'traversee-trajet');
     const depart = creer('span', 'traversee-gare');
-    const pays = (code) => { const s = creer('span', 'traversee-pays'); s.textContent = code; return s; };
-    depart.append(pays('UK'), ' Folkestone');
+    depart.append(creer('span', 'traversee-pays', 'pays.depart'), ' ', creer('span', null, 'gare.depart'));
     const arrivee = creer('span', 'traversee-gare');
-    arrivee.append('Calais ', pays('FR'));
+    arrivee.append(creer('span', null, 'gare.arrivee'), ' ', creer('span', 'traversee-pays', 'pays.arrivee'));
 
     ui.piste = creer('div', 'traversee-piste');
     ui.piste.setAttribute('role', 'progressbar');
@@ -319,7 +338,8 @@
     } else {
       ui.temps.textContent = t('traversee.arrive');
     }
-    ui.piste.setAttribute('aria-valuetext', `${Math.round(p)} % — ${ui.temps.textContent}`);
+    ui.piste.setAttribute('aria-valuetext',
+      t('traversee.valeur', { p: Math.round(p), temps: ui.temps.textContent }));
   }
 
   function majBoutonDemarrer() {
@@ -476,6 +496,7 @@
       swPath: 'sw.js',
       banniereId: 'traversee-banniere',
       boutonId: 'traversee-demarrer',
+      boutonSimulationId: 'traversee-simuler', // optionnel : bouton de démo
       cibleRemous: 'main',          // zone qui tremble (jamais <body> : la barre fixe bougerait)
       dossierLangues: 'lang/',
       langue: 'fr',                 // langue de l'interface hors contrôle britannique
@@ -498,12 +519,14 @@
     creerBanniere();
     creerBarre();
     creerToasts();
-    window.addEventListener('offline', surHorsLigne);
-    window.addEventListener('online', surEnLigne);
-    if (!navigator.onLine) surHorsLigne(); // page ouverte sans réseau
+    window.addEventListener('offline', majReseau);
+    window.addEventListener('online', majReseau);
+    majReseau(); // page ouverte sans réseau → bannière tout de suite
 
     ui.demarrer = document.getElementById(config.boutonId);
     if (ui.demarrer) ui.demarrer.addEventListener('click', demarrer);
+    ui.simuler = document.getElementById(config.boutonSimulationId);
+    if (ui.simuler) ui.simuler.addEventListener('click', () => simulerCoupure());
     majBoutonDemarrer();
     appliquerTraductions();
     reprendreSiBesoin();
@@ -516,7 +539,9 @@
     progression,
     changerLangue,
     t,
-    ajouterAction: (el) => ui.actions.append(el), // bouton visible pendant la traversée
+    ajouterAction: (el) => ui.actions.prepend(el), // bouton visible pendant la traversée
+    simulerCoupure,
+    estHorsLigne: () => reseau.horsLigne,
     langue: () => langue,
     etapes: () => config.etapes.slice(),
     etapeActuelle: () => (etat.indexEtape >= 0 ? config.etapes[etat.indexEtape] : null),

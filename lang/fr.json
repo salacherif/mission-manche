@@ -53,5 +53,14 @@
   "jeu.msgEncourage": "🌟 Beau voyage ! Vous avez appris plein de choses ensemble. On rejoue ?",
   "jeu.rejouer": "🔄 Rejouer",
   "jeu.retourVoyage": "Retour au voyage",
-  "jeu.indisponible": "Le jeu n'a pas pu être chargé. Rechargez la page une fois connecté."
+  "jeu.indisponible": "Le jeu n'a pas pu être chargé. Rechargez la page une fois connecté.",
+
+  "traversee.arreter": "⏹ Arrêter",
+  "traversee.valeur": "{p} % du trajet — {temps}",
+  "gare.depart": "Folkestone",
+  "gare.arrivee": "Calais",
+  "pays.depart": "UK",
+  "pays.arrivee": "FR",
+  "demo.simulerCoupure": "📡 Simuler une coupure réseau (démo)",
+  "demo.retablir": "📶 Rétablir le réseau (démo)"
 }

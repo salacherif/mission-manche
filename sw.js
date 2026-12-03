@@ -7,13 +7,14 @@
  *
  * ⚠️ Changer CACHE_VERSION à chaque modification de la liste des fichiers.
  */
-const CACHE_VERSION = 'v5';
+const CACHE_VERSION = 'v6';
 const CACHE_NAME = 'traversee-' + CACHE_VERSION;
 
 // Chemins relatifs au dossier de sw.js → le module reste portable.
 const FICHIERS = [
   './',
   './index.html',
+  './favicon.svg',
   './traversee.css',
   './traversee.js',
   './jeu.js',
@@ -98,7 +99,8 @@ self.addEventListener('fetch', (event) => {
         const accueil = await cache.match('./index.html');
         if (accueil) return accueil;
       }
-      return new Response('Contenu indisponible hors ligne.', {
+      // Le Service Worker n'a pas accès aux fichiers de langue : message bilingue.
+      return new Response('Contenu indisponible hors ligne. / Content unavailable offline.', {
         status: 503,
         headers: { 'Content-Type': 'text/plain; charset=utf-8' }
       });
