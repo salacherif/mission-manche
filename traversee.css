@@ -1,0 +1,62 @@
+/* Module « Traversée sous la Manche » — styles préfixés .traversee- pour éviter les conflits */
+
+:root {
+  --traversee-bleu: #003b5c;
+  --traversee-hors-ligne: #8a1c1c;
+  --traversee-en-ligne: #1b5e20;
+  --traversee-texte-clair: #ffffff;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.traversee-app {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 5rem 1rem 2rem;
+}
+
+/* ---- Bannière réseau ---- */
+.traversee-banniere {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1rem 1.25rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--traversee-texte-clair);
+  background: var(--traversee-bleu);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  animation: traversee-glisse 0.3s ease-out;
+}
+
+.traversee-banniere[hidden] {
+  display: none;
+}
+
+.traversee-banniere[data-etat="hors-ligne"] {
+  background: var(--traversee-hors-ligne);
+}
+
+.traversee-banniere[data-etat="en-ligne"] {
+  background: var(--traversee-en-ligne);
+}
+
+@keyframes traversee-glisse {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(0); }
+}
+
+/* ---- Accessibilité : pas d'animation si l'utilisateur le demande ---- */
+@media (prefers-reduced-motion: reduce) {
+  .traversee-banniere {
+    animation: none;
+  }
+}

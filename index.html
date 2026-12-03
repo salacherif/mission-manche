@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#003b5c">
+  <title>Mission sous la Manche</title>
+  <link rel="stylesheet" href="traversee.css">
+</head>
+<body>
+  <!-- Bannière réseau : annoncée aux lecteurs d'écran (role="status") -->
+  <div id="traversee-banniere" class="traversee-banniere" role="status" aria-live="polite" hidden></div>
+
+  <main class="traversee-app">
+    <h1>Mission sous la Manche</h1>
+    <p>Mode « Traversée sous la Manche » : l'application continue de fonctionner, même sans réseau.</p>
+  </main>
+
+  <script src="traversee.js"></script>
+  <script src="jeu.js"></script>
+  <script>
+    // Démarrage du module (chemin du Service Worker relatif à cette page)
+    Traversee.init({ swPath: 'sw.js' });
+  </script>
+</body>
+</html>
