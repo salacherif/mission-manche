@@ -1,4 +1,17 @@
 {
   "reseau.horsLigne": "📴 No network. Don't worry: the app keeps working offline.",
-  "reseau.enLigne": "📶 Network restored. Everything is back to normal."
+  "reseau.enLigne": "📶 Network restored. Everything is back to normal.",
+  "traversee.demarrer": "🚆 Crossing mode",
+  "traversee.enCours": "🚆 Crossing in progress…",
+  "traversee.arreter": "⏹ Stop the crossing",
+  "traversee.fermer": "✔ Close",
+  "traversee.arrive": "You have arrived!",
+  "etape.embarquement": "🚏 Boarding in Folkestone",
+  "etape.controle-uk": "🛂 UK border control",
+  "etape.entree-tunnel": "🚇 Entering the Channel Tunnel",
+  "etape.remous": "〰️ Bumpy section",
+  "etape.pause-famille": "🎲 Family break",
+  "etape.sortie-tunnel": "🌤️ Leaving the tunnel",
+  "etape.cote-francais": "🥖 Back on the French side",
+  "etape.arrivee": "🏁 Arrival in Calais"
 }

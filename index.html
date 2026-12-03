@@ -5,22 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#003b5c">
   <title>Mission sous la Manche</title>
+  <!-- Icône intégrée : évite une requête favicon.ico en erreur (404) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚆</text></svg>">
   <link rel="stylesheet" href="traversee.css">
 </head>
 <body>
-  <!-- Bannière réseau : annoncée aux lecteurs d'écran (role="status") -->
-  <div id="traversee-banniere" class="traversee-banniere" role="status" aria-live="polite" hidden></div>
+  <!-- La bannière réseau et la barre de traversée sont créées par traversee.js -->
 
   <main class="traversee-app">
     <h1>Mission sous la Manche</h1>
     <p>Mode « Traversée sous la Manche » : l'application continue de fonctionner, même sans réseau.</p>
+
+    <button id="traversee-demarrer" class="traversee-bouton" type="button">🚆 Mode Traversée</button>
   </main>
 
   <script src="traversee.js"></script>
   <script src="jeu.js"></script>
   <script>
-    // Démarrage du module (chemin du Service Worker relatif à cette page)
-    Traversee.init({ swPath: 'sw.js' });
+    // Durée de la traversée : 3 min pour la démo (vraie traversée ≈ 35 min).
+    // Astuce : ajouter ?duree=30 à l'URL pour une traversée de 30 secondes.
+    Traversee.init({ swPath: 'sw.js', dureeMs: 3 * 60 * 1000 });
   </script>
 </body>
 </html>

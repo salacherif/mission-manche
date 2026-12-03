@@ -1,4 +1,17 @@
 {
   "reseau.horsLigne": "📴 Réseau coupé. Pas d'inquiétude : l'application continue de fonctionner hors ligne.",
-  "reseau.enLigne": "📶 Réseau rétabli. Tout fonctionne normalement."
+  "reseau.enLigne": "📶 Réseau rétabli. Tout fonctionne normalement.",
+  "traversee.demarrer": "🚆 Mode Traversée",
+  "traversee.enCours": "🚆 Traversée en cours…",
+  "traversee.arreter": "⏹ Arrêter la traversée",
+  "traversee.fermer": "✔ Fermer",
+  "traversee.arrive": "Vous êtes arrivés !",
+  "etape.embarquement": "🚏 Embarquement à Folkestone",
+  "etape.controle-uk": "🛂 Contrôle britannique",
+  "etape.entree-tunnel": "🚇 Entrée dans le tunnel sous la Manche",
+  "etape.remous": "〰️ Zone de remous",
+  "etape.pause-famille": "🎲 Pause en famille",
+  "etape.sortie-tunnel": "🌤️ Sortie du tunnel",
+  "etape.cote-francais": "🥖 Retour côté français",
+  "etape.arrivee": "🏁 Arrivée à Calais"
 }
