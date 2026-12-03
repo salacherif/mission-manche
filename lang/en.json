@@ -16,6 +16,12 @@
   "traversee.arriveeDansSec": "Arriving in {sec} s",
   "traversee.arrive": "You have arrived!",
 
+  "trajet.titre": "Your journey",
+  "trajet.description": "Cross-section of the Channel: the white cliffs of Folkestone on the left, the Calais coast on the right, the sea above and, below, the tunnel where the Shuttle runs.",
+  "trajet.attente": "The Shuttle is waiting to leave Folkestone.",
+  "trajet.enCours": "The Shuttle has covered {p}% of the journey.",
+  "trajet.arrive": "The Shuttle has arrived in Calais!",
+
   "etape.embarquement": "🚏 Boarding in Folkestone",
   "etape.remous": "〰️ Bumpy section",
   "etape.entree-tunnel": "🚇 In the Channel Tunnel",

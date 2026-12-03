@@ -16,12 +16,12 @@
     duree: { moussaillon: 3, capitaine: 4 },
     illustration: `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg">
       <g transform="rotate(-10 58 50)">
-        <rect x="35" y="18" width="46" height="64" rx="8" fill="#e6defb" stroke="#3d5a80" stroke-width="3"/>
-        <path d="M46 30l24 40M70 30L46 70" stroke="#b9a8ef" stroke-width="4" stroke-linecap="round"/>
+        <rect x="35" y="18" width="46" height="64" rx="8" fill="#BFE3EC" stroke="#127A93" stroke-width="3"/>
+        <path d="M46 30l24 40M70 30L46 70" stroke="#6FC0D3" stroke-width="4" stroke-linecap="round"/>
       </g>
       <g transform="rotate(10 102 50)">
-        <rect x="79" y="18" width="46" height="64" rx="8" fill="#fff" stroke="#3d5a80" stroke-width="3"/>
-        <path d="M102 34l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#ffd166" stroke="#3d5a80" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="79" y="18" width="46" height="64" rx="8" fill="#fff" stroke="#127A93" stroke-width="3"/>
+        <path d="M102 34l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#FFD873" stroke="#127A93" stroke-width="2" stroke-linejoin="round"/>
       </g>
     </svg>`,
 

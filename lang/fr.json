@@ -16,6 +16,12 @@
   "traversee.arriveeDansSec": "Arrivée dans {sec} s",
   "traversee.arrive": "Vous êtes arrivés !",
 
+  "trajet.titre": "Votre trajet",
+  "trajet.description": "Coupe de la Manche : les falaises blanches de Folkestone à gauche, la côte de Calais à droite, la mer au-dessus et, en dessous, le tunnel où roule le Shuttle.",
+  "trajet.attente": "Le Shuttle attend au départ de Folkestone.",
+  "trajet.enCours": "Le Shuttle a parcouru {p} % du trajet.",
+  "trajet.arrive": "Le Shuttle est arrivé à Calais !",
+
   "etape.embarquement": "🚏 Embarquement à Folkestone",
   "etape.remous": "〰️ Zone de remous",
   "etape.entree-tunnel": "🚇 Dans le tunnel sous la Manche",

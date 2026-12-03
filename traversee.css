@@ -1,58 +1,222 @@
 /* Module « Traversée sous la Manche » — styles préfixés .traversee- pour éviter les conflits */
 
+/* ================================================================== */
+/* Palette (maquette validée) — tout le site et l'espace jeux          */
+/* ================================================================== */
 :root {
-  --traversee-bleu: #003b5c;
-  --traversee-bleu-nuit: #00111c;
-  --traversee-jaune: #ffd166;
-  --traversee-hors-ligne: #8a1c1c;
-  --traversee-en-ligne: #1b5e20;
-  --traversee-texte-clair: #ffffff;
+  --tv-fond: #EEF6F8;
+  --tv-carte: #FFFFFF;
+  --tv-texte: #1F3A4D;            /* 11,9:1 sur le fond */
+  --tv-texte-2: #4E6676;          /* 5,5:1 sur le fond */
+  --tv-primaire: #127A93;         /* texte blanc : 5,0:1 */
+  --tv-primaire-survol: #0E6176;
+  --tv-primaire-texte: #FFFFFF;
+  --tv-sable: #F6D9A8;            /* bouton secondaire, étiquettes */
+  --tv-sable-texte: #1F3A4D;
+  --tv-etiquette-texte: #6E4515;  /* 6,1:1 sur le sable */
+  --tv-doux: #BFE3EC;
+  --tv-doux-2: #B5DCE6;
+  --tv-pilule: #E4EEF2;
+  --tv-reponse: #F3F8FA;
+  --tv-barre-fond: #DDEEF3;
+  --tv-barre-plein: #6FC0D3;
+  --tv-bon-bord: #3FB984;
+  --tv-bon-fond: #D5F2E4;
+  --tv-bon-texte: #2F7D5B;        /* bordures, pastilles, gros textes */
+  --tv-badge-bon: #2F7D5B;        /* pastille verte, texte blanc 5,0:1 */
+  --tv-badge-bon-texte: #FFFFFF;
+  --tv-corail: #F59E6B;
+  --tv-soleil: #FFD873;
+  --tv-ciel: #BEE0F5;
+  --tv-vague: #BFE3EC;
+  --tv-bord: #B5DCE6;
+  --tv-desactive: #4E6676;        /* bouton désactivé, texte blanc 6,0:1 */
+  --tv-focus: #1F3A4D;
+  --tv-ombre: 0 6px 24px rgba(31, 58, 77, 0.12);
+
+  /* Dessin du trajet */
+  --tj-ciel: #F3F8FA;
+  --tj-soleil: #FFD873;
+  --tj-falaise: #FFFFFF;
+  --tj-falaise-trait: #B5DCE6;
+  --tj-herbe: #8FD0A3;
+  --tj-cote: #BDE5CB;
+  --tj-mer: #BEE0F5;
+  --tj-vague: #8FC4EA;
+  --tj-fond-marin: #F3DDBF;
+  --tj-tunnel: #DDEEF3;
+  --tj-tunnel-bord: #B5DCE6;
+  --tj-tunnel-fait: #9DD3E0;
+  --tj-texte: #1F3A4D;
+
+  /* Anciens noms (gardés pour la compatibilité du module) */
+  --traversee-fond: var(--tv-fond);
+  --traversee-texte: var(--tv-texte);
+  --traversee-focus: var(--tv-focus);
+  --traversee-jaune: var(--tv-soleil);
+  --traversee-texte-clair: #FFFFFF;
   --traversee-hauteur-barre: 0px; /* mis à jour par traversee.js */
-  --traversee-fond: #ffffff;
-  --traversee-texte: #1a1a1a;
-  --traversee-focus: #1a1a1a;   /* anneau de focus sur fond clair */
   color-scheme: light;
 }
 
-/* ---- Mode sombre (dans le tunnel) ---- */
+/* ---- Mode sombre (dans le tunnel) : mêmes teintes, version nuit ---- */
 html.traversee-sombre {
-  --traversee-fond: #0b1620;
-  --traversee-texte: #e8eef2;
-  --traversee-focus: #ffd166;
+  --tv-fond: #13252F;
+  --tv-carte: #1C3441;
+  --tv-texte: #E8F1F4;            /* 12,4:1 sur les cartes */
+  --tv-texte-2: #A9BEC8;          /* 6,7:1 sur les cartes */
+  --tv-primaire: #7CC6D6;         /* texte #13252F : 8,2:1 */
+  --tv-primaire-survol: #9AD4E1;
+  --tv-primaire-texte: #13252F;
+  --tv-sable: #E9C99A;
+  --tv-sable-texte: #13252F;
+  --tv-etiquette-texte: #13252F;
+  --tv-doux: #24414F;
+  --tv-doux-2: #2A4A59;
+  --tv-pilule: #24414F;
+  --tv-reponse: #213C4A;
+  --tv-barre-fond: #24414F;
+  --tv-barre-plein: #7CC6D6;
+  --tv-bon-bord: #8FD8B8;
+  --tv-bon-fond: #1F4A3C;
+  --tv-bon-texte: #8FD8B8;
+  --tv-badge-bon: #8FD8B8;
+  --tv-badge-bon-texte: #13252F;
+  --tv-ciel: #1C3441;
+  --tv-vague: #1C3441;
+  --tv-bord: #2F5263;
+  --tv-desactive: #A9BEC8;
+  --tv-focus: #E9C99A;
+  --tv-ombre: 0 6px 24px rgba(0, 0, 0, 0.35);
+
+  --tj-ciel: #1C3441;
+  --tj-soleil: #E9C99A;
+  --tj-falaise: #C9D9E0;
+  --tj-falaise-trait: #7FA3B3;
+  --tj-herbe: #5E9C74;
+  --tj-cote: #4F8A68;
+  --tj-mer: #2A5468;
+  --tj-vague: #7CC6D6;
+  --tj-fond-marin: #4B4234;
+  --tj-tunnel: #24414F;
+  --tj-tunnel-bord: #2F5263;
+  --tj-tunnel-fait: #4C8FA0;
+  --tj-texte: #E8F1F4;
   color-scheme: dark;
 }
-/* Sur les zones bleu foncé, le focus est jaune */
-.traversee-barre,
-.traversee-banniere {
-  --traversee-focus: #ffd166;
-}
-html.traversee-sombre .traversee-bouton:not(.traversee-bouton-arret) {
-  border-color: #e8eef2;
-}
 
+html {
+  background: var(--tv-fond);
+  transition: background-color 0.8s ease;
+}
 body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
+  overflow-x: hidden;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 1.125rem;
   line-height: 1.5;
-  color: var(--traversee-texte);
-  background: var(--traversee-fond);
-  transition: background-color 0.8s ease, color 0.8s ease;
+  color: var(--tv-texte);
+  transition: color 0.8s ease;
 }
 
+/* ---- Décor : cercle sable en haut à droite, cercle ciel à gauche ---- */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  transition: background-color 0.8s ease;
+}
+body::before {
+  top: -9rem;
+  right: -7rem;
+  width: 26rem;
+  height: 26rem;
+  background: var(--tv-sable);
+}
+body::after {
+  top: 22rem;
+  left: -6rem;
+  width: 13rem;
+  height: 13rem;
+  background: var(--tv-ciel);
+}
+html.traversee-sombre body::before { background: #1C3441; }
+html.traversee-sombre body::after { background: #1A3340; }
+
+/* Vagues en bas de page */
+.traversee-vagues {
+  margin-top: auto;
+  line-height: 0;
+  pointer-events: none;
+}
+.traversee-vagues svg {
+  display: block;
+  width: 100%;
+  height: 5rem;
+}
+.traversee-vagues .vague-1 { fill: var(--tv-vague); }
+.traversee-vagues .vague-2 { fill: var(--tv-ciel); }
+html.traversee-sombre .traversee-vagues .vague-2 { fill: #24414F; }
+
 .traversee-app {
+  box-sizing: border-box;
+  width: 100%;
   max-width: 48rem;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 1.5rem 1rem 2rem;
 }
-.traversee-app h1 {
+
+/* ---- En-tête : logo en haut à gauche ---- */
+.traversee-entete {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+.traversee-logo {
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+}
+.traversee-logo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.traversee-entete h1 {
+  margin: 0;
   font-size: clamp(1.6rem, 6vw, 2.4rem);
-  line-height: 1.2;
+  line-height: 1.15;
+}
+
+/* ---- Cartes blanches ---- */
+.traversee-carte {
+  margin: 0 0 1.25rem;
+  padding: 1.25rem;
+  background: var(--tv-carte);
+  border-radius: 1.25rem;
+  box-shadow: var(--tv-ombre);
+  transition: background-color 0.8s ease;
+}
+.traversee-carte > p:first-child {
+  margin-top: 0;
+}
+.traversee-carte h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.3rem;
 }
 
 /* Focus clavier visible partout (y compris éléments du projet hôte) */
 :focus-visible {
-  outline: 4px solid var(--traversee-focus);
+  outline: 4px solid var(--tv-focus);
   outline-offset: 3px;
 }
 
@@ -63,40 +227,49 @@ body {
   font: inherit;
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--traversee-texte-clair);
-  background: var(--traversee-bleu);
+  color: var(--tv-primaire-texte);
+  background: var(--tv-primaire);
   border: 2px solid transparent;
-  border-radius: 0.75rem;
+  border-radius: 999px;
   cursor: pointer;
+  transition: background-color 0.15s ease;
 }
-.traversee-bouton:hover:not(:disabled) {
-  filter: brightness(1.2);
+.traversee-bouton:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--tv-primaire-survol);
 }
 .traversee-bouton:focus-visible {
-  outline: 4px solid var(--traversee-focus);
+  outline: 4px solid var(--tv-focus);
   outline-offset: 3px;
 }
 .traversee-bouton:disabled {
-  background: #4d6b7f; /* texte blanc : contraste 5,6:1, reste lisible */
+  background: var(--tv-desactive);
   cursor: default;
+}
+/* Bouton secondaire : sable */
+.traversee-bouton-secondaire,
+.traversee-bouton-arret {
+  color: var(--tv-sable-texte);
+  background: var(--tv-sable);
+}
+.traversee-bouton-secondaire:hover:not(:disabled),
+.traversee-bouton-arret:hover:not(:disabled) {
+  background: var(--tv-sable);
+  border-color: var(--tv-sable-texte);
 }
 
 /* Bouton discret de démonstration (« Simuler une coupure réseau ») */
 .traversee-demo {
-  margin-top: 3rem;
-  padding-top: 1rem;
-  border-top: 1px solid currentColor;
-  opacity: 0.85;
+  margin-top: 2rem;
 }
 .traversee-lien {
   min-height: 2.75rem; /* cible tactile ≥ 44 px */
   padding: 0.4rem 0.9rem;
   font: inherit;
   font-size: 0.95rem;
-  color: inherit;
-  background: transparent;
-  border: 2px dashed currentColor;
-  border-radius: 0.5rem;
+  color: var(--tv-texte-2);
+  background: var(--tv-carte);
+  border: 2px dashed var(--tv-texte-2);
+  border-radius: 999px;
   cursor: pointer;
 }
 .traversee-lien:hover {
@@ -117,25 +290,60 @@ body {
   font-size: 1.2rem;
   font-weight: 700;
   text-align: center;
-  color: var(--traversee-texte-clair);
-  background: var(--traversee-bleu);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  color: #1F3A4D;
+  background: var(--tv-carte);
+  box-shadow: 0 2px 8px rgba(31, 58, 77, 0.2);
   animation: traversee-glisse 0.3s ease-out;
 }
 .traversee-banniere[hidden] {
   display: none;
 }
 .traversee-banniere[data-etat="hors-ligne"] {
-  background: var(--traversee-hors-ligne);
+  background: #F59E6B;            /* corail, texte #1F3A4D : 5,6:1 */
 }
 .traversee-banniere[data-etat="en-ligne"] {
-  background: var(--traversee-en-ligne);
+  background: #D5F2E4;            /* vert doux, texte #1F3A4D : 10:1 */
+  border-bottom: 4px solid #3FB984;
 }
 
 @keyframes traversee-glisse {
   from { transform: translateY(-100%); }
   to   { transform: translateY(0); }
 }
+
+/* ---- Carte « Votre trajet » : coupe de la Manche ---- */
+.trajet-coupe svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
+.trajet-legende {
+  margin: 0.75rem 0 0;
+  font-weight: 600;
+  color: var(--tv-texte-2);
+}
+.tj-ciel { fill: var(--tj-ciel); }
+.tj-soleil { fill: var(--tj-soleil); }
+.tj-falaise { fill: var(--tj-falaise); stroke: var(--tj-falaise-trait); stroke-width: 2; }
+.tj-falaise-ligne { fill: none; stroke: var(--tj-falaise-trait); stroke-width: 2; stroke-linecap: round; }
+.tj-herbe { fill: var(--tj-herbe); }
+.tj-cote { fill: var(--tj-cote); }
+.tj-mer { fill: var(--tj-mer); }
+.tj-vague { fill: none; stroke: var(--tj-vague); stroke-width: 3; stroke-linecap: round; }
+.tj-fond-marin { fill: var(--tj-fond-marin); }
+.tj-tunnel-bord { fill: none; stroke: var(--tj-tunnel-bord); stroke-width: 44; stroke-linecap: round; }
+.tj-tunnel { fill: none; stroke: var(--tj-tunnel); stroke-width: 38; stroke-linecap: round; }
+.tj-tunnel-fait {
+  fill: none;
+  stroke: var(--tj-tunnel-fait);
+  stroke-width: 38;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.25s linear;
+}
+.tj-rail { fill: none; stroke: var(--tj-tunnel-bord); stroke-width: 3; }
+.tj-texte { fill: var(--tj-texte); font-family: system-ui, "Segoe UI", sans-serif; font-weight: 700; }
+.tj-train { transition: transform 0.25s linear; }
 
 /* ---- Barre de traversée, fixée en bas ---- */
 html.traversee-active body {
@@ -151,9 +359,10 @@ html.traversee-active body {
   z-index: 900;
   box-sizing: border-box;
   padding: 0.75rem 1rem 1rem;
-  color: var(--traversee-texte-clair);
-  background: var(--traversee-bleu);
-  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.35);
+  color: var(--tv-texte);
+  background: var(--tv-carte);
+  border-top: 2px solid var(--tv-barre-fond);
+  box-shadow: 0 -4px 18px rgba(31, 58, 77, 0.14);
 }
 .traversee-barre[hidden] {
   display: none;
@@ -181,6 +390,7 @@ html.traversee-active body {
   margin: 0;
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
+  color: var(--tv-texte-2);
 }
 .traversee-actions {
   display: flex;
@@ -189,8 +399,6 @@ html.traversee-active body {
 .traversee-bouton-arret {
   min-height: 3rem;
   font-size: 1.1rem;
-  color: var(--traversee-bleu);
-  background: var(--traversee-texte-clair);
 }
 
 .traversee-trajet {
@@ -207,10 +415,11 @@ html.traversee-active body {
 }
 .traversee-pays {
   display: inline-block;
-  padding: 0 0.35rem;
-  font-size: 0.85rem;
-  border: 2px solid currentColor;
-  border-radius: 0.3rem;
+  padding: 0 0.45rem;
+  font-size: 0.8rem;
+  color: var(--tv-etiquette-texte);
+  background: var(--tv-sable);
+  border-radius: 999px;
 }
 
 .traversee-piste {
@@ -218,16 +427,16 @@ html.traversee-active body {
   flex: 1;
   height: 0.75rem;
   margin: 1.25rem 1rem 0.25rem; /* place pour le train au-dessus */
-  background: rgba(255, 255, 255, 0.3);
+  background: var(--tv-barre-fond);
   border-radius: 1rem;
 }
 .traversee-tunnel {
   position: absolute;
   top: -0.25rem;
   bottom: -0.25rem;
-  background: var(--traversee-bleu-nuit);
-  border: 2px solid rgba(255, 255, 255, 0.5);
-  border-radius: 0.4rem;
+  background: transparent;
+  border: 2px solid var(--tv-primaire);
+  border-radius: 0.5rem;
 }
 .traversee-parcouru {
   position: absolute;
@@ -235,9 +444,8 @@ html.traversee-active body {
   bottom: 0;
   left: 0;
   width: 0;
-  background: var(--traversee-jaune);
+  background: var(--tv-barre-plein);
   border-radius: 1rem;
-  opacity: 0.9;
   transition: width 0.25s linear;
 }
 .traversee-train {
@@ -253,8 +461,12 @@ html.traversee-active body {
 /* ---- Téléphone ---- */
 @media (max-width: 36rem) {
   body { font-size: 1.05rem; }
-  .traversee-app { padding: 1.25rem 1rem; }
-  .traversee-app > .traversee-bouton { width: 100%; }
+  body::before { top: -7rem; right: -9rem; width: 17rem; height: 17rem; }
+  body::after { top: 26rem; left: -8rem; width: 11rem; height: 11rem; }
+  .traversee-app { padding: 1rem 0.9rem 1.5rem; }
+  .traversee-logo { width: 2.75rem; height: 2.75rem; }
+  .traversee-carte { padding: 1rem; }
+  .traversee-carte > .traversee-bouton { width: 100%; }
   .traversee-banniere { padding: 0.75rem 1rem; font-size: 1.05rem; }
 
   .traversee-barre { padding: 0.5rem 0.75rem 0.75rem; }
@@ -269,7 +481,7 @@ html.traversee-active body {
   }
   .traversee-trajet { gap: 0.4rem; }
   .traversee-gare { font-size: 0.85rem; }
-  .traversee-pays { font-size: 0.75rem; padding: 0 0.2rem; }
+  .traversee-pays { font-size: 0.72rem; padding: 0 0.3rem; }
   .traversee-piste { margin-inline: 0.5rem; }
   .traversee-train { font-size: 1.6rem; }
 
@@ -292,11 +504,11 @@ html.traversee-active body {
   font-size: 1.2rem;
   font-weight: 700;
   text-align: center;
-  color: #1a1a1a;
-  background: var(--traversee-jaune);
-  border: 3px solid var(--traversee-bleu);
-  border-radius: 0.75rem;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  color: var(--tv-sable-texte);
+  background: var(--tv-sable);
+  border: 3px solid var(--tv-primaire);
+  border-radius: 1rem;
+  box-shadow: 0 6px 20px rgba(31, 58, 77, 0.25);
   animation: traversee-apparait 0.3s ease-out;
 }
 @keyframes traversee-apparait {
@@ -336,8 +548,8 @@ html.traversee-sombre .traversee-lumieres {
   height: 0.4rem;
   background: repeating-linear-gradient(90deg,
     transparent 0 4.5rem,
-    #ffcf70 4.5rem 6rem);
-  filter: drop-shadow(0 0 6px #ffb347) drop-shadow(0 0 12px rgba(255, 179, 71, 0.6));
+    #FFD873 4.5rem 6rem);
+  filter: drop-shadow(0 0 6px #FFD873) drop-shadow(0 0 12px rgba(255, 216, 115, 0.6));
   opacity: 0.85;
   /* le train avance vers la droite → les lampes défilent vers la gauche */
   animation: traversee-defile 0.6s linear infinite;
@@ -355,7 +567,11 @@ html.traversee-sombre .traversee-lumieres {
 
 /* ---- Accessibilité : pas d'animation si l'utilisateur le demande ---- */
 @media (prefers-reduced-motion: reduce) {
-  body {
+  html,
+  body,
+  body::before,
+  body::after,
+  .traversee-carte {
     transition: none;
   }
   .traversee-banniere,
@@ -366,7 +582,9 @@ html.traversee-sombre .traversee-lumieres {
     animation: none;
   }
   .traversee-parcouru,
-  .traversee-train {
+  .traversee-train,
+  .tj-train,
+  .tj-tunnel-fait {
     transition: none;
   }
 }
@@ -377,45 +595,25 @@ html.traversee-sombre .traversee-lumieres {
 /* ================================================================== */
 
 .espace {
-  --p-fond: #fdf7ef;        /* crème */
-  --p-surface: #ffffff;
-  --p-texte: #2b2d42;       /* contraste ≥ 10:1 sur tous les pastels */
-  --p-doux: #545a72;        /* texte secondaire : ≥ 5,9:1 */
-  --p-accent: #3d5a80;      /* boutons : texte blanc 7,1:1 */
-  --p-accent-texte: #ffffff;
-  --p-bord: #d9d3ea;
-  --p-choisi: #e6defb;
-  --p-menthe: #d4f1e4;
-  --p-ciel: #d6e9fb;
-  --p-peche: #ffe1d2;
-  --p-lavande: #e6defb;
-  --p-beurre: #fff0bf;
-  --p-bon-fond: #dff5e8;
-  --p-bon-texte: #1d5b3a;
-  --p-faux-fond: #fde4e1;
-  --p-faux-texte: #8a2a1f;
-  --p-etoile: #9a5b00;
-}
-/* Dans le tunnel : pastels assombris, mêmes repères */
-html.traversee-sombre .espace {
-  --p-fond: #1c2030;
-  --p-surface: #262b3f;
-  --p-texte: #eef0f7;
-  --p-doux: #c3c7d9;
-  --p-accent: #a9c4ea;
-  --p-accent-texte: #14182a;
-  --p-bord: #444b68;
-  --p-choisi: #3f3566;
-  --p-menthe: #23463a;
-  --p-ciel: #233c57;
-  --p-peche: #4d3328;
-  --p-lavande: #3a3159;
-  --p-beurre: #4a4122;
-  --p-bon-fond: #1f4030;
-  --p-bon-texte: #c4f2d6;
-  --p-faux-fond: #4a2420;
-  --p-faux-texte: #ffd5cf;
-  --p-etoile: #ffd166;
+  --p-fond: var(--tv-fond);
+  --p-surface: var(--tv-carte);
+  --p-texte: var(--tv-texte);
+  --p-doux: var(--tv-texte-2);
+  --p-accent: var(--tv-primaire);
+  --p-accent-survol: var(--tv-primaire-survol);
+  --p-accent-texte: var(--tv-primaire-texte);
+  --p-bord: var(--tv-bord);
+  --p-choisi: var(--tv-doux);
+  --p-pilule: var(--tv-pilule);
+  --p-reponse: var(--tv-reponse);
+  --p-sable: var(--tv-sable);
+  --p-sable-texte: var(--tv-sable-texte);
+  --p-etiquette: var(--tv-etiquette-texte);
+  --p-bon-bord: var(--tv-bon-bord);
+  --p-bon-fond: var(--tv-bon-fond);
+  --p-badge-bon: var(--tv-badge-bon);
+  --p-badge-bon-texte: var(--tv-badge-bon-texte);
+  --p-corail: var(--tv-corail);
 }
 
 /* Texte réservé aux lecteurs d'écran */
@@ -435,12 +633,10 @@ html.traversee-sombre .espace {
 .jeu-bouton-ouvrir {
   min-height: 3rem;
   font-size: 1.1rem;
-  color: #1a1a1a;
-  background: var(--traversee-jaune);
 }
 .jeu-attention {
   animation: jeu-pulse 1s ease-in-out infinite;
-  outline: 4px solid var(--traversee-texte-clair);
+  outline: 4px solid var(--tv-corail);
   outline-offset: 3px;
 }
 @keyframes jeu-pulse {
@@ -459,7 +655,7 @@ html.traversee-sombre .espace {
   background: var(--p-fond);
   border: 0;
   border-radius: 1.5rem;
-  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 12px 48px rgba(31, 58, 77, 0.35);
   overflow: hidden;
 }
 .espace[open] {
@@ -467,7 +663,7 @@ html.traversee-sombre .espace {
   flex-direction: column;
 }
 .espace::backdrop {
-  background: rgba(20, 24, 40, 0.65);
+  background: rgba(31, 58, 77, 0.55);
 }
 .espace :focus-visible {
   outline: 4px solid var(--traversee-focus);
@@ -485,14 +681,17 @@ html.traversee-sombre .espace {
   background: var(--p-accent);
   border-radius: 999px;
 }
+.espace .traversee-bouton:hover:not([aria-disabled="true"]) {
+  background: var(--p-accent-survol);
+}
 .espace .traversee-bouton[aria-disabled="true"] {
   opacity: 0.55;
   cursor: not-allowed;
 }
-.espace .espace-secondaire {
-  color: var(--p-texte);
-  background: var(--p-surface);
-  border: 2px solid var(--p-accent);
+.espace .espace-secondaire,
+.espace .espace-secondaire:hover:not([aria-disabled="true"]) {
+  color: var(--p-sable-texte);
+  background: var(--p-sable);
 }
 
 .espace-entete {
@@ -525,8 +724,8 @@ html.traversee-sombre .espace {
   margin: 0 1.25rem 0.5rem;
   padding: 0.5rem 0.75rem;
   font-weight: 700;
-  color: #1a1a1a;
-  background: var(--traversee-jaune);
+  color: var(--p-sable-texte);
+  background: var(--p-sable);
   border-radius: 0.75rem;
 }
 .espace-contenu {
@@ -609,14 +808,23 @@ html.traversee-sombre .espace {
   flex-direction: column;
   gap: 0.35rem;
   padding: 1rem;
+  background: var(--p-surface);
   border-radius: 1.5rem;
+  box-shadow: var(--tv-ombre);
 }
-.espace-couleur-ciel { background: var(--p-ciel); }
-.espace-couleur-lavande { background: var(--p-lavande); }
-.espace-couleur-peche { background: var(--p-peche); }
-.espace-couleur-menthe { background: var(--p-menthe); }
-.espace-couleur-beurre { background: var(--p-beurre); }
+/* Teinte de l'illustration de chaque jeu (fonds doux de la maquette) */
+.espace-couleur-ciel { --teinte: #BFE3EC; }
+.espace-couleur-lavande { --teinte: #B5DCE6; }
+.espace-couleur-peche { --teinte: #F6D9A8; }
+.espace-couleur-menthe { --teinte: #D5F2E4; }
+.espace-couleur-beurre { --teinte: #E4EEF2; }
+html.traversee-sombre .espace [class*="espace-couleur-"] { --teinte: #24414F; }
 
+.espace-illu {
+  padding: 0.4rem;
+  background: var(--teinte, var(--p-pilule));
+  border-radius: 1rem;
+}
 .espace-illu svg {
   display: block;
   width: 100%;
@@ -640,11 +848,12 @@ html.traversee-sombre .espace {
   align-self: flex-start;
   padding: 0.2rem 0.7rem;
   font-weight: 700;
-  background: var(--p-surface);
+  color: var(--p-etiquette);
+  background: var(--p-sable);
   border-radius: 999px;
 }
 .espace-etoiles {
-  color: var(--p-etoile);
+  color: var(--p-etiquette);
   letter-spacing: 0.1em;
 }
 .espace-jouer {
@@ -668,8 +877,8 @@ html.traversee-sombre .espace {
   margin: 0;
   padding: 0.25rem 0.8rem;
   font-weight: 700;
-  background: var(--p-surface);
-  border: 2px solid var(--p-bord);
+  color: var(--p-etiquette);
+  background: var(--p-sable);
   border-radius: 999px;
 }
 .espace-zone {
@@ -683,7 +892,15 @@ html.traversee-sombre .espace {
   margin: 0.5rem auto;
   padding: 1.25rem;
   text-align: center;
+  background: var(--p-surface);
   border-radius: 1.5rem;
+  box-shadow: var(--tv-ombre);
+}
+.espace-fin .espace-etoiles-grandes {
+  display: inline-block;
+  padding: 0 0.9rem;
+  background: var(--p-sable);
+  border-radius: 999px;
 }
 .espace-fin-titre {
   margin: 0.5rem 0;
@@ -722,13 +939,16 @@ html.traversee-sombre .espace {
   font-weight: 700;
 }
 .espace-train-etoiles {
-  color: var(--p-etoile);
+  padding: 0 0.7rem;
+  color: var(--p-etiquette);
+  background: var(--p-sable);
+  border-radius: 999px;
 }
 .espace-voie {
   position: relative;
   height: 0.6rem;
   margin: 1.6rem 1rem 0.5rem;
-  background: var(--p-bord);
+  background: var(--tv-barre-fond);
   border-radius: 1rem;
 }
 .espace-voie-faite {
@@ -737,7 +957,7 @@ html.traversee-sombre .espace {
   bottom: 0;
   left: 0;
   width: 0;
-  background: var(--p-accent);
+  background: var(--tv-barre-plein);
   border-radius: 1rem;
   transition: width 0.8s ease;
 }
@@ -756,8 +976,8 @@ html.traversee-sombre .espace {
   transform: translate(-50%, -50%);
 }
 .espace-gare-faite {
-  background: var(--p-menthe);
-  border-color: var(--p-accent);
+  background: var(--p-bon-fond);
+  border-color: var(--p-bon-bord);
 }
 .espace-loco {
   position: absolute;
@@ -800,7 +1020,7 @@ html.traversee-sombre .espace {
   font-weight: 600;
   text-align: left;
   color: inherit;
-  background: var(--p-surface);
+  background: var(--p-reponse);
   border: 3px solid var(--p-bord);
   border-radius: 1rem;
   cursor: pointer;
@@ -814,14 +1034,12 @@ html.traversee-sombre .espace {
   text-align: center;
 }
 .jeu-choix-bon {
-  color: var(--p-bon-texte);
   background: var(--p-bon-fond);
-  border-color: currentColor;
+  border-color: var(--p-bon-bord);
 }
 .jeu-choix-faux {
-  color: var(--p-faux-texte);
-  background: var(--p-faux-fond);
-  border-color: currentColor;
+  background: var(--p-reponse);
+  border-color: var(--p-corail);
 }
 .jeu-retour {
   margin-top: 1rem;
@@ -832,12 +1050,12 @@ html.traversee-sombre .espace {
   margin: 0.25rem 0;
 }
 .jeu-retour-bon {
-  color: var(--p-bon-texte);
   background: var(--p-bon-fond);
+  border-left: 6px solid var(--p-bon-bord);
 }
 .jeu-retour-faux {
-  color: var(--p-faux-texte);
-  background: var(--p-faux-fond);
+  background: var(--p-reponse);
+  border-left: 6px solid var(--p-corail);
 }
 .jeu-verdict {
   font-size: 1.15rem;
@@ -866,7 +1084,7 @@ html.traversee-sombre .espace {
   font-size: clamp(1.6rem, 8vw, 2.6rem);
   font-weight: 700;
   color: var(--p-accent);
-  background: repeating-linear-gradient(45deg, var(--p-lavande) 0 10px, var(--p-ciel) 10px 20px);
+  background: repeating-linear-gradient(45deg, var(--tv-doux) 0 10px, var(--tv-pilule) 10px 20px);
   border: 3px solid var(--p-accent);
   border-radius: 1rem;
   cursor: pointer;
@@ -884,7 +1102,7 @@ html.traversee-sombre .espace {
 }
 .memory-trouvee {
   background: var(--p-bon-fond);
-  border-color: var(--p-bon-texte);
+  border-color: var(--p-bon-bord);
   cursor: default;
 }
 .memory-trouvee::after {
@@ -893,7 +1111,7 @@ html.traversee-sombre .espace {
   top: 0.15rem;
   right: 0.35rem;
   font-size: 0.9rem;
-  color: var(--p-bon-texte);
+  color: var(--tv-bon-texte);
 }
 
 /* ---- Le Voyageur Malin ---- */
@@ -920,7 +1138,7 @@ html.traversee-sombre .espace {
   font: inherit;
   text-align: center;
   color: inherit;
-  background: var(--p-surface);
+  background: var(--p-reponse);
   border: 3px solid var(--p-bord);
   border-radius: 1rem;
 }
@@ -946,12 +1164,12 @@ button.voyageur-objet {
   font-weight: 600;
 }
 .voyageur-juste {
-  color: var(--p-bon-texte);
   background: var(--p-bon-fond);
+  border-color: var(--p-bon-bord);
 }
 .voyageur-faux {
-  color: var(--p-faux-texte);
-  background: var(--p-faux-fond);
+  background: var(--p-reponse);
+  border-color: var(--p-corail);
 }
 .voyageur-verdict {
   font-weight: 700;
@@ -989,7 +1207,7 @@ button.voyageur-objet {
   outline-offset: -4px;
 }
 .puzzle-piece[aria-pressed="true"] {
-  box-shadow: inset 0 0 0 5px var(--traversee-jaune), inset 0 0 0 8px #1a1a1a;
+  box-shadow: inset 0 0 0 5px #FFD873, inset 0 0 0 8px #1F3A4D;
 }
 .puzzle-num {
   position: absolute;
@@ -1000,9 +1218,9 @@ button.voyageur-objet {
   font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.6rem;
-  color: #2b2d42;
-  background: #ffffff;
-  border: 2px solid #3d5a80;
+  color: #1F3A4D;
+  background: #FFFFFF;
+  border: 2px solid #127A93;
   border-radius: 999px;
 }
 .puzzle-ok {
@@ -1013,8 +1231,8 @@ button.voyageur-objet {
   height: 1.5rem;
   font-weight: 700;
   line-height: 1.5rem;
-  color: #1d5b3a;
-  background: #dff5e8;
+  color: #FFFFFF;
+  background: #2F7D5B;
   border-radius: 50%;
 }
 .puzzle-modele {
@@ -1071,7 +1289,8 @@ button.voyageur-objet {
   margin: 0 0 0.75rem;
   padding: 0.4rem 0.75rem;
   font-weight: 700;
-  background: var(--p-beurre);
+  color: var(--p-sable-texte);
+  background: var(--p-sable);
   border-radius: 0.75rem;
 }
 .bilingue-mot {
@@ -1086,7 +1305,7 @@ button.voyageur-objet {
   font: inherit;
   font-weight: 600;
   color: inherit;
-  background: var(--p-surface);
+  background: var(--p-reponse);
   border: 3px solid var(--p-bord);
   border-radius: 1rem;
   cursor: pointer;
@@ -1109,22 +1328,22 @@ button.voyageur-objet {
 /* Bonne paire : menthe (+ ✓ et numéro de paire, pas seulement la couleur) */
 .bilingue-trouve {
   color: var(--p-texte);
-  background: var(--p-menthe);
-  border-color: var(--p-bon-texte);
+  background: var(--p-bon-fond);
+  border-color: var(--p-bon-bord);
   cursor: default;
 }
 .bilingue-num {
   padding: 0 0.45rem;
   font-size: 0.85rem;
   line-height: 1.4rem;
-  color: var(--p-bon-fond);
-  background: var(--p-bon-texte);
+  color: var(--p-badge-bon-texte);
+  background: var(--p-badge-bon);
   border-radius: 999px;
 }
 /* Erreur : petite secousse douce + couleur un instant */
 .bilingue-erreur {
-  background: var(--p-faux-fond);
-  border-color: var(--p-faux-texte);
+  background: var(--p-reponse);
+  border-color: var(--p-corail);
   animation: bilingue-secousse 0.5s ease-in-out;
 }
 @keyframes bilingue-secousse {

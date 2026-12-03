@@ -15,13 +15,13 @@
     desc: 'jeux.voyageur.desc',
     duree: { moussaillon: 2, capitaine: 3 },
     illustration: `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg">
-      <rect x="62" y="14" width="36" height="18" rx="7" fill="none" stroke="#3d5a80" stroke-width="4"/>
-      <rect x="34" y="28" width="92" height="60" rx="12" fill="#ffc9b0" stroke="#3d5a80" stroke-width="3"/>
-      <path d="M58 28v60M102 28v60" stroke="#3d5a80" stroke-width="3"/>
-      <circle cx="80" cy="50" r="10" fill="#d4f1e4" stroke="#3d5a80" stroke-width="2"/>
-      <rect x="106" y="58" width="15" height="11" rx="2" fill="#fff0bf" stroke="#3d5a80" stroke-width="2"/>
-      <rect x="39" y="38" width="14" height="10" rx="2" fill="#e6defb" stroke="#3d5a80" stroke-width="2"/>
-      <circle cx="50" cy="93" r="4" fill="#3d5a80"/><circle cx="110" cy="93" r="4" fill="#3d5a80"/>
+      <rect x="62" y="14" width="36" height="18" rx="7" fill="none" stroke="#127A93" stroke-width="4"/>
+      <rect x="34" y="28" width="92" height="60" rx="12" fill="#F6D9A8" stroke="#127A93" stroke-width="3"/>
+      <path d="M58 28v60M102 28v60" stroke="#127A93" stroke-width="3"/>
+      <circle cx="80" cy="50" r="10" fill="#D5F2E4" stroke="#127A93" stroke-width="2"/>
+      <rect x="106" y="58" width="15" height="11" rx="2" fill="#F6D9A8" stroke="#127A93" stroke-width="2"/>
+      <rect x="39" y="38" width="14" height="10" rx="2" fill="#BFE3EC" stroke="#127A93" stroke-width="2"/>
+      <circle cx="50" cy="93" r="4" fill="#127A93"/><circle cx="110" cy="93" r="4" fill="#127A93"/>
     </svg>`,
 
     creer(ctx, sauve) {

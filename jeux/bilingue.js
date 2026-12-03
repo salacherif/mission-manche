@@ -18,14 +18,14 @@
   const BONUS_TEMPS_S = 120;    // Capitaine : au-delà de 2 min, une étoile de moins
 
   // Petits dessins pastel (40 × 40) pour le profil Moussaillon
-  const T = 'stroke="#3d5a80" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
+  const T = 'stroke="#127A93" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
   const DESSINS = {
-    valise: `<svg viewBox="0 0 40 40"><rect x="14" y="5" width="12" height="7" rx="3" fill="none" ${T}/><rect x="6" y="11" width="28" height="22" rx="5" fill="#ffc9b0" ${T}/><path d="M14 11v22M26 11v22" ${T}/><circle cx="12" cy="36" r="2" fill="#3d5a80"/><circle cx="28" cy="36" r="2" fill="#3d5a80"/></svg>`,
-    billet: `<svg viewBox="0 0 40 40"><path d="M4 11h32v6a3 3 0 0 0 0 6v6H4v-6a3 3 0 0 0 0-6z" fill="#fff0bf" ${T}/><path d="M26 11v18" stroke="#3d5a80" stroke-width="2" stroke-dasharray="3 3"/><path d="M9 17h12M9 23h8" ${T}/></svg>`,
-    train: `<svg viewBox="0 0 40 40"><rect x="9" y="4" width="22" height="27" rx="7" fill="#d6e9fb" ${T}/><rect x="13" y="9" width="14" height="9" rx="2" fill="#fff" ${T}/><circle cx="15" cy="24" r="2" fill="#ffd166" stroke="#3d5a80" stroke-width="1.5"/><circle cx="25" cy="24" r="2" fill="#ffd166" stroke="#3d5a80" stroke-width="1.5"/><path d="M12 31l-4 6M28 31l4 6M7 37h26" ${T}/></svg>`,
-    tunnel: `<svg viewBox="0 0 40 40"><path d="M3 36V22a17 17 0 0 1 34 0v14z" fill="#bfe9d6" ${T}/><path d="M10 36V24a10 10 0 0 1 20 0v12z" fill="#2b2d42"/><path d="M14 36l2-10M26 36l-2-10M13 32h14" stroke="#ffd166" stroke-width="2" stroke-linecap="round"/></svg>`,
-    mer: `<svg viewBox="0 0 40 40"><rect x="3" y="18" width="34" height="18" rx="4" fill="#bcdcf5"/><path d="M4 18q4-4 8 0t8 0 8 0 8 0M4 26q4-4 8 0t8 0 8 0 8 0" fill="none" ${T}/><circle cx="31" cy="9" r="5" fill="#ffe08a"/></svg>`,
-    voiture: `<svg viewBox="0 0 40 40"><path d="M5 27v-6l4-1 5-7h12l5 7 4 1v6z" fill="#bfe9d6" ${T}/><path d="M15 15h10l3 5H12z" fill="#fff" ${T}/><circle cx="12" cy="28" r="4" fill="#fff" ${T}/><circle cx="28" cy="28" r="4" fill="#fff" ${T}/></svg>`
+    valise: `<svg viewBox="0 0 40 40"><rect x="14" y="5" width="12" height="7" rx="3" fill="none" ${T}/><rect x="6" y="11" width="28" height="22" rx="5" fill="#F6D9A8" ${T}/><path d="M14 11v22M26 11v22" ${T}/><circle cx="12" cy="36" r="2" fill="#127A93"/><circle cx="28" cy="36" r="2" fill="#127A93"/></svg>`,
+    billet: `<svg viewBox="0 0 40 40"><path d="M4 11h32v6a3 3 0 0 0 0 6v6H4v-6a3 3 0 0 0 0-6z" fill="#F6D9A8" ${T}/><path d="M26 11v18" stroke="#127A93" stroke-width="2" stroke-dasharray="3 3"/><path d="M9 17h12M9 23h8" ${T}/></svg>`,
+    train: `<svg viewBox="0 0 40 40"><rect x="9" y="4" width="22" height="27" rx="7" fill="#BEE0F5" ${T}/><rect x="13" y="9" width="14" height="9" rx="2" fill="#fff" ${T}/><circle cx="15" cy="24" r="2" fill="#FFD873" stroke="#127A93" stroke-width="1.5"/><circle cx="25" cy="24" r="2" fill="#FFD873" stroke="#127A93" stroke-width="1.5"/><path d="M12 31l-4 6M28 31l4 6M7 37h26" ${T}/></svg>`,
+    tunnel: `<svg viewBox="0 0 40 40"><path d="M3 36V22a17 17 0 0 1 34 0v14z" fill="#8FD0A3" ${T}/><path d="M10 36V24a10 10 0 0 1 20 0v12z" fill="#1F3A4D"/><path d="M14 36l2-10M26 36l-2-10M13 32h14" stroke="#FFD873" stroke-width="2" stroke-linecap="round"/></svg>`,
+    mer: `<svg viewBox="0 0 40 40"><rect x="3" y="18" width="34" height="18" rx="4" fill="#BEE0F5"/><path d="M4 18q4-4 8 0t8 0 8 0 8 0M4 26q4-4 8 0t8 0 8 0 8 0" fill="none" ${T}/><circle cx="31" cy="9" r="5" fill="#FFD873"/></svg>`,
+    voiture: `<svg viewBox="0 0 40 40"><path d="M5 27v-6l4-1 5-7h12l5 7 4 1v6z" fill="#8FD0A3" ${T}/><path d="M15 15h10l3 5H12z" fill="#fff" ${T}/><circle cx="12" cy="28" r="4" fill="#fff" ${T}/><circle cx="28" cy="28" r="4" fill="#fff" ${T}/></svg>`
   };
 
   Jeu.enregistrer({
@@ -36,10 +36,10 @@
     desc: 'jeux.bilingue.desc',
     duree: { moussaillon: 2, capitaine: 4 },
     illustration: `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg">
-      <path d="M24 12h56a14 14 0 0 1 14 14v8a14 14 0 0 1-14 14H40l-12 10 2-10h-6a14 14 0 0 1-14-14v-8a14 14 0 0 1 14-14z" fill="#fff" stroke="#3d5a80" stroke-width="3" stroke-linejoin="round"/>
-      <text x="52" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#3d5a80">Valise</text>
-      <path d="M80 50h56a14 14 0 0 1 14 14v8a14 14 0 0 1-14 14h-6l2 10-12-10H80a14 14 0 0 1-14-14v-8a14 14 0 0 1 14-14z" fill="#d4f1e4" stroke="#3d5a80" stroke-width="3" stroke-linejoin="round"/>
-      <text x="108" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#3d5a80">Suitcase</text>
+      <path d="M24 12h56a14 14 0 0 1 14 14v8a14 14 0 0 1-14 14H40l-12 10 2-10h-6a14 14 0 0 1-14-14v-8a14 14 0 0 1 14-14z" fill="#fff" stroke="#127A93" stroke-width="3" stroke-linejoin="round"/>
+      <text x="52" y="36" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#127A93">Valise</text>
+      <path d="M80 50h56a14 14 0 0 1 14 14v8a14 14 0 0 1-14 14h-6l2 10-12-10H80a14 14 0 0 1-14-14v-8a14 14 0 0 1 14-14z" fill="#D5F2E4" stroke="#127A93" stroke-width="3" stroke-linejoin="round"/>
+      <text x="108" y="74" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="700" fill="#127A93">Suitcase</text>
     </svg>`,
 
     creer(ctx, sauve) {

@@ -15,11 +15,11 @@
     desc: 'jeux.quiz.desc',
     duree: { moussaillon: 3, capitaine: 4 },
     illustration: `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg">
-      <rect y="64" width="160" height="36" fill="#bcdcf5"/>
-      <path d="M0 70q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#8fbfe6" stroke-width="3"/>
-      <path d="M52 10h56a14 14 0 0 1 14 14v16a14 14 0 0 1-14 14H80l-14 12 2-12H52a14 14 0 0 1-14-14V24a14 14 0 0 1 14-14z" fill="#fff" stroke="#3d5a80" stroke-width="3" stroke-linejoin="round"/>
-      <text x="80" y="43" text-anchor="middle" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="#3d5a80">?</text>
-      <circle cx="138" cy="22" r="10" fill="#ffe08a"/>
+      <rect y="64" width="160" height="36" fill="#BEE0F5"/>
+      <path d="M0 70q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#8FC4EA" stroke-width="3"/>
+      <path d="M52 10h56a14 14 0 0 1 14 14v16a14 14 0 0 1-14 14H80l-14 12 2-12H52a14 14 0 0 1-14-14V24a14 14 0 0 1 14-14z" fill="#fff" stroke="#127A93" stroke-width="3" stroke-linejoin="round"/>
+      <text x="80" y="43" text-anchor="middle" font-family="system-ui,sans-serif" font-size="30" font-weight="700" fill="#127A93">?</text>
+      <circle cx="138" cy="22" r="10" fill="#FFD873"/>
     </svg>`,
 
     creer(ctx, sauve) {

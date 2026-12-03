@@ -134,6 +134,7 @@
     document.documentElement.lang = langue;
     if (existe('page.titre')) document.title = t('page.titre');
     if (etat.actif) majBarre(progression(), restantMs()); // texte du temps restant
+    else majCoupe(ui.coupeP || 0);                         // légende du trajet
   }
 
   async function changerLangue(code) {
@@ -312,6 +313,126 @@
     }
   }
 
+  /* ------------------------------------------------------------------ */
+  /* Carte « Votre trajet » : coupe de la Manche (optionnelle)           */
+  /* Il suffit d'un élément #traversee-coupe dans la page.               */
+  /* Couleurs : classes .tj-* (traversee.css), version nuit incluse.     */
+  /* ------------------------------------------------------------------ */
+
+  const COUPE_SVG = `
+    <svg viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="coupe-titre">
+      <title id="coupe-titre"></title>
+      <defs>
+        <linearGradient id="coupe-lumiere" x1="0" x2="1">
+          <stop offset="0" stop-color="#FFD873" stop-opacity="0.9"/>
+          <stop offset="1" stop-color="#FFD873" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect class="tj-ciel" width="800" height="330"/>
+      <circle class="tj-soleil" cx="560" cy="58" r="30"/>
+
+      <!-- Fond marin et sous-sol (sable) -->
+      <path class="tj-fond-marin" d="M0 165L150 192C260 214 520 214 640 182L800 152V330H0Z"/>
+      <!-- Mer -->
+      <path class="tj-mer" d="M140 130H648V182C520 214 260 214 150 192Z"/>
+      <path class="tj-vague" d="M170 132q12-8 24 0t24 0 24 0M290 146q12-8 24 0t24 0M420 134q12-8 24 0t24 0 24 0M560 148q12-8 24 0t24 0"/>
+
+      <!-- Falaises blanches de Folkestone (UK) -->
+      <path class="tj-falaise" d="M0 76H122L132 96L140 132L150 192L0 165Z"/>
+      <path class="tj-falaise-ligne" d="M40 100l6 30M78 96l-4 34M108 104l6 28"/>
+      <path class="tj-herbe" d="M0 66Q62 58 124 68L133 82Q70 76 0 82Z"/>
+      <!-- Côte de Calais (FR) -->
+      <path class="tj-cote" d="M640 132C690 122 742 108 800 102V152L640 182Z"/>
+
+      <!-- Petit voilier -->
+      <g>
+        <path d="M276 125H326L316 138H286Z" fill="#FFFFFF" stroke="#127A93" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M301 123V84L330 120Z" fill="#FFFFFF" stroke="#127A93" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M298 123V94L279 120Z" fill="#F6D9A8" stroke="#127A93" stroke-width="2.5" stroke-linejoin="round"/>
+      </g>
+      <!-- Poissons corail -->
+      <g fill="#F59E6B">
+        <ellipse cx="420" cy="168" rx="13" ry="7"/><path d="M406 168l-10-7v14z"/>
+        <ellipse cx="520" cy="158" rx="10" ry="5.5"/><path d="M531 158l8-5v10z"/>
+      </g>
+
+      <!-- Tunnel sous le fond marin -->
+      <path class="tj-tunnel-bord" d="M60 248C210 292 590 292 740 238"/>
+      <path class="tj-tunnel" d="M60 248C210 292 590 292 740 238"/>
+      <path class="tj-tunnel-fait" id="coupe-chemin" d="M60 248C210 292 590 292 740 238" style="stroke-dasharray:0 2000"/>
+
+      <!-- Le Shuttle (dessiné horizontalement, centré sur 0,0, il avance vers la droite) -->
+      <g class="tj-train" id="coupe-train">
+        <path d="M62 1L130-18V20Z" fill="url(#coupe-lumiere)"/>
+        <g stroke="#127A93" stroke-width="2.5">
+          <rect x="-64" y="-12" width="40" height="22" rx="5" fill="#FFFFFF"/>
+          <rect x="-20" y="-12" width="40" height="22" rx="5" fill="#FFFFFF"/>
+        </g>
+        <g fill="#BEE0F5" stroke="#127A93" stroke-width="1.5">
+          <rect x="-58" y="-8" width="11" height="7" rx="1.5"/><rect x="-41" y="-8" width="11" height="7" rx="1.5"/>
+          <rect x="-14" y="-8" width="11" height="7" rx="1.5"/><rect x="3" y="-8" width="11" height="7" rx="1.5"/>
+        </g>
+        <g fill="#F59E6B">
+          <rect x="-62.5" y="2" width="37" height="3.5"/><rect x="-18.5" y="2" width="37" height="3.5"/>
+        </g>
+        <path d="M-24-1H-20M20-1H24" stroke="#127A93" stroke-width="3"/>
+        <!-- Locomotive : nez arrondi, pare-brise, phare -->
+        <path d="M24-12H44C56-12 63-3 63 4V10H24Z" fill="#127A93"/>
+        <path d="M46-9C53-8 58-3 59 1H46Z" fill="#BEE0F5"/>
+        <rect x="24" y="2" width="26" height="3.5" fill="#F59E6B"/>
+        <circle cx="59" cy="6" r="2.8" fill="#FFD873"/>
+        <g fill="#1F3A4D">
+          <circle cx="-54" cy="12" r="3.2"/><circle cx="-34" cy="12" r="3.2"/>
+          <circle cx="-10" cy="12" r="3.2"/><circle cx="10" cy="12" r="3.2"/>
+          <circle cx="32" cy="12" r="3.2"/><circle cx="52" cy="12" r="3.2"/>
+        </g>
+      </g>
+
+      <!-- Étiquettes (noms propres) -->
+      <g class="tj-texte">
+        <rect x="12" y="20" width="34" height="22" rx="11" fill="#F6D9A8"/>
+        <text x="29" y="36" font-size="13" text-anchor="middle" fill="#6E4515">UK</text>
+        <text x="54" y="37" font-size="17">Folkestone</text>
+        <rect x="754" y="56" width="34" height="22" rx="11" fill="#F6D9A8"/>
+        <text x="771" y="72" font-size="13" text-anchor="middle" fill="#6E4515">FR</text>
+        <text x="746" y="73" font-size="17" text-anchor="end">Calais</text>
+      </g>
+    </svg>`;
+
+  function creerCoupe() {
+    const hote = document.getElementById(config.coupeId);
+    if (!hote) return;
+    hote.innerHTML = COUPE_SVG;
+    ui.coupe = hote;
+    ui.coupeTitre = hote.querySelector('#coupe-titre');
+    ui.coupeChemin = hote.querySelector('#coupe-chemin');
+    ui.coupeTrain = hote.querySelector('#coupe-train');
+    ui.coupeLegende = document.getElementById(config.coupeLegendeId);
+    majCoupe(0);
+  }
+
+  // Place le Shuttle sur la courbe du tunnel selon la progression (0-100)
+  function majCoupe(p) {
+    if (!ui.coupe) return;
+    ui.coupeP = p;
+    const L = ui.coupeChemin.getTotalLength();
+    if (L) {
+      const marge = 66; // le Shuttle reste entièrement dans le tunnel
+      const d = marge + (L - 2 * marge) * (p / 100);
+      const a = ui.coupeChemin.getPointAtLength(d);
+      const b = ui.coupeChemin.getPointAtLength(Math.min(L, d + 1));
+      const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+      ui.coupeTrain.style.transform = `translate(${a.x.toFixed(1)}px, ${(a.y - 1).toFixed(1)}px) rotate(${angle.toFixed(2)}deg)`;
+      ui.coupeChemin.style.strokeDasharray = `${p > 0 ? d.toFixed(1) : 0} ${Math.ceil(L)}`;
+    }
+    ui.coupeTitre.textContent = t('trajet.description');
+    if (ui.coupeLegende) {
+      ui.coupeLegende.textContent = p >= 100 ? t('trajet.arrive')
+        : etat.actif ? t('trajet.enCours', { p: Math.round(p) })
+        : t('trajet.attente');
+    }
+  }
+
   function majEspaceBas() {
     const h = ui.barre.hidden ? 0 : ui.barre.offsetHeight;
     document.documentElement.style.setProperty('--traversee-hauteur-barre', h + 'px');
@@ -324,6 +445,7 @@
   }
 
   function majBarre(p, restant) {
+    majCoupe(p);
     ui.parcouru.style.width = p + '%';
     ui.train.style.left = p + '%';
     ui.piste.setAttribute('aria-valuenow', String(Math.round(p)));
@@ -455,6 +577,7 @@
     }
     afficherBarre(false);
     majBoutonDemarrer();
+    majCoupe(0); // le Shuttle revient au départ
     if (ui.demarrer) ui.demarrer.focus();
   }
 
@@ -497,6 +620,8 @@
       banniereId: 'traversee-banniere',
       boutonId: 'traversee-demarrer',
       boutonSimulationId: 'traversee-simuler', // optionnel : bouton de démo
+      coupeId: 'traversee-coupe',              // optionnel : dessin « Votre trajet »
+      coupeLegendeId: 'traversee-coupe-legende',
       cibleRemous: 'main',          // zone qui tremble (jamais <body> : la barre fixe bougerait)
       dossierLangues: 'lang/',
       langue: 'fr',                 // langue de l'interface hors contrôle britannique
@@ -518,6 +643,7 @@
 
     creerBanniere();
     creerBarre();
+    creerCoupe();
     creerToasts();
     window.addEventListener('offline', majReseau);
     window.addEventListener('online', majReseau);

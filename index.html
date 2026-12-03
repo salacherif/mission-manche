@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#003b5c">
+  <meta name="theme-color" content="#EEF6F8">
   <title>Mission sous la Manche</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="traversee.css">
@@ -13,16 +13,48 @@
        Les textes ci-dessous sont remplacés par ceux de lang/fr.json ou lang/en.json (data-i18n). -->
 
   <main class="traversee-app">
-    <h1 data-i18n="app.titre">Mission sous la Manche</h1>
-    <p data-i18n="app.intro">Mode « Traversée sous la Manche » : l'application continue de fonctionner, même sans réseau.</p>
+    <header class="traversee-entete">
+      <!-- Logo : train vu de face (même dessin que favicon.svg) -->
+      <span class="traversee-logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+          <rect width="48" height="48" rx="12" fill="#BFE3EC"/>
+          <g fill="none" stroke="#127A93" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 31V17a9 9 0 0 1 9-9a9 9 0 0 1 9 9v14z" fill="#FFFFFF"/>
+            <rect x="18" y="13" width="12" height="8" rx="2" fill="#BEE0F5"/>
+            <circle cx="19.5" cy="26" r="1.9" fill="#FFD873"/>
+            <circle cx="28.5" cy="26" r="1.9" fill="#FFD873"/>
+            <path d="M18 31l-5 10M30 31l5 10M15.5 36h17M13.5 40.5h21"/>
+          </g>
+        </svg>
+      </span>
+      <h1 data-i18n="app.titre">Mission sous la Manche</h1>
+    </header>
 
-    <button id="traversee-demarrer" class="traversee-bouton" type="button" data-i18n="traversee.demarrer">🚆 Mode Traversée</button>
+    <section class="traversee-carte">
+      <p data-i18n="app.intro">Mode « Traversée sous la Manche » : l'application continue de fonctionner, même sans réseau.</p>
+      <button id="traversee-demarrer" class="traversee-bouton" type="button" data-i18n="traversee.demarrer">🚆 Mode Traversée</button>
+    </section>
+
+    <!-- Votre trajet : coupe de la Manche dessinée par traversee.js -->
+    <section class="traversee-carte trajet" aria-labelledby="trajet-titre">
+      <h2 id="trajet-titre" data-i18n="trajet.titre">Votre trajet</h2>
+      <div id="traversee-coupe" class="trajet-coupe"></div>
+      <p id="traversee-coupe-legende" class="trajet-legende"></p>
+    </section>
 
     <!-- Démo devant le jury : simule une coupure en plus de la vraie détection online/offline -->
     <footer class="traversee-demo">
       <button id="traversee-simuler" class="traversee-lien" type="button" data-i18n="demo.simulerCoupure">📡 Simuler une coupure réseau (démo)</button>
     </footer>
   </main>
+
+  <!-- Décor : vagues en bas de page -->
+  <div class="traversee-vagues" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path class="vague-1" d="M0 46C120 18 240 18 360 46S600 74 720 46 960 18 1080 46 1320 74 1440 46V120H0Z"/>
+      <path class="vague-2" d="M0 78C120 54 240 54 360 78S600 102 720 78 960 54 1080 78 1320 102 1440 78V120H0Z"/>
+    </svg>
+  </div>
 
   <script src="traversee.js"></script>
   <script src="jeu.js"></script>
