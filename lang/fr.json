@@ -1,17 +1,34 @@
 {
+  "page.titre": "Mission sous la Manche",
+  "app.titre": "Mission sous la Manche",
+  "app.intro": "Mode « Traversée sous la Manche » : l'application continue de fonctionner, même sans réseau.",
+
   "reseau.horsLigne": "📴 Réseau coupé. Pas d'inquiétude : l'application continue de fonctionner hors ligne.",
   "reseau.enLigne": "📶 Réseau rétabli. Tout fonctionne normalement.",
+
   "traversee.demarrer": "🚆 Mode Traversée",
   "traversee.enCours": "🚆 Traversée en cours…",
   "traversee.arreter": "⏹ Arrêter la traversée",
   "traversee.fermer": "✔ Fermer",
+  "traversee.progression": "Progression du train entre Folkestone et Calais",
+  "traversee.arriveeDansMin": "Arrivée dans {min} min {sec} s",
+  "traversee.arriveeDansSec": "Arrivée dans {sec} s",
   "traversee.arrive": "Vous êtes arrivés !",
+
   "etape.embarquement": "🚏 Embarquement à Folkestone",
-  "etape.controle-uk": "🛂 Contrôle britannique",
-  "etape.entree-tunnel": "🚇 Entrée dans le tunnel sous la Manche",
   "etape.remous": "〰️ Zone de remous",
+  "etape.entree-tunnel": "🚇 Dans le tunnel sous la Manche",
+  "etape.controle-uk": "🛂 Contrôle britannique",
   "etape.pause-famille": "🎲 Pause en famille",
-  "etape.sortie-tunnel": "🌤️ Sortie du tunnel",
-  "etape.cote-francais": "🥖 Retour côté français",
-  "etape.arrivee": "🏁 Arrivée à Calais"
+  "etape.sortie-tunnel": "🌤️ Sortie du tunnel, côté français",
+  "etape.arrivee": "🏁 Arrivée à Calais",
+
+  "toast.embarquement": "🚆 C'est parti ! Bon voyage sous la Manche.",
+  "toast.remous": "〰️ Petits remous : l'écran bouge un peu, c'est normal.",
+  "toast.entree-tunnel": "🚇 Entrée dans le tunnel : passage en mode sombre.",
+  "toast.controle-uk": "🛂 Contrôle britannique : l'application passe en anglais.",
+  "toast.pause-famille": "🎲 Pause en famille : un moment pour jouer ensemble.",
+  "toast.sortie-tunnel": "🌤️ Sortie du tunnel : retour au mode clair et au français.",
+  "toast.arrivee": "🏁 Bienvenue à Calais ! Traversée terminée.",
+  "toast.arret": "⏹ Traversée arrêtée."
 }

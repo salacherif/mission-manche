@@ -1,17 +1,34 @@
 {
+  "page.titre": "Mission under the Channel",
+  "app.titre": "Mission under the Channel",
+  "app.intro": "“Channel Crossing” mode: the app keeps working, even without a network.",
+
   "reseau.horsLigne": "📴 No network. Don't worry: the app keeps working offline.",
   "reseau.enLigne": "📶 Network restored. Everything is back to normal.",
+
   "traversee.demarrer": "🚆 Crossing mode",
   "traversee.enCours": "🚆 Crossing in progress…",
   "traversee.arreter": "⏹ Stop the crossing",
   "traversee.fermer": "✔ Close",
+  "traversee.progression": "Train progress between Folkestone and Calais",
+  "traversee.arriveeDansMin": "Arriving in {min} min {sec} s",
+  "traversee.arriveeDansSec": "Arriving in {sec} s",
   "traversee.arrive": "You have arrived!",
+
   "etape.embarquement": "🚏 Boarding in Folkestone",
-  "etape.controle-uk": "🛂 UK border control",
-  "etape.entree-tunnel": "🚇 Entering the Channel Tunnel",
   "etape.remous": "〰️ Bumpy section",
+  "etape.entree-tunnel": "🚇 In the Channel Tunnel",
+  "etape.controle-uk": "🛂 UK border control",
   "etape.pause-famille": "🎲 Family break",
-  "etape.sortie-tunnel": "🌤️ Leaving the tunnel",
-  "etape.cote-francais": "🥖 Back on the French side",
-  "etape.arrivee": "🏁 Arrival in Calais"
+  "etape.sortie-tunnel": "🌤️ Leaving the tunnel, French side",
+  "etape.arrivee": "🏁 Arrival in Calais",
+
+  "toast.embarquement": "🚆 Here we go! Enjoy your trip under the Channel.",
+  "toast.remous": "〰️ A few bumps: the screen shakes a little, that's normal.",
+  "toast.entree-tunnel": "🚇 Entering the tunnel: switching to dark mode.",
+  "toast.controle-uk": "🛂 UK border control: the app is now in English.",
+  "toast.pause-famille": "🎲 Family break: time to play together.",
+  "toast.sortie-tunnel": "🌤️ Leaving the tunnel: back to light mode and French.",
+  "toast.arrivee": "🏁 Welcome to Calais! Crossing complete.",
+  "toast.arret": "⏹ Crossing stopped."
 }

@@ -13,10 +13,11 @@
   <!-- La bannière réseau et la barre de traversée sont créées par traversee.js -->
 
   <main class="traversee-app">
-    <h1>Mission sous la Manche</h1>
-    <p>Mode « Traversée sous la Manche » : l'application continue de fonctionner, même sans réseau.</p>
+    <!-- data-i18n : texte traduit depuis lang/fr.json et lang/en.json -->
+    <h1 data-i18n="app.titre">Mission sous la Manche</h1>
+    <p data-i18n="app.intro">Mode « Traversée sous la Manche » : l'application continue de fonctionner, même sans réseau.</p>
 
-    <button id="traversee-demarrer" class="traversee-bouton" type="button">🚆 Mode Traversée</button>
+    <button id="traversee-demarrer" class="traversee-bouton" type="button" data-i18n="traversee.demarrer">🚆 Mode Traversée</button>
   </main>
 
   <script src="traversee.js"></script>
