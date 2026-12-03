@@ -301,3 +301,282 @@ html.traversee-sombre .traversee-lumieres {
     transition: none;
   }
 }
+
+/* ================================================================== */
+/* Mini-jeu « Pause en famille » (jeu.js) — classes préfixées .jeu-   */
+/* ================================================================== */
+
+:root {
+  --jeu-carte: #f2f6f9;
+  --jeu-bord: #003b5c;
+  --jeu-bon-fond: #e6f4ea;
+  --jeu-bon-texte: #14532d;
+  --jeu-faux-fond: #fdecea;
+  --jeu-faux-texte: #7f1d1d;
+}
+html.traversee-sombre {
+  --jeu-carte: #16283a;
+  --jeu-bord: #9fc3dd;
+  --jeu-bon-fond: #12301a;
+  --jeu-bon-texte: #b9f3c8;
+  --jeu-faux-fond: #3a1414;
+  --jeu-faux-texte: #ffd0cc;
+}
+
+/* Barre de traversée : zone des boutons ajoutés par d'autres modules */
+.traversee-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.jeu-bouton-ouvrir {
+  min-height: 3rem;
+  font-size: 1.1rem;
+  color: #1a1a1a;
+  background: var(--traversee-jaune);
+}
+.jeu-attention {
+  animation: jeu-pulse 1s ease-in-out infinite;
+  outline: 4px solid var(--traversee-texte-clair);
+  outline-offset: 3px;
+}
+@keyframes jeu-pulse {
+  50% { transform: scale(1.08); }
+}
+
+/* Fenêtre du jeu */
+.jeu {
+  box-sizing: border-box;
+  width: min(40rem, calc(100% - 1.5rem));
+  max-height: calc(100% - 1.5rem);
+  padding: 1rem 1.25rem 1.25rem;
+  color: var(--traversee-texte);
+  background: var(--traversee-fond);
+  border: 3px solid var(--jeu-bord);
+  border-radius: 1rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+.jeu::backdrop {
+  background: rgba(0, 10, 20, 0.7);
+}
+.jeu :focus-visible {
+  outline: 4px solid var(--traversee-jaune);
+  outline-offset: 3px;
+}
+.jeu h3:focus {
+  outline: none; /* titre focalisé par programme, pas par l'utilisateur */
+}
+
+.jeu-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.jeu-entete h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.jeu-fermer {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.3rem;
+  color: inherit;
+  background: transparent;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.jeu-info:empty {
+  display: none;
+}
+.jeu-info {
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  background: var(--traversee-jaune);
+  border-radius: 0.5rem;
+}
+
+/* Train de la famille */
+.jeu-train-zone {
+  margin: 0.75rem 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--jeu-carte);
+  border-radius: 0.75rem;
+}
+.jeu-train {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 1.6rem;
+  line-height: 1;
+  overflow-x: auto;
+}
+.jeu-wagon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 2px dashed var(--jeu-bord);
+  border-radius: 0.3rem;
+  opacity: 0.6;
+}
+.jeu-wagon-plein {
+  border: none;
+  opacity: 1;
+  animation: jeu-accroche 0.4s ease-out;
+}
+@keyframes jeu-accroche {
+  from { transform: translateX(-0.75rem); opacity: 0; }
+}
+.jeu-drapeau {
+  margin-left: auto;
+}
+.jeu-train-texte {
+  margin: 0.4rem 0 0;
+  font-weight: 700;
+}
+
+/* Choix du profil */
+.jeu-corps h3 {
+  margin: 0.5rem 0 1rem;
+  font-size: 1.35rem;
+}
+.jeu-profils {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+}
+.jeu-profil {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 7rem;
+  padding: 1rem;
+  font: inherit;
+  color: inherit;
+  background: var(--jeu-carte);
+  border: 3px solid var(--jeu-bord);
+  border-radius: 1rem;
+  cursor: pointer;
+}
+.jeu-profil:hover {
+  filter: brightness(0.95);
+}
+.jeu-profil-nom {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.jeu-profil-desc {
+  font-size: 1.05rem;
+}
+
+/* Question */
+.jeu-numero {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.jeu-emoji {
+  font-size: 4rem;
+  line-height: 1.1;
+  text-align: center;
+}
+.jeu-choix-liste {
+  display: grid;
+  gap: 0.6rem;
+}
+.jeu-choix {
+  min-height: 3.5rem;
+  padding: 0.6rem 1rem;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: left;
+  color: inherit;
+  background: var(--jeu-carte);
+  border: 3px solid var(--jeu-bord);
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+.jeu-choix:disabled {
+  cursor: default;
+}
+/* Moussaillon : très gros boutons, peu de texte */
+.jeu-enfant .jeu-choix {
+  min-height: 4.5rem;
+  font-size: 1.6rem;
+  text-align: center;
+}
+/* Couleur + icône ✅/❌ : l'information ne repose pas que sur la couleur */
+.jeu-choix-bon {
+  color: var(--jeu-bon-texte);
+  background: var(--jeu-bon-fond);
+  border-color: currentColor;
+}
+.jeu-choix-faux {
+  color: var(--jeu-faux-texte);
+  background: var(--jeu-faux-fond);
+  border-color: currentColor;
+}
+
+/* Retour après réponse */
+.jeu-retour:empty {
+  display: none;
+}
+.jeu-retour {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+}
+.jeu-retour-bon {
+  color: var(--jeu-bon-texte);
+  background: var(--jeu-bon-fond);
+}
+.jeu-retour-faux {
+  color: var(--jeu-faux-texte);
+  background: var(--jeu-faux-fond);
+}
+.jeu-retour p {
+  margin: 0.25rem 0;
+}
+.jeu-verdict {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+/* Fin de partie */
+.jeu-score {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.jeu-message {
+  font-size: 1.2rem;
+}
+
+.jeu-pied:empty {
+  display: none;
+}
+.jeu-pied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.jeu-bouton-secondaire {
+  color: inherit;
+  background: transparent;
+  border-color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jeu-attention,
+  .jeu-wagon-plein {
+    animation: none;
+  }
+}

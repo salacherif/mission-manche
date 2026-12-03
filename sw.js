@@ -7,7 +7,7 @@
  *
  * ⚠️ Changer CACHE_VERSION à chaque modification de la liste des fichiers.
  */
-const CACHE_VERSION = 'v4';
+const CACHE_VERSION = 'v5';
 const CACHE_NAME = 'traversee-' + CACHE_VERSION;
 
 // Chemins relatifs au dossier de sw.js → le module reste portable.

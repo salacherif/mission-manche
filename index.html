@@ -25,7 +25,8 @@
   <script>
     // Durée de la traversée : 3 min pour la démo (vraie traversée ≈ 35 min).
     // Astuce : ajouter ?duree=30 à l'URL pour une traversée de 30 secondes.
-    Traversee.init({ swPath: 'sw.js', dureeMs: 3 * 60 * 1000 });
+    Traversee.init({ swPath: 'sw.js', dureeMs: 3 * 60 * 1000 })
+      .then(() => Jeu.init({ questions: 'data/questions.json', nbQuestions: 8 }));
   </script>
 </body>
 </html>

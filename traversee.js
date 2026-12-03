@@ -20,6 +20,7 @@
  *   traversee:etape        { id, index, progression, rattrapage }
  *   traversee:progression  { progression, restantMs }
  *   traversee:langue       { langue }
+ *   (Traversee.init renvoie une promesse : attendre avant d'appeler ajouterAction)
  *   traversee:fin          {}
  *   traversee:arret        { progression }
  *
@@ -243,7 +244,9 @@
     ui.arret = creer('button', 'traversee-bouton traversee-bouton-arret', 'traversee.arreter');
     ui.arret.type = 'button';
     ui.arret.addEventListener('click', arreter);
-    infos.append(ui.etape, ui.temps, ui.arret);
+    // Emplacement pour les boutons d'autres modules (ex. jeu.js) : Traversee.ajouterAction(el)
+    ui.actions = creer('div', 'traversee-actions');
+    infos.append(ui.etape, ui.temps, ui.actions, ui.arret);
 
     // Ligne 2 : UK Folkestone ——🚆—— Calais FR (noms propres : non traduits)
     const trajet = creer('div', 'traversee-trajet');
@@ -513,6 +516,7 @@
     progression,
     changerLangue,
     t,
+    ajouterAction: (el) => ui.actions.append(el), // bouton visible pendant la traversée
     langue: () => langue,
     etapes: () => config.etapes.slice(),
     etapeActuelle: () => (etat.indexEtape >= 0 ? config.etapes[etat.indexEtape] : null),
