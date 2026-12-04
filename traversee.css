@@ -947,6 +947,25 @@ html.traversee-sombre .tj-fenetres { fill: #FDE68A; }
   .tj-mouettes, .tj-nuage-2 { display: none; }
 }
 
+/* « UK | FR » monte au-dessus de la bulle du % quand le Shuttle passe la frontière */
+.tj-decale { transition: transform 0.35s var(--tv-glisse, ease); }
+/* Socle d'argile : visible seulement quand le dessin est plus haut (téléphone) */
+.tj-socle { pointer-events: none; }
+
+/* --- Téléphone (< 500 px) : dessin plus haut, étiquettes d'au moins 12 px ---
+   --tj-k (calculé par traversee.js) = 960 / largeur du dessin en px.
+   Taille à l'écran = taille du texte × zoom / --tj-k ≥ 12 px. */
+@media (max-width: 31.25rem) {
+  .tj-progression .tj-zoom { transform: scale(calc(12 / 14 * var(--tj-k, 2.7))); }
+  .tj-pastille-frontiere .tj-zoom { transform: scale(calc(12 / 13 * var(--tj-k, 2.7))); }
+  .tj-profondeur { transform: translate(480px, 392px); }
+  .tj-profondeur .tj-zoom { transform: scale(var(--tj-k, 2.7)); }
+  .tj-lieu .tj-etiquette-texte { font-size: 17px; }
+  .tj-lieu .tj-zoom { transform: scale(min(2.8, calc(12 / 17 * var(--tj-k, 2.7)))); }
+  .tj-lieu-uk { transform: translate(16px, 552px); }
+  .tj-lieu-fr { transform: translate(944px, 552px); }
+}
+
 /* --- Réactions aux étapes (data-etape sur <html>) --- */
 html[data-etape="remous"] .tj-ride-1 { animation-duration: 1.2s; stroke-opacity: 0.8; stroke-width: 1.8; }
 html[data-etape="remous"] .tj-ride-2 { animation-duration: 2s; stroke-opacity: 0.5; }
@@ -3574,6 +3593,25 @@ html.traversee-sombre .alerte-anneau { color: #04111F; }
 @media (prefers-reduced-motion: reduce) {
   .alerte, .alerte::backdrop, .alerte-anneau, .alerte-anneau::before, .alerte-anneau .ic { animation: none; }
   .alerte-temps { display: none; }
+}
+
+/* ================================================================== */
+/* Messages d'événement : en haut de l'écran, sous l'en-tête           */
+/* (--traversee-haut-toasts est calculé par traversee.js)              */
+/* ================================================================== */
+.traversee-toasts,
+.traversee-active .traversee-toasts {
+  top: calc(var(--traversee-haut-toasts, 0px) + max(0.75rem, env(safe-area-inset-top)));
+  bottom: auto;
+}
+.traversee-toast { animation-name: traversee-descend; }
+.traversee-toast-sortie { animation: tv-remonte 0.3s ease-in forwards; }
+@keyframes traversee-descend {
+  from { opacity: 0; transform: translateY(-1.25rem) scale(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes tv-remonte {
+  to { opacity: 0; transform: translateY(-0.75rem) scale(0.97); }
 }
 
 /* ---- Téléphone : plein écran, tout au doigt ---- */
