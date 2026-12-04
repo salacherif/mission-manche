@@ -3667,6 +3667,25 @@ body { font-size: clamp(0.95rem, 0.92rem + 0.15vw, 1rem); }
 .espace-profil { min-height: 3.9rem; padding: 0.55rem 0.9rem; column-gap: 0.7rem; border-radius: 1.1rem; }
 .espace-profil-icone { width: 2.5rem; height: 2.5rem; font-size: 1.15rem; }
 
+/* ================================================================== */
+/* Messages d'événement : en haut de l'écran, sous l'en-tête           */
+/* (--traversee-haut-toasts est calculé par traversee.js)              */
+/* ================================================================== */
+.traversee-toasts,
+.traversee-active .traversee-toasts {
+  top: calc(var(--traversee-haut-toasts, 0px) + max(0.75rem, env(safe-area-inset-top)));
+  bottom: auto;
+}
+.traversee-toast { animation-name: traversee-descend; }
+.traversee-toast-sortie { animation: tv-remonte 0.3s ease-in forwards; }
+@keyframes traversee-descend {
+  from { opacity: 0; transform: translateY(-1.25rem) scale(0.94); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes tv-remonte {
+  to { opacity: 0; transform: translateY(-0.75rem) scale(0.97); }
+}
+
 /* ---- Téléphone : plein écran, tout au doigt ---- */
 @media (max-width: 36rem) {
   .espace {

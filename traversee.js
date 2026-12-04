@@ -237,6 +237,18 @@
     ui.toasts.setAttribute('role', 'status');
     ui.toasts.setAttribute('aria-live', 'polite');
     document.body.append(ui.toasts);
+    window.addEventListener('scroll', () => { if (ui.toasts.firstChild) placerToasts(); }, { passive: true });
+    window.addEventListener('resize', placerToasts);
+  }
+
+  // Les messages s'affichent en haut : sous l'en-tête tant qu'il est visible,
+  // sinon sous la bannière réseau (ou en haut de l'écran).
+  function placerToasts() {
+    let haut = 0;
+    const entete = document.querySelector('.traversee-nav');
+    if (entete) haut = Math.max(haut, entete.getBoundingClientRect().bottom);
+    if (ui.banniere && !ui.banniere.hidden) haut = Math.max(haut, ui.banniere.getBoundingClientRect().bottom);
+    document.documentElement.style.setProperty('--traversee-haut-toasts', Math.max(0, Math.round(haut)) + 'px');
   }
 
   // Toast : [bulle avec icône] [texte], avec une barre qui montre le temps restant.
@@ -255,6 +267,7 @@
     traduire(texte, cle);
     toast.append(bulle, texte);
     ui.toasts.append(toast);
+    placerToasts();
     ui.minuterieToast = setTimeout(() => {
       toast.classList.add('traversee-toast-sortie'); // petite sortie en fondu
       ui.minuterieToastSortie = setTimeout(() => toast.remove(), mouvementReduit() ? 0 : 300);
