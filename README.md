@@ -2,6 +2,9 @@
 
 Projet réalisé pour la **Nuit de l'Info 2026**, défi **« Mission sous la Manche »** proposé par **Getlink Eurotunnel**.
 
+- 🌐 **Site en ligne** : https://mission-manche.vercel.app/
+- 💻 **Dépôt GitHub** : https://github.com/salacherif/mission-manche
+
 ## Le défi
 
 Pendant une traversée en Shuttle (environ 35 minutes), le réseau mobile disparaît ou devient très lent. Le défi demande d'ajouter à une application un mode **« Traversée sous la Manche »** qui lui permet de continuer à fonctionner **hors ligne**, en réagissant aux moments du voyage :
@@ -15,6 +18,56 @@ Pendant une traversée en Shuttle (environ 35 minutes), le réseau mobile dispar
 | Pause en famille | mini-jeu hors connexion, pour les enfants et les adultes |
 
 Contraintes : frontend uniquement (HTML, CSS, JavaScript sans framework), aucun backend, et un module facile à intégrer dans un autre projet.
+
+## Nos choix en bref
+
+Un Shuttle, c'est 35 minutes sans réseau fiable, une famille assise dans sa voiture, souvent un téléphone tenu d'une main. Nos choix partent de là.
+
+### Ergonomie
+- **Un seul bouton pour commencer** : « Mode Traversée ». La page défile toute seule jusqu'au dessin « Votre trajet ».
+- **On sait toujours où on en est** : la barre du bas donne l'étape, le temps restant et la position du train. Le dessin du trajet montre le Shuttle sous la mer, et un bandeau de suivi reste visible pendant les jeux.
+- **Chaque changement automatique est expliqué** : à chaque étape (mode sombre, passage en anglais…), un message court apparaît en haut de l'écran, sous l'en-tête, puis disparaît seul. Une barre montre combien de temps il reste affiché.
+- **Pensé pour jouer en famille dans un véhicule** :
+  - de grands boutons, au doigt comme à la souris, sans glisser-déposer ;
+  - un profil commun, 🧒 Moussaillon ou 🧑 Capitaine, pour adapter tous les jeux d'un coup ;
+  - 3 niveaux par jeu qui se débloquent ;
+  - le seul chronomètre (Défi Bilingue, Capitaine) ne fait que retirer une étoile : il ne bloque jamais la partie.
+- **Rien ne se perd** : la partie en cours, les scores et la traversée sont sauvegardés et reprennent après une fermeture ou un rechargement.
+- **Pas de mauvaise surprise** : effacer les scores demande une confirmation, et le bouton « Annuler » est sélectionné par défaut.
+- **Interface sobre** : composants compacts et ombres légères, pour que l'écran reste lisible sur un petit téléphone.
+
+### Accessibilité
+- **Tout au clavier** : boutons natifs, fenêtres `<dialog>` (Échap pour fermer), focus toujours visible et placé au bon endroit (nouvelle question, retour après une fenêtre).
+- **Lisible par tous** :
+  - contraste d'au moins 4,5:1, en mode clair comme dans le tunnel (mode sombre) ;
+  - les bonnes et mauvaises réponses sont aussi marquées par une icône, pas seulement par la couleur ;
+  - zones à toucher d'au moins 44 px.
+- **Lecteurs d'écran** :
+  - `aria-live` sur la bannière réseau, les messages d'étape et chaque action des jeux ;
+  - l'attribut `lang` de la page suit la langue active (FR ↔ EN) ;
+  - les dessins décoratifs sont masqués aux lecteurs d'écran.
+- **Mouvements réduits** : avec `prefers-reduced-motion`, plus de secousse ni d'animation, les changements deviennent instantanés.
+- **Responsive**, testé de 320 px à 1920 px, téléphone couché compris.
+
+Le détail est dans la section [Accessibilité](#accessibilité-1) plus bas.
+
+### Gestion du mode dégradé
+- **Hors ligne d'abord** :
+  - le Service Worker met en cache tous les fichiers dès la première visite ;
+  - ensuite, chaque fichier est servi **depuis le cache, tout de suite**, puis mis à jour en arrière-plan si le réseau répond (« stale-while-revalidate »).
+  - Un réseau lent ne fait donc jamais attendre, et un réseau coupé ne provoque aucune erreur.
+- **Aucune dépendance extérieure** : pas de CDN ni de bibliothèque, la police est embarquée, les icônes sont en SVG, et les textes et contenus des jeux sont des fichiers JSON mis en cache. La fenêtre de confirmation est faite maison pour la même raison.
+- **L'état du réseau est visible sans gêner** :
+  - une bannière « Réseau coupé » / « Réseau rétabli » pousse le contenu au lieu de le recouvrir, et une pastille « En ligne / Hors ligne » est dans l'en-tête ;
+  - un bouton de démo simule une coupure.
+- **Le voyage continue malgré tout** :
+  - la traversée repose sur l'heure de départ enregistrée, donc elle reprend au bon endroit après un rechargement, même hors ligne ;
+  - les deux langues sont chargées dès le départ, donc le passage en anglais marche sans réseau.
+- **Des solutions de repli à chaque niveau** :
+  - sans Service Worker (navigateur ancien), le site fonctionne normalement en ligne ;
+  - sans `localStorage` (navigation privée), on joue sans sauvegarde ;
+  - sans View Transitions, le mode sombre s'applique sans animation ;
+  - si un texte manque en anglais, il s'affiche en français.
 
 ## Fonctionnalités
 
@@ -66,7 +119,7 @@ Contraintes : frontend uniquement (HTML, CSS, JavaScript sans framework), aucun 
 - **Quiz** : la question s'affiche sur une carte en dégradé (avec l'emoji dans une bulle pour les enfants). Chaque réponse a sa lettre de couleur (A cyan, B indigo, C orange). Une barre en cases montre les réponses justes (vert) ou ratées (corail), et une pastille dorée compte les bonnes réponses.
 - **Défi Bilingue** : une colonne indigo pour le français, une colonne orange pour l'anglais, et une barre qui se remplit. **Chaque paire trouvée prend sa propre couleur**, la même des deux côtés, en plus de la coche et du numéro.
 - **Memory Express** : dos des cartes dans le dégradé du site (cyan → indigo) avec un filet blanc et un losange, carte retournée blanche cerclée d'indigo, une fine barre en dégradé par paire trouvée. Chaque paire trouvée garde un liseré de sa couleur.
-- **Confirmation « SweetAlert »** (`Traversee.alerte()` dans [traversee.js](traversee.js), sans bibliothèque externe pour rester hors ligne) : « Tout recommencer » demande confirmation dans une fenêtre centrée avec un anneau d'icône animé, un titre et deux boutons (Annuler / Oui, effacer). Les messages de la traversée gardent leur affichage habituel en bas de l'écran.
+- **Confirmation « SweetAlert »** (`Traversee.alerte()` dans [traversee.js](traversee.js), sans bibliothèque externe pour rester hors ligne) : « Tout recommencer » demande confirmation dans une fenêtre centrée avec un anneau d'icône animé, un titre et deux boutons (Annuler / Oui, effacer).
 - **Mode Traversée** : le bouton fait défiler la page jusqu'à la section « Votre trajet ».
 - **Messages d'événement** : affichés en haut de l'écran, sous l'en-tête (ou sous la bannière réseau), et non plus sur les vagues au-dessus de la barre de traversée.
 - **Interface compacte** : boutons, titres, chiffres clés, cartes de jeux et profils un peu plus petits ; coins moins arrondis et ombres plus légères (variables `--tv-ombre`, `--tv-ombre-forte`, `--tv-ombre-bouton`, `--tv-rayon`).
@@ -76,7 +129,7 @@ Contraintes : frontend uniquement (HTML, CSS, JavaScript sans framework), aucun 
 - **Train de la famille** : chaque niveau terminé fait avancer le train (15 niveaux en tout) et rapporte de 1 à 3 étoiles (45 au maximum). La gare d'un jeu s'allume quand ses 3 niveaux sont faits. On garde le meilleur résultat de chaque niveau, et tout le monde gagne ensemble. Les anciennes sauvegardes sont reprises comme « niveau 1 terminé ».
 - **Sauvegarde dans `localStorage`** : les scores de chaque niveau, et la partie en cours (bouton **Continuer · Niveau n**).
 - **FR et EN** : les jeux suivent la langue active et passent en anglais au contrôle britannique, même ouverts. Contenus dans [data/questions.json](data/questions.json) et [data/jeux.json](data/jeux.json).
-- **Au doigt et au clavier** : de gros boutons, sans glisser-déposer ni chronomètre. Le puzzle se joue en touchant deux pièces pour les échanger.
+- **Au doigt et au clavier** : de gros boutons, sans glisser-déposer. Le puzzle se joue en touchant deux pièces pour les échanger. Le seul chronomètre (Défi Bilingue, profil Capitaine, niveaux 2 et 3) retire au plus une étoile.
 
 ### Design « Lagon »
 - **Couleurs** : dégradés cyan → indigo, accents corail et ambre, fond « aurore » qui dérive lentement. Dans le tunnel : bleu nuit et néon (cyan / violet). Tous les textes ont un contraste d'au moins 4,5:1.
