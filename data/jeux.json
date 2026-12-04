@@ -8,7 +8,11 @@
       { "emoji": "⭐", "fr": "étoile", "en": "star" },
       { "emoji": "🍎", "fr": "pomme", "en": "apple" },
       { "emoji": "🧸", "fr": "nounours", "en": "teddy bear" },
-      { "emoji": "⛵", "fr": "voilier", "en": "sailing boat" }
+      { "emoji": "⛵", "fr": "voilier", "en": "sailing boat" },
+      { "emoji": "🧳", "fr": "valise", "en": "suitcase" },
+      { "emoji": "🐬", "fr": "dauphin", "en": "dolphin" },
+      { "emoji": "☀️", "fr": "soleil", "en": "sun" },
+      { "emoji": "🏰", "fr": "château", "en": "castle" }
     ]
   },
 
@@ -37,7 +41,19 @@
         "en": { "nom": "A snowman", "explication": "It would melt in the car!" } },
       { "emoji": "🦈", "bon": false,
         "fr": { "nom": "Un requin", "explication": "Les requins restent dans la mer, pas dans la valise." },
-        "en": { "nom": "A shark", "explication": "Sharks stay in the sea, not in the suitcase." } }
+        "en": { "nom": "A shark", "explication": "Sharks stay in the sea, not in the suitcase." } },
+      { "emoji": "🧥", "bon": true,
+        "fr": { "nom": "Un pull", "explication": "Il peut faire frais en arrivant de l'autre côté." },
+        "en": { "nom": "A jumper", "explication": "It can be chilly when you arrive on the other side." } },
+      { "emoji": "🖍️", "bon": true,
+        "fr": { "nom": "Des crayons de couleur", "explication": "Pour dessiner le tunnel et la mer pendant le trajet." },
+        "en": { "nom": "Colouring pencils", "explication": "To draw the tunnel and the sea during the trip." } },
+      { "emoji": "🐠", "bon": false,
+        "fr": { "nom": "Un aquarium", "explication": "L'eau se renverserait partout dans la valise !" },
+        "en": { "nom": "A fish tank", "explication": "The water would spill all over the suitcase!" } },
+      { "emoji": "🎄", "bon": false,
+        "fr": { "nom": "Un sapin de Noël", "explication": "Bien trop grand… et il perdrait ses aiguilles !" },
+        "en": { "nom": "A Christmas tree", "explication": "Far too big… and it would drop its needles!" } }
     ],
     "capitaine": [
       { "emoji": "🛂", "bon": true,
@@ -49,7 +65,7 @@
       { "emoji": "💷", "bon": true,
         "fr": { "nom": "Des livres sterling ou une carte bancaire", "explication": "Au Royaume-Uni, on paie en livres sterling (£)." },
         "en": { "nom": "Pounds sterling or a bank card", "explication": "In the UK, you pay in pounds sterling (£)." } },
-      { "emoji": "🪪", "bon": true,
+      { "emoji": "🚗", "bon": true,
         "fr": { "nom": "Le permis de conduire", "explication": "Avec le Shuttle, on voyage avec sa voiture : il faut pouvoir conduire en arrivant." },
         "en": { "nom": "Your driving licence", "explication": "On the Shuttle you travel with your car: you'll drive off on arrival." } },
       { "emoji": "🦺", "bon": true,
@@ -86,7 +102,9 @@
       { "id": "train", "fr": "train", "en": "train" },
       { "id": "tunnel", "fr": "tunnel", "en": "tunnel" },
       { "id": "mer", "fr": "mer", "en": "sea" },
-      { "id": "voiture", "fr": "voiture", "en": "car" }
+      { "id": "voiture", "fr": "voiture", "en": "car" },
+      { "id": "bateau", "fr": "bateau", "en": "boat" },
+      { "id": "soleil", "fr": "soleil", "en": "sun" }
     ],
     "capitaine": [
       { "id": "valise", "fr": "valise", "en": "suitcase" },
@@ -98,7 +116,9 @@
       { "id": "frontiere", "fr": "frontière", "en": "border" },
       { "id": "horaires", "fr": "horaires", "en": "timetable" },
       { "id": "retard", "fr": "retard", "en": "delay" },
-      { "id": "correspondance", "fr": "correspondance", "en": "connection" }
+      { "id": "correspondance", "fr": "correspondance", "en": "connection" },
+      { "id": "bagages", "fr": "bagages", "en": "luggage" },
+      { "id": "aller-retour", "fr": "aller-retour", "en": "return ticket" }
     ]
   }
 }

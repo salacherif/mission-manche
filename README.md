@@ -28,20 +28,22 @@ Contraintes : frontend uniquement (HTML, CSS, JavaScript sans framework), aucun 
 - Bouton discret **« 📡 Simuler une coupure réseau (démo) »**, qui s'ajoute à la vraie détection `online`/`offline`.
 
 ### La traversée
-- Le bouton **🚆 Mode Traversée** affiche une barre en bas de l'écran : un train avance de **Folkestone (UK)** à **Calais (FR)**, avec le tunnel dessiné et le temps restant.
+- Le bouton **Mode Traversée** affiche une barre en bas de l'écran : un train avance de **Folkestone (UK)** à **Calais (FR)**, avec le tunnel dessiné et le temps restant.
 - La durée est **réglable** : 3 minutes pour la démo, `?duree=30` dans l'URL pour 30 secondes.
 - **Étapes déclenchées selon la position du train** :
 
 | Position | Étape | Effet |
 |---|---|---|
 | 0 % | Embarquement | message de départ |
-| 10 % | Remous | secousse d'environ 3 s (désactivée si `prefers-reduced-motion`) |
-| 25 % | Entrée dans le tunnel | mode sombre + lumières de tunnel qui défilent |
-| 50 % | Contrôle britannique | toute l'interface passe en anglais |
+| 10 % | Remous | secousse d'environ 3 s, les vagues du bas de page se lèvent (désactivé si `prefers-reduced-motion`) |
+| 25 % | Entrée dans le tunnel | mode sombre (ouverture en cercle) + lampes et traits de vitesse qui défilent |
+| 50 % | Contrôle britannique | un tampon « UK » s'imprime à l'écran, toute l'interface passe en anglais |
 | 65 % | Pause en famille | le bouton du mini-jeu est mis en avant |
 | 85 % | Sortie du tunnel | retour au mode clair et au français |
-| 100 % | Arrivée à Calais | message d'arrivée |
+| 100 % | Arrivée à Calais | message d'arrivée + pluie de confettis |
 
+- La barre montre un **repère par étape**, qui s'allume quand le train le dépasse. `<html data-etape="…">` indique l'étape en cours : le CSS peut y réagir.
+- Dans la fenêtre des jeux, un **bandeau de suivi** montre l'étape, la progression et le petit Shuttle : on joue sans perdre le trajet de vue.
 - Chaque étape affiche un **message court**, annoncé aux lecteurs d'écran, dans la bonne langue.
 - La traversée **reprend où elle en était** après un rechargement de la page, même hors ligne.
 - Un bouton **Arrêter** permet d'interrompre la traversée et de revenir à l'état normal.
@@ -49,29 +51,60 @@ Contraintes : frontend uniquement (HTML, CSS, JavaScript sans framework), aucun 
 ### Espace « Pause en famille »
 - Titre **« On joue pendant la traversée ? »**, dans un style pastel (version assombrie dans le tunnel).
 - **Profil commun à tous les jeux** : 🧒 **Moussaillon** (enfant) ou 🧑 **Capitaine** (adulte).
-- **5 jeux**, chacun sur une carte avec illustration SVG, durée, bouton **Jouer**, puis **« Terminé · score »** et ses étoiles :
+- **5 jeux**, chacun sur une carte avec illustration SVG, durée, ses **3 niveaux** et un bouton **Jouer** :
+- **3 niveaux par jeu** : 1 Facile, 2 Moyen, 3 Expert. Le niveau 1 est ouvert ; terminer un niveau **débloque le suivant** (cadenas qui s'ouvre). Chaque niveau garde ses étoiles, et la fin d'un niveau propose « Passer au niveau suivant ». Les contenus sont tirés au hasard : une partie ne ressemble jamais tout à fait à la précédente.
 
-| Jeu | Fichier | Moussaillon | Capitaine |
+| Jeu | Fichier | Moussaillon (niveaux 1 → 3) | Capitaine (niveaux 1 → 3) |
 |---|---|---|---|
-| ❓ Quiz de la Manche | [jeux/quiz.js](jeux/quiz.js) | questions simples avec emojis | culture générale sur le tunnel, la Manche, la France et l'Angleterre |
-| 🃏 Memory Express | [jeux/memory.js](jeux/memory.js) | 6 paires | 8 paires |
-| 🧳 Le Voyageur Malin | [jeux/voyageur.js](jeux/voyageur.js) | 8 objets amusants | 12 objets pratiques, chacun expliqué |
-| 🧩 Puzzle des Frontières | [jeux/puzzle.js](jeux/puzzle.js) | 6 pièces, numéros affichés | 9 pièces |
-| 💬 Défi Bilingue | [jeux/bilingue.js](jeux/bilingue.js) | 6 mots de voyage avec un dessin SVG | 10 mots de voyage, sans dessin, avec chrono |
+| Quiz de la Manche | [jeux/quiz.js](jeux/quiz.js) | 5 questions par niveau, de plus en plus difficiles (champ `niveau` dans [data/questions.json](data/questions.json)) | 5 questions par niveau : culture générale, puis histoire et chiffres du tunnel |
+| Memory Express | [jeux/memory.js](jeux/memory.js) | 4, 6 puis 8 paires | 6, 8 puis 10 paires |
+| Le Voyageur Malin | [jeux/voyageur.js](jeux/voyageur.js) | 6, 9 puis 12 objets amusants | 6, 9 puis 12 objets pratiques, chacun expliqué |
+| Puzzle des Frontières | [jeux/puzzle.js](jeux/puzzle.js) | 4, 6 puis 9 pièces, numéros affichés | 6, 9 puis 12 pièces |
+| Défi Bilingue | [jeux/bilingue.js](jeux/bilingue.js) | 4 puis 6 mots avec dessin, puis 8 mots sans dessin | 6 mots, puis 8 et 10 mots avec chrono |
 
-- **Train de la famille** : chaque jeu terminé fait avancer le train d'une gare et rapporte de 1 à 3 étoiles. On garde le meilleur résultat de chaque jeu, et tout le monde gagne ensemble.
-- **Sauvegarde dans `localStorage`** : les scores, et la partie en cours de chaque jeu (bouton **▶ Continuer**).
+- Le puzzle change d'image à chaque niveau : la carte de la Manche, le Shuttle sous la mer, puis Calais la nuit.
+- **Quiz** : la question s'affiche sur une carte en dégradé (avec l'emoji dans une bulle pour les enfants). Chaque réponse a sa lettre de couleur (A cyan, B indigo, C orange). Une barre en cases montre les réponses justes (vert) ou ratées (corail), et une pastille dorée compte les bonnes réponses.
+- **Défi Bilingue** : une colonne indigo pour le français, une colonne orange pour l'anglais, et une barre qui se remplit. **Chaque paire trouvée prend sa propre couleur**, la même des deux côtés, en plus de la coche et du numéro.
+- **Memory Express** : dos des cartes dans le dégradé du site (cyan → indigo) avec un filet blanc et un losange, carte retournée blanche cerclée d'indigo, une fine barre en dégradé par paire trouvée. Chaque paire trouvée garde un liseré de sa couleur.
+- **Confirmation « SweetAlert »** (`Traversee.alerte()` dans [traversee.js](traversee.js), sans bibliothèque externe pour rester hors ligne) : « Tout recommencer » demande confirmation dans une fenêtre centrée avec un anneau d'icône animé, un titre et deux boutons (Annuler / Oui, effacer). Les messages de la traversée gardent leur affichage habituel en bas de l'écran.
+- **Mode Traversée** : le bouton fait défiler la page jusqu'à la section « Votre trajet ».
+- **Le Voyageur Malin** : les objets sont rangés dans une valise dessinée (poignée et sangles). En haut, des cases se remplissent avec l'emoji de chaque objet choisi (orange si on en prend trop). Le bilan s'affiche dans un bandeau en dégradé, vert si tout est juste.
+- **Puzzle des Frontières** (style élégant) : le puzzle est présenté comme un tableau de galerie (cadre bleu nuit, filet doré), avec une fine barre dorée de progression et un modèle sur une petite carte. La pièce choisie est entourée d'or.
+
+- **Train de la famille** : chaque niveau terminé fait avancer le train (15 niveaux en tout) et rapporte de 1 à 3 étoiles (45 au maximum). La gare d'un jeu s'allume quand ses 3 niveaux sont faits. On garde le meilleur résultat de chaque niveau, et tout le monde gagne ensemble. Les anciennes sauvegardes sont reprises comme « niveau 1 terminé ».
+- **Sauvegarde dans `localStorage`** : les scores de chaque niveau, et la partie en cours (bouton **Continuer · Niveau n**).
 - **FR et EN** : les jeux suivent la langue active et passent en anglais au contrôle britannique, même ouverts. Contenus dans [data/questions.json](data/questions.json) et [data/jeux.json](data/jeux.json).
 - **Au doigt et au clavier** : de gros boutons, sans glisser-déposer ni chronomètre. Le puzzle se joue en touchant deux pièces pour les échanger.
+
+### Design « Lagon »
+- **Couleurs** : dégradés cyan → indigo, accents corail et ambre, fond « aurore » qui dérive lentement. Dans le tunnel : bleu nuit et néon (cyan / violet). Tous les textes ont un contraste d'au moins 4,5:1.
+- **Accueil** : grand titre en dégradé, deux boutons (« Mode Traversée », « Jeux en famille ») et 4 chiffres clés.
+- **Police** Plus Jakarta Sans, enregistrée dans [polices/](polices/) (licence libre SIL OFL) et mise en cache : elle s'affiche aussi hors ligne.
+- **Icônes dessinées** en SVG (même trait partout) à la place des emojis. Elles prennent la couleur du texte. Il suffit d'un attribut : `<button data-icone="train">`. Mises en valeur dans des **tuiles en dégradé** : `<span class="tuile tuile-violet"><span class="ic" data-icone="tunnel"></span></span>` (variantes : cyan, violet, corail, ambre, menthe).
+- **Boutons** en pilule : dégradé animé avec halo coloré, reflet et effet « ressort » ; secondaire indigo clair ; « Arrêter » rose doux.
+- **Cartes** très arrondies avec un fin liseré en dégradé ; barre du bas et messages en « verre dépoli » (fond flou).
+- **Animations utiles** :
+  - pastille « En ligne / Hors ligne » dans l'en-tête, avec un point qui pulse ;
+  - entrée dans le tunnel : la nuit s'ouvre en cercle depuis le bas de l'écran (View Transitions) ;
+  - changement de langue : les textes réapparaissent en fondu ;
+  - nouvelle étape : l'icône et le texte arrivent avec un petit rebond ;
+  - messages : une barre se vide pour montrer combien de temps ils restent affichés ;
+  - « Votre trajet » : une coupe réaliste de la Manche. On y voit les falaises de craie et le phare de Folkestone, la mer (profondeur, rayons de lumière, banc de poissons, porte-conteneurs, ferry avec son sillage, voilier, bouée de la frontière) et Calais (plage, beffroi, phare). Le sous-sol montre trois couches de roche ; le tunnel est creusé dans celle du milieu. Le tunnel en béton a ses anneaux, son rail et ses lampes. Le Shuttle (locomotives aux deux bouts, voitures à deux niveaux) suit la courbe, et la partie parcourue s'éclaire. La nuit tombe dans le tunnel (lune, étoiles, phares, fenêtres allumées). Sur téléphone, les étiquettes grossissent ;
+  - jeux : cartes qui se soulèvent au survol, bonne réponse qui rebondit, mauvaise qui tremble, étoiles qui apparaissent une à une.
 
 ### Accessibilité
 - Tout se fait **au clavier** : boutons natifs, fenêtre `<dialog>` (Échap pour fermer), focus placé sur chaque nouvelle question.
 - **Focus toujours visible** et contrasté : anneau sombre sur fond clair, jaune sur fond sombre.
-- **Contrastes** d'au moins 4,5:1 pour les textes. Les bonnes et mauvaises réponses sont marquées par ✅/❌, pas seulement par la couleur.
+- **Contrastes** d'au moins 4,5:1 pour les textes. Les bonnes et mauvaises réponses sont marquées par une icône (coche / croix), pas seulement par la couleur.
 - **`aria-live`** sur la bannière réseau, les messages d'étape et chaque action des jeux (« Paire trouvée : poisson ! », « Pièces 3 et 5 échangées »…).
-- **`prefers-reduced-motion`** : aucune secousse ni animation.
+- **`prefers-reduced-motion`** : aucune secousse ni animation (les changements deviennent instantanés).
 - **Gros boutons** : au moins 44 px.
-- **Adapté au téléphone** : la barre et le jeu se réorganisent sur petit écran.
+- **Responsive, testé de 320 px à 1920 px** (petit téléphone, téléphone couché, tablette, ordinateur, grand écran) :
+  - accueil sur deux colonnes à partir de 960 px, sur une colonne en dessous ;
+  - sur téléphone, la barre du bas devient compacte (boutons ronds avec icône, le texte reste lu par les lecteurs d'écran) ;
+  - téléphone couché : barre sur une seule ligne, fenêtre des jeux en plein écran avec un en-tête réduit ;
+  - marges adaptées à l'encoche des iPhone (`viewport-fit=cover`) ;
+  - sur écran tactile, pas d'effet de survol « collé » après un toucher.
 - **Bilingue** : tous les textes viennent de [lang/fr.json](lang/fr.json) et [lang/en.json](lang/en.json), et l'attribut `lang` de la page suit la langue active.
 
 ## Structure
@@ -84,6 +117,7 @@ jeu.js                espace « Pause en famille » (cartes, profil, train)
 jeux/*.js             un fichier par jeu (quiz, memory, voyageur, puzzle, bilingue)
 sw.js                 Service Worker (cache hors ligne)
 favicon.svg           icône
+polices/              police Plus Jakarta Sans (+ licence OFL.txt)
 lang/fr.json          textes en français
 lang/en.json          textes en anglais
 data/questions.json   questions du quiz (FR + EN)
@@ -100,10 +134,10 @@ Les Service Workers ne fonctionnent pas si on ouvre le fichier en double-cliquan
 ## Tester le mode hors ligne (Chrome)
 
 1. Ouvrir la page une première fois avec le réseau. Le cache se remplit.
-2. **F12 → onglet Application → Service workers** : `sw.js` doit être indiqué *activated and is running*. Dans **Cache storage**, le cache `traversee-v8` doit contenir les 15 fichiers.
-3. **Onglet Network → menu « No throttling » → Offline**. La bannière rouge s'affiche.
+2. **F12 → onglet Application → Service workers** : `sw.js` doit être indiqué *activated and is running*. Dans **Cache storage**, le cache `traversee-v21` doit contenir les 16 fichiers.
+3. **Onglet Network → menu « No throttling » → Offline**. La bannière corail s'affiche et la pastille passe à « Hors ligne ».
 4. Recharger la page avec **F5** : elle s'affiche quand même (dans Network, la colonne *Size* indique « (ServiceWorker) »).
-5. Lancer **🚆 Mode Traversée** puis **🎲 Pause en famille**, et jouer aux 5 jeux : tout fonctionne, y compris le passage en anglais.
+5. Lancer **Mode Traversée** puis **Pause en famille**, et jouer aux 5 jeux : tout fonctionne, y compris le passage en anglais.
 6. Remettre **No throttling** : la bannière verte « Réseau rétabli » s'affiche.
 
 **Astuces :**
@@ -115,7 +149,7 @@ Les Service Workers ne fonctionnent pas si on ouvre le fichier en double-cliquan
 ## Intégrer le module dans un autre projet
 
 ### 1. Copier les fichiers
-`traversee.css`, `traversee.js`, `jeu.js`, `jeux/`, `sw.js`, `lang/`, `data/` et, si besoin, `favicon.svg`.
+`traversee.css`, `traversee.js`, `jeu.js`, `jeux/`, `sw.js`, `lang/`, `data/`, `polices/` et, si besoin, `favicon.svg`.
 
 ### 2. Ajouter dans la page
 ```html
@@ -123,7 +157,7 @@ Les Service Workers ne fonctionnent pas si on ouvre le fichier en double-cliquan
 
 <main>                                 <!-- zone qui tremble pendant les remous -->
   <button id="traversee-demarrer" class="traversee-bouton" type="button"
-          data-i18n="traversee.demarrer">🚆 Mode Traversée</button>
+          data-i18n="traversee.demarrer" data-icone="train">Mode Traversée</button>
   <!-- facultatif, pour la démo -->
   <button id="traversee-simuler" class="traversee-lien" type="button"
           data-i18n="demo.simulerCoupure">📡 Simuler une coupure réseau (démo)</button>
@@ -173,4 +207,4 @@ document.addEventListener('traversee:etape', (e) => {
 - **Méthodes** : `Traversee.demarrer()`, `arreter()`, `changerLangue('en')`, `t('cle')`, `langue()`, `simulerCoupure(true)`, `estHorsLigne()`, `ajouterAction(bouton)` (ajoute un bouton dans la barre du bas).
 
 ### Ajouter un jeu
-Créer `jeux/mon-jeu.js` (sur le modèle de [jeux/memory.js](jeux/memory.js)), qui appelle `Jeu.enregistrer({ id, emoji, couleur, titre, desc, duree, illustration, creer })`. Ensuite, ajouter son `<script>` dans la page, ses textes dans `lang/*.json`, et le fichier dans la liste du cache de `sw.js`.
+Créer `jeux/mon-jeu.js` (sur le modèle de [jeux/memory.js](jeux/memory.js)), qui appelle `Jeu.enregistrer({ id, icone, couleur, titre, desc, duree, illustration, creer })`. Dans `creer(ctx)`, `ctx.niveau` vaut 1, 2 ou 3 : le jeu adapte son contenu et sa difficulté. Les cadenas, les étoiles par niveau et le train sont gérés par [jeu.js](jeu.js). Ensuite, ajouter son `<script>` dans la page, ses textes dans `lang/*.json`, et le fichier dans la liste du cache de `sw.js`.

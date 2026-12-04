@@ -1,131 +1,156 @@
 {
   "moussaillon": [
     {
-      "id": "m-poisson", "emoji": "🐟", "bonne": 0,
+      "id": "m-poisson", "niveau": 1, "emoji": "🐟", "bonne": 0,
       "fr": { "question": "Comment dit-on 🐟 en anglais ?", "choix": ["Fish", "Dog", "Bird"], "explication": "« Fish » veut dire poisson en anglais." },
       "en": { "question": "How do you say 🐟 in French?", "choix": ["Poisson", "Chien", "Oiseau"], "explication": "“Poisson” means fish in French." }
     },
     {
-      "id": "m-pomme", "emoji": "🍎", "bonne": 1,
+      "id": "m-pomme", "niveau": 1, "emoji": "🍎", "bonne": 1,
       "fr": { "question": "Comment dit-on 🍎 en anglais ?", "choix": ["Banana", "Apple", "Orange"], "explication": "« Apple » veut dire pomme en anglais." },
       "en": { "question": "How do you say 🍎 in French?", "choix": ["Banane", "Pomme", "Orange"], "explication": "“Pomme” means apple in French." }
     },
     {
-      "id": "m-chien", "emoji": "🐶", "bonne": 2,
+      "id": "m-chien", "niveau": 1, "emoji": "🐶", "bonne": 2,
       "fr": { "question": "Comment dit-on 🐶 en anglais ?", "choix": ["Cat", "Horse", "Dog"], "explication": "« Dog » veut dire chien en anglais." },
       "en": { "question": "How do you say 🐶 in French?", "choix": ["Chat", "Cheval", "Chien"], "explication": "“Chien” means dog in French." }
     },
     {
-      "id": "m-bonjour", "emoji": "👋", "bonne": 0,
+      "id": "m-bonjour", "niveau": 2, "emoji": "👋", "bonne": 0,
       "fr": { "question": "Comment dit-on « bonjour » en anglais ? 👋", "choix": ["Hello", "Goodbye", "Thank you"], "explication": "On dit « Hello ». « Goodbye » veut dire au revoir." },
       "en": { "question": "How do you say “hello” in French? 👋", "choix": ["Bonjour", "Au revoir", "Merci"], "explication": "You say “Bonjour”. “Au revoir” means goodbye." }
     },
     {
-      "id": "m-meuh", "emoji": "🐄", "bonne": 0,
+      "id": "m-meuh", "niveau": 1, "emoji": "🐄", "bonne": 0,
       "fr": { "question": "Quel animal fait « Meuh » ?", "choix": ["🐄 Vache", "🐑 Mouton", "🐔 Poule"], "explication": "La vache fait « Meuh ». En anglais, elle fait « Moo » !" },
       "en": { "question": "Which animal says “Moo”?", "choix": ["🐄 Cow", "🐑 Sheep", "🐔 Hen"], "explication": "The cow says “Moo”. In French, it says “Meuh”!" }
     },
     {
-      "id": "m-mer", "emoji": "🌊", "bonne": 1,
+      "id": "m-mer", "niveau": 2, "emoji": "🌊", "bonne": 1,
       "fr": { "question": "Quel animal vit dans la mer ?", "choix": ["🐫 Chameau", "🐬 Dauphin", "🦁 Lion"], "explication": "Le dauphin vit dans la mer. Peut-être qu'il nage au-dessus de nous !" },
       "en": { "question": "Which animal lives in the sea?", "choix": ["🐫 Camel", "🐬 Dolphin", "🦁 Lion"], "explication": "Dolphins live in the sea. Maybe one is swimming above us!" }
     },
     {
-      "id": "m-train", "emoji": "🚆", "bonne": 0,
+      "id": "m-train", "niveau": 3, "emoji": "🚆", "bonne": 0,
       "fr": { "question": "Où roule notre train en ce moment ?", "choix": ["🌊 Sous la mer", "☁️ Dans les nuages", "🌋 Dans un volcan"], "explication": "Notre train roule dans un tunnel creusé sous la mer : la Manche." },
       "en": { "question": "Where is our train going right now?", "choix": ["🌊 Under the sea", "☁️ In the clouds", "🌋 Inside a volcano"], "explication": "Our train runs in a tunnel dug under the sea: the English Channel." }
     },
     {
-      "id": "m-chat", "emoji": "🐱", "bonne": 1,
+      "id": "m-chat", "niveau": 2, "emoji": "🐱", "bonne": 1,
       "fr": { "question": "Combien de pattes a un chat ?", "choix": ["2", "4", "6"], "explication": "Un chat a 4 pattes. Une poule en a 2." },
       "en": { "question": "How many legs does a cat have?", "choix": ["2", "4", "6"], "explication": "A cat has 4 legs. A hen has 2." }
     },
     {
-      "id": "m-ciel", "emoji": "☀️", "bonne": 2,
+      "id": "m-ciel", "niveau": 1, "emoji": "☀️", "bonne": 2,
       "fr": { "question": "De quelle couleur est le ciel quand il fait beau ?", "choix": ["🟢 Vert", "🟣 Violet", "🔵 Bleu"], "explication": "Le ciel est bleu quand il fait beau. En anglais, bleu se dit « blue »." },
       "en": { "question": "What colour is the sky on a sunny day?", "choix": ["🟢 Green", "🟣 Purple", "🔵 Blue"], "explication": "The sky is blue on a sunny day. In French, blue is “bleu”." }
     },
     {
-      "id": "m-croissant", "emoji": "🥐", "bonne": 0,
+      "id": "m-croissant", "niveau": 2, "emoji": "🥐", "bonne": 0,
       "fr": { "question": "Que mange-t-on souvent au petit-déjeuner en France ?", "choix": ["🥐 Croissant", "🍕 Pizza", "🌮 Taco"], "explication": "Le croissant est un grand classique du petit-déjeuner français." },
       "en": { "question": "What do people often eat for breakfast in France?", "choix": ["🥐 Croissant", "🍕 Pizza", "🌮 Taco"], "explication": "The croissant is a French breakfast classic." }
     },
     {
-      "id": "m-bonbons", "emoji": "🍬", "bonne": 1,
+      "id": "m-bonbons", "niveau": 3, "emoji": "🍬", "bonne": 1,
       "fr": { "question": "🍬🍬 + 🍬🍬🍬 = ?", "choix": ["4", "5", "6"], "explication": "2 bonbons + 3 bonbons = 5 bonbons. Miam !" },
       "en": { "question": "🍬🍬 + 🍬🍬🍬 = ?", "choix": ["4", "5", "6"], "explication": "2 sweets + 3 sweets = 5 sweets. Yummy!" }
     },
     {
-      "id": "m-roue", "emoji": "🚲", "bonne": 0,
+      "id": "m-roue", "niveau": 2, "emoji": "🚲", "bonne": 0,
       "fr": { "question": "Quelle forme a une roue de vélo ?", "choix": ["⚪ Un rond", "🔺 Un triangle", "🟥 Un carré"], "explication": "Une roue est ronde : c'est pour ça qu'elle roule si bien !" },
       "en": { "question": "What shape is a bike wheel?", "choix": ["⚪ A circle", "🔺 A triangle", "🟥 A square"], "explication": "A wheel is round: that's why it rolls so well!" }
+    },
+    {
+      "id": "m-merci", "niveau": 3, "emoji": "🙏", "bonne": 1,
+      "fr": { "question": "Comment dit-on « merci » en anglais ?", "choix": ["Please", "Thank you", "Sorry"], "explication": "« Thank you » veut dire merci. « Please » veut dire s'il te plaît." },
+      "en": { "question": "How do you say “thank you” in French?", "choix": ["S'il te plaît", "Merci", "Pardon"], "explication": "“Merci” means thank you. “S'il te plaît” means please." }
+    },
+    {
+      "id": "m-roues", "niveau": 3, "emoji": "🚗", "bonne": 1,
+      "fr": { "question": "Combien de roues a une voiture ?", "choix": ["3", "4", "5"], "explication": "Une voiture a 4 roues… et notre train en a beaucoup plus !" },
+      "en": { "question": "How many wheels does a car have?", "choix": ["3", "4", "5"], "explication": "A car has 4 wheels… and our train has many more!" }
+    },
+    {
+      "id": "m-nuit", "niveau": 3, "emoji": "🌙", "bonne": 0,
+      "fr": { "question": "Que voit-on dans le ciel la nuit ?", "choix": ["🌙 La lune", "🌈 Un arc-en-ciel", "🌞 Le soleil de midi"], "explication": "La nuit, on voit la lune et les étoiles. En anglais : « moon » et « stars »." },
+      "en": { "question": "What can you see in the sky at night?", "choix": ["🌙 The moon", "🌈 A rainbow", "🌞 The midday sun"], "explication": "At night you can see the moon and the stars. In French: “lune” and “étoiles”." }
     }
   ],
   "capitaine": [
     {
-      "id": "c-longueur", "bonne": 1,
+      "id": "c-longueur", "niveau": 2, "bonne": 1,
       "fr": { "question": "Quelle est la longueur du tunnel sous la Manche ?", "choix": ["Environ 20 km", "Environ 50 km", "Environ 120 km"], "explication": "Le tunnel mesure environ 50 km, dont près de 38 km sous la mer : la plus longue section sous-marine de tous les tunnels du monde." },
       "en": { "question": "How long is the Channel Tunnel?", "choix": ["About 20 km", "About 50 km", "About 120 km"], "explication": "The tunnel is about 50 km long, nearly 38 km of it under the sea: the longest undersea section of any tunnel in the world." }
     },
     {
-      "id": "c-inauguration", "bonne": 1,
+      "id": "c-inauguration", "niveau": 2, "bonne": 1,
       "fr": { "question": "En quelle année le tunnel sous la Manche a-t-il été inauguré ?", "choix": ["1984", "1994", "2004"], "explication": "Il a été inauguré le 6 mai 1994 par la reine Elizabeth II et le président François Mitterrand." },
       "en": { "question": "In which year was the Channel Tunnel opened?", "choix": ["1984", "1994", "2004"], "explication": "It was opened on 6 May 1994 by Queen Elizabeth II and President François Mitterrand." }
     },
     {
-      "id": "c-galeries", "bonne": 2,
+      "id": "c-galeries", "niveau": 3, "bonne": 2,
       "fr": { "question": "Combien de tunnels composent le tunnel sous la Manche ?", "choix": ["1", "2", "3"], "explication": "Il y en a 3 : deux tunnels ferroviaires et, au milieu, un tunnel de service pour l'entretien et la sécurité." },
       "en": { "question": "How many tunnels make up the Channel Tunnel?", "choix": ["1", "2", "3"], "explication": "There are 3: two rail tunnels and, between them, a service tunnel for maintenance and safety." }
     },
     {
-      "id": "c-profondeur", "bonne": 1,
+      "id": "c-profondeur", "niveau": 2, "bonne": 1,
       "fr": { "question": "À quelle profondeur maximale sous le niveau de la mer passe le tunnel ?", "choix": ["Environ 15 m", "Environ 75 m", "Environ 300 m"], "explication": "Au plus profond, le tunnel passe à environ 75 m sous le niveau de la mer, creusé dans une couche de craie." },
       "en": { "question": "How deep below sea level does the tunnel go at its lowest point?", "choix": ["About 15 m", "About 75 m", "About 300 m"], "explication": "At its deepest, the tunnel runs about 75 m below sea level, dug through a layer of chalk." }
     },
     {
-      "id": "c-duree", "bonne": 0,
+      "id": "c-duree", "niveau": 1, "bonne": 0,
       "fr": { "question": "Combien de temps dure la traversée en Shuttle entre Folkestone et Calais ?", "choix": ["Environ 35 minutes", "Environ 1 h 30", "Environ 3 heures"], "explication": "Environ 35 minutes de quai à quai, en restant dans son véhicule." },
       "en": { "question": "How long does the Shuttle crossing between Folkestone and Calais take?", "choix": ["About 35 minutes", "About 1 h 30", "About 3 hours"], "explication": "About 35 minutes platform to platform, while staying in your vehicle." }
     },
     {
-      "id": "c-detroit", "bonne": 1,
+      "id": "c-detroit", "niveau": 2, "bonne": 1,
       "fr": { "question": "Quelle est la largeur du Pas de Calais, l'endroit le plus étroit de la Manche ?", "choix": ["Environ 3 km", "Environ 33 km", "Environ 330 km"], "explication": "Environ 33 km séparent Douvres du cap Gris-Nez. Par beau temps, on voit l'Angleterre depuis la France !" },
       "en": { "question": "How wide is the Strait of Dover, the narrowest point of the Channel?", "choix": ["About 3 km", "About 33 km", "About 330 km"], "explication": "About 33 km separate Dover from Cap Gris-Nez. On a clear day you can see England from France!" }
     },
     {
-      "id": "c-conduite", "bonne": 0,
+      "id": "c-conduite", "niveau": 1, "bonne": 0,
       "fr": { "question": "Au Royaume-Uni, de quel côté de la route roule-t-on ?", "choix": ["À gauche", "À droite", "Au milieu"], "explication": "On roule à gauche au Royaume-Uni. Pensez-y en descendant du Shuttle à Folkestone !" },
       "en": { "question": "In France, which side of the road do people drive on?", "choix": ["On the right", "On the left", "In the middle"], "explication": "People drive on the right in France. Remember it when leaving the Shuttle in Calais!" }
     },
     {
-      "id": "c-monnaie", "bonne": 1,
+      "id": "c-monnaie", "niveau": 1, "bonne": 1,
       "fr": { "question": "Quelle est la monnaie du Royaume-Uni ?", "choix": ["L'euro", "La livre sterling", "Le dollar"], "explication": "Le Royaume-Uni utilise la livre sterling (£), et non l'euro." },
       "en": { "question": "What is the currency of the United Kingdom?", "choix": ["The euro", "The pound sterling", "The dollar"], "explication": "The UK uses the pound sterling (£), not the euro." }
     },
     {
-      "id": "c-tamise", "bonne": 0,
+      "id": "c-tamise", "niveau": 1, "bonne": 0,
       "fr": { "question": "Quel fleuve traverse Londres ?", "choix": ["La Tamise", "La Seine", "Le Rhin"], "explication": "La Tamise (« Thames » en anglais) traverse Londres. La Seine traverse Paris." },
       "en": { "question": "Which river flows through Paris?", "choix": ["The Seine", "The Thames", "The Rhine"], "explication": "The Seine flows through Paris. The Thames flows through London." }
     },
     {
-      "id": "c-falaises", "bonne": 0,
+      "id": "c-falaises", "niveau": 2, "bonne": 0,
       "fr": { "question": "Quelles célèbres falaises blanches voit-on en arrivant en Angleterre ?", "choix": ["Les falaises de Douvres", "Les falaises d'Étretat", "Les falaises de Moher"], "explication": "Les falaises blanches de Douvres sont en craie, comme le cap Blanc-Nez en face, côté français." },
       "en": { "question": "Which white cliffs on the French coast face the White Cliffs of Dover?", "choix": ["Cap Blanc-Nez", "The Cliffs of Moher", "The Étretat cliffs"], "explication": "Cap Blanc-Nez is made of chalk, just like the White Cliffs of Dover opposite." }
     },
     {
-      "id": "c-poignee", "bonne": 1,
+      "id": "c-poignee", "niveau": 3, "bonne": 1,
       "fr": { "question": "En quelle année les ouvriers français et britanniques se sont-ils serré la main sous la mer, au moment de la jonction ?", "choix": ["1975", "1990", "1999"], "explication": "Le 1er décembre 1990, Philippe Cozette et Graham Fagg se sont serré la main dans le tunnel de service." },
       "en": { "question": "In which year did French and British workers shake hands under the sea when the tunnels met?", "choix": ["1975", "1990", "1999"], "explication": "On 1 December 1990, Philippe Cozette and Graham Fagg shook hands in the service tunnel." }
     },
     {
-      "id": "c-tunneliers", "bonne": 2,
+      "id": "c-tunneliers", "niveau": 3, "bonne": 2,
       "fr": { "question": "Combien de tunneliers (machines géantes) ont creusé le tunnel ?", "choix": ["2", "5", "11"], "explication": "11 tunneliers ont été utilisés, côté français et côté anglais, pour creuser les trois galeries." },
       "en": { "question": "How many tunnel boring machines dug the tunnel?", "choix": ["2", "5", "11"], "explication": "11 tunnel boring machines were used, on the French and English sides, to dig the three tunnels." }
     },
     {
-      "id": "c-manche", "bonne": 0,
+      "id": "c-manche", "niveau": 1, "bonne": 0,
       "fr": { "question": "Comment appelle-t-on la Manche en anglais ?", "choix": ["The English Channel", "The North Sea", "The Irish Sea"], "explication": "Les Britanniques l'appellent « The English Channel », ou simplement « The Channel »." },
       "en": { "question": "What do the French call the English Channel?", "choix": ["La Manche", "La mer du Nord", "La mer d'Irlande"], "explication": "The French call it “La Manche”, which means “the sleeve”, because of its shape." }
+    },
+    {
+      "id": "c-vitesse", "niveau": 3, "bonne": 1,
+      "fr": { "question": "À quelle vitesse maximale roule le Shuttle dans le tunnel ?", "choix": ["Environ 80 km/h", "Environ 140 km/h", "Environ 300 km/h"], "explication": "Le Shuttle roule jusqu'à environ 140 km/h dans le tunnel." },
+      "en": { "question": "What is the Shuttle's top speed in the tunnel?", "choix": ["About 80 km/h", "About 140 km/h", "About 300 km/h"], "explication": "The Shuttle runs at up to about 140 km/h in the tunnel." }
+    },
+    {
+      "id": "c-sous-mer", "niveau": 3, "bonne": 1,
+      "fr": { "question": "Quelle longueur du tunnel passe sous la mer ?", "choix": ["Environ 18 km", "Environ 38 km", "Environ 48 km"], "explication": "Environ 38 des 50 km du tunnel sont sous la mer : c'est la plus longue partie sous-marine d'un tunnel au monde." },
+      "en": { "question": "How much of the tunnel runs under the sea?", "choix": ["About 18 km", "About 38 km", "About 48 km"], "explication": "About 38 of the tunnel's 50 km are under the sea: the longest undersea section of any tunnel in the world." }
     }
   ]
 }

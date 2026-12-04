@@ -7,7 +7,7 @@
  *
  * ⚠️ Changer CACHE_VERSION à chaque modification de la liste des fichiers.
  */
-const CACHE_VERSION = 'v9';
+const CACHE_VERSION = 'v21';
 const CACHE_NAME = 'traversee-' + CACHE_VERSION;
 
 // Chemins relatifs au dossier de sw.js → le module reste portable.
@@ -16,6 +16,7 @@ const FICHIERS = [
   './index.html',
   './favicon.svg',
   './traversee.css',
+  './polices/plus-jakarta-sans.woff2',
   './traversee.js',
   './jeu.js',
   './jeux/quiz.js',
