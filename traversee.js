@@ -7,7 +7,7 @@
  *   <button id="traversee-demarrer" class="traversee-bouton" type="button"
  *           data-i18n="traversee.demarrer">Mode Traversée</button>
  *   <script src="traversee.js"></script>
- *   <script>Traversee.init({ swPath: 'sw.js', dureeMs: 3 * 60 * 1000 });</script>
+ *   <script>Traversee.init({ swPath: 'sw.js', dureeMs: 90 * 1000 });</script>
  *
  * Bannière réseau, barre de progression, toasts et lumières du tunnel
  * sont créés automatiquement.
@@ -237,18 +237,6 @@
     ui.toasts.setAttribute('role', 'status');
     ui.toasts.setAttribute('aria-live', 'polite');
     document.body.append(ui.toasts);
-    window.addEventListener('scroll', () => { if (ui.toasts.firstChild) placerToasts(); }, { passive: true });
-    window.addEventListener('resize', placerToasts);
-  }
-
-  // Les messages s'affichent en haut : sous l'en-tête tant qu'il est visible,
-  // sinon sous la bannière réseau (ou en haut de l'écran).
-  function placerToasts() {
-    let haut = 0;
-    const entete = document.querySelector('.traversee-nav');
-    if (entete) haut = Math.max(haut, entete.getBoundingClientRect().bottom);
-    if (ui.banniere && !ui.banniere.hidden) haut = Math.max(haut, ui.banniere.getBoundingClientRect().bottom);
-    document.documentElement.style.setProperty('--traversee-haut-toasts', Math.max(0, Math.round(haut)) + 'px');
   }
 
   // Toast : [bulle avec icône] [texte], avec une barre qui montre le temps restant.
@@ -267,7 +255,6 @@
     traduire(texte, cle);
     toast.append(bulle, texte);
     ui.toasts.append(toast);
-    placerToasts();
     ui.minuterieToast = setTimeout(() => {
       toast.classList.add('traversee-toast-sortie'); // petite sortie en fondu
       ui.minuterieToastSortie = setTimeout(() => toast.remove(), mouvementReduit() ? 0 : 300);
@@ -760,7 +747,6 @@
       <path class="tj-face-ligne" d="M138 104l2 40M150 108l-2 38M128 112l1 30"/>
       <path class="tj-marne" d="M0 250C300 312 660 312 960 240V322C660 410 300 410 0 330Z"/>
       <path class="tj-argile" d="M0 330C300 410 660 410 960 322V420H0Z"/>
-      <rect class="tj-argile tj-socle" y="418" width="960" height="150"/>
       <path class="tj-grain" d="M0 250C300 312 660 312 960 240V420H0Z"/>
       <path class="tj-limite" d="M0 250C300 312 660 312 960 240M0 330C300 410 660 410 960 322"/>
       <path class="tj-sediment" d="M178 156C262 200 360 246 480 248C610 250 712 210 792 152"/>
@@ -781,10 +767,10 @@
 
       <!-- Frontière : ligne pointillée de la surface jusqu'au tunnel -->
       <path class="tj-frontiere" d="M480 160V318"/>
-      <g class="tj-pastille-frontiere" transform="translate(480 268)" filter="url(#coupe-ombre)"><g class="tj-decale" id="coupe-frontiere"><g class="tj-zoom">
+      <g class="tj-pastille-frontiere" transform="translate(480 268)" filter="url(#coupe-ombre)"><g class="tj-zoom">
         <rect x="-38" y="-14" width="76" height="28" rx="14"/>
         <text y="5.5" text-anchor="middle">UK | FR</text>
-      </g></g></g>
+      </g></g>
       <g class="tj-profondeur" transform="translate(480 394)"><g class="tj-zoom">
         <rect x="-34" y="-13" width="68" height="26" rx="13"/>
         <text y="5" text-anchor="middle">−75 m</text>
@@ -912,13 +898,13 @@
 
       <!-- Étiquettes (noms propres) -->
       <g class="tj-etiquettes" filter="url(#coupe-ombre)">
-        <g class="tj-lieu tj-lieu-uk" transform="translate(16 402)"><g class="tj-zoom">
+        <g transform="translate(16 402)"><g class="tj-zoom">
           <rect class="tj-pilule" y="-40" width="176" height="40" rx="20"/>
           <rect class="tj-etiquette" x="8" y="-32" width="38" height="24" rx="12"/>
           <text class="tj-etiquette-texte" x="27" y="-15" text-anchor="middle">UK</text>
           <text class="tj-texte" x="56" y="-13">Folkestone</text>
         </g></g>
-        <g class="tj-lieu tj-lieu-fr" transform="translate(944 402)"><g class="tj-zoom">
+        <g transform="translate(944 402)"><g class="tj-zoom">
           <rect class="tj-pilule" x="-154" y="-40" width="154" height="40" rx="20"/>
           <rect class="tj-etiquette" x="-46" y="-32" width="38" height="24" rx="12"/>
           <text class="tj-etiquette-texte" x="-27" y="-15" text-anchor="middle">FR</text>
@@ -945,20 +931,6 @@
     ui.coupeTrain = hote.querySelector('#coupe-train');
     ui.coupePastille = hote.querySelector('#coupe-pastille');
     ui.coupePourcent = hote.querySelector('#coupe-pourcent');
-    ui.coupeFrontiere = hote.querySelector('#coupe-frontiere');
-    ui.coupeSvg = hote.querySelector('svg');
-    // Téléphone : dessin plus haut (les étiquettes passent sous la scène) et
-    // --tj-k = taille d'une unité du dessin → étiquettes d'au moins 12 px.
-    const petit = window.matchMedia('(max-width: 31.25rem)');
-    const ajuster = () => {
-      ui.coupeSvg.setAttribute('viewBox', petit.matches ? '0 0 960 560' : '0 0 960 420');
-      const w = ui.coupeSvg.getBoundingClientRect().width;
-      if (w) hote.style.setProperty('--tj-k', (960 / w).toFixed(3));
-      if (typeof ui.coupeP === 'number') majCoupe(ui.coupeP);
-    };
-    if (window.ResizeObserver) new ResizeObserver(ajuster).observe(hote);
-    petit.addEventListener('change', ajuster);
-    ajuster();
     ui.coupeLegende = document.getElementById(config.coupeLegendeId);
     ui.coupeTextes = [...hote.querySelectorAll('[data-cle]')]; // textes de la scène (traduits)
 
@@ -989,7 +961,6 @@
       const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
       ui.coupeTrain.style.transform = `translate(${a.x.toFixed(1)}px, ${(a.y - 1).toFixed(1)}px) rotate(${angle.toFixed(2)}deg)`;
       ui.coupePastille.style.transform = `translate(${a.x.toFixed(1)}px, ${a.y.toFixed(1)}px)`;
-      eviterFrontiere(a);
       ui.coupeChemin.style.strokeDasharray = `${p > 0 ? d.toFixed(1) : 0} ${Math.ceil(L)}`;
     }
     ui.coupePourcent.textContent = Math.round(p) + ' %';
@@ -1010,26 +981,6 @@
         : etat.actif ? t('trajet.enCours', { p: Math.round(p) })
         : t('trajet.attente');
     }
-  }
-
-  // La bulle du % (au-dessus du train) ne doit jamais toucher l'étiquette « UK | FR » :
-  // quand elles se rapprochent, l'étiquette monte juste au-dessus de la bulle.
-  function echelle(el) {
-    const m = getComputedStyle(el).transform;
-    return m && m !== 'none' ? new DOMMatrix(m).a : 1;
-  }
-  function eviterFrontiere(a) {
-    if (!ui.coupeFrontiere) return;
-    const zB = echelle(ui.coupePastille.querySelector('.tj-zoom'));
-    const zF = echelle(ui.coupeFrontiere.querySelector('.tj-zoom'));
-    const proche = Math.abs(a.x - 480) < 38 * zF + 34 * zB + 12;
-    let decalage = 0;
-    if (proche) {
-      const hautBulle = a.y - 70 * zB;                       // haut de la bulle
-      const centre = Math.max(14 * zF + 6, hautBulle - 6 - 20 * zF);
-      decalage = Math.min(0, centre - 268);
-    }
-    ui.coupeFrontiere.style.transform = decalage ? `translateY(${decalage.toFixed(1)}px)` : '';
   }
 
   function majEspaceBas() {
@@ -1235,7 +1186,7 @@
       dossierLangues: 'lang/',
       langue: 'fr',                 // langue de l'interface hors contrôle britannique
       langues: ['fr', 'en'],        // préchargées : bascule instantanée, même hors ligne
-      dureeMs: 3 * 60 * 1000,
+      dureeMs: 90 * 1000,
       etapes: ETAPES_PAR_DEFAUT
     }, options);
     config.dureeMs = lireDuree(config.dureeMs);

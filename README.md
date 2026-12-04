@@ -29,7 +29,7 @@ Contraintes : frontend uniquement (HTML, CSS, JavaScript sans framework), aucun 
 
 ### La traversée
 - Le bouton **Mode Traversée** affiche une barre en bas de l'écran : un train avance de **Folkestone (UK)** à **Calais (FR)**, avec le tunnel dessiné et le temps restant.
-- La durée est **réglable** : 3 minutes pour la démo, `?duree=30` dans l'URL pour 30 secondes.
+- La durée est **réglable** : 1 min 30 s pour la démo, `?duree=30` dans l'URL pour 30 secondes.
 - **Étapes déclenchées selon la position du train** :
 
 | Position | Étape | Effet |
@@ -68,8 +68,7 @@ Contraintes : frontend uniquement (HTML, CSS, JavaScript sans framework), aucun 
 - **Memory Express** : dos des cartes dans le dégradé du site (cyan → indigo) avec un filet blanc et un losange, carte retournée blanche cerclée d'indigo, une fine barre en dégradé par paire trouvée. Chaque paire trouvée garde un liseré de sa couleur.
 - **Confirmation « SweetAlert »** (`Traversee.alerte()` dans [traversee.js](traversee.js), sans bibliothèque externe pour rester hors ligne) : « Tout recommencer » demande confirmation dans une fenêtre centrée avec un anneau d'icône animé, un titre et deux boutons (Annuler / Oui, effacer). Les messages de la traversée gardent leur affichage habituel en bas de l'écran.
 - **Mode Traversée** : le bouton fait défiler la page jusqu'à la section « Votre trajet ».
-- **Votre trajet** : quand le Shuttle passe la frontière, l'étiquette « UK | FR » monte au-dessus de la bulle du pourcentage (elles ne se touchent jamais). Sur téléphone (< 500 px), le dessin est plus haut : Folkestone et Calais passent sous la scène, et toutes les étiquettes font au moins 12 px.
-- **Messages d'événement** : affichés en haut de l'écran, sous l'en-tête (ou sous la bannière réseau), plus sur les vagues au-dessus de la barre de traversée.
+- **Interface compacte** : boutons, titres, chiffres clés, cartes de jeux et profils un peu plus petits ; coins moins arrondis et ombres plus légères (variables `--tv-ombre`, `--tv-ombre-forte`, `--tv-ombre-bouton`, `--tv-rayon`).
 - **Le Voyageur Malin** : les objets sont rangés dans une valise dessinée (poignée et sangles). En haut, des cases se remplissent avec l'emoji de chaque objet choisi (orange si on en prend trop). Le bilan s'affiche dans un bandeau en dégradé, vert si tout est juste.
 - **Puzzle des Frontières** (style élégant) : le puzzle est présenté comme un tableau de galerie (cadre bleu nuit, filet doré), avec une fine barre dorée de progression et un modèle sur une petite carte. La pièce choisie est entourée d'or.
 
@@ -136,7 +135,7 @@ Les Service Workers ne fonctionnent pas si on ouvre le fichier en double-cliquan
 ## Tester le mode hors ligne (Chrome)
 
 1. Ouvrir la page une première fois avec le réseau. Le cache se remplit.
-2. **F12 → onglet Application → Service workers** : `sw.js` doit être indiqué *activated and is running*. Dans **Cache storage**, le cache `traversee-v22` doit contenir les 16 fichiers.
+2. **F12 → onglet Application → Service workers** : `sw.js` doit être indiqué *activated and is running*. Dans **Cache storage**, le cache `traversee-v24` doit contenir les 16 fichiers.
 3. **Onglet Network → menu « No throttling » → Offline**. La bannière corail s'affiche et la pastille passe à « Hors ligne ».
 4. Recharger la page avec **F5** : elle s'affiche quand même (dans Network, la colonne *Size* indique « (ServiceWorker) »).
 5. Lancer **Mode Traversée** puis **Pause en famille**, et jouer aux 5 jeux : tout fonctionne, y compris le passage en anglais.
@@ -189,7 +188,7 @@ Ajouter `data-i18n="ma.cle"` sur chaque texte (ou `data-i18n-aria-label`), et la
 | Option | Par défaut | Rôle |
 |---|---|---|
 | `swPath` | `'sw.js'` | chemin du Service Worker |
-| `dureeMs` | `180000` | durée de la traversée (surchargée par `?duree=`) |
+| `dureeMs` | `90000` | durée de la traversée (surchargée par `?duree=`) |
 | `cibleRemous` | `'main'` | zone qui tremble (jamais `body`, sinon la barre fixe bougerait) |
 | `dossierLangues` | `'lang/'` | dossier des fichiers de langue |
 | `langue` | `'fr'` | langue normale de l'interface |

@@ -113,9 +113,9 @@
   <script src="jeux/puzzle.js"></script>
   <script src="jeux/bilingue.js"></script>
   <script>
-    // Durée de la traversée : 3 min pour la démo (vraie traversée ≈ 35 min).
+    // Durée de la traversée : 1 min 30 s pour la démo (vraie traversée ≈ 35 min).
     // Astuce : ajouter ?duree=30 à l'URL pour une traversée de 30 secondes.
-    Traversee.init({ swPath: 'sw.js', dureeMs: 3 * 60 * 1000 })
+    Traversee.init({ swPath: 'sw.js', dureeMs: 90 * 1000 })
       .then(() => Jeu.init({ questions: 'data/questions.json', jeux: 'data/jeux.json' }))
       .then(() => {
         // Bouton « Jeux en famille » de l'accueil : les jeux sont aussi ouverts hors traversée
